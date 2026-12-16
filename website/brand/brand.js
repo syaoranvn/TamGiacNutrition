@@ -1,4 +1,4 @@
-// openNutrition brand page: tap a colour to copy its hex value. Nothing else.
+// TamGiacNutrition brand page: tap a colour to copy its hex value. Nothing else.
 (() => {
   const status = document.getElementById('copy-status')
   document.querySelectorAll('.bg-sw').forEach(b => b.addEventListener('click', async () => {

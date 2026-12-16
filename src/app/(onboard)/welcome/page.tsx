@@ -78,7 +78,7 @@ export default function WelcomePage() {
   const restingOk = resting === null || (resting >= 600 && resting <= 5000)
   const [everyday, setEveryday] = useState<Everyday | null>(p?.everyday ?? null)
   const [trainingIn, setTrainingDays] = useState<number | null>(p?.trainingDays ?? null)
-  // with openGym linked: the latest weigh-in and the training days of the last four weeks
+  // with TamGiacGym linked: the latest weigh-in and the training days of the last four weeks
   const today0 = localISO()
   const since = addDays(today0, -28)
   const og = useApi<{ linked: boolean; workouts: { d: string }[] }>(`/api/v1/integration/opengym/training?from=${since}&to=${today0}`)
@@ -147,7 +147,7 @@ export default function WelcomePage() {
     if (!final || !goal || !everyday || !birthYear || !heightCm) return
     const targets = Object.fromEntries(Object.entries(final).filter(([, v]) => v !== null && v !== undefined)) as Record<string, number>
     await api('/api/v1/me/targets', { method: 'PUT', body: { effectiveFrom: localISO(), targets } })
-    // a weight taken over from openGym stays openGym's; only one typed here is saved
+    // a weight taken over from TamGiacGym stays TamGiacGym's; only one typed here is saved
     if (weightKg && weightIn != null) await api('/api/v1/body-weights', { body: { date: localISO(), weightKg: Math.round(weightKg * 10) / 10 } }).catch((e) => toast(errorText(e, t), true))
     return { goal, pace: goal === 'lose' || goal === 'gain' ? pace : undefined, sex, ...(sex === 'other' && calcAs !== 'avg' ? { calcAs } : {}), birthYear, heightCm: Math.round(heightCm), everyday, trainingDays, ...(resting ? { restingKcal: Math.round(resting) } : {}) }
   }
@@ -333,7 +333,7 @@ export default function WelcomePage() {
             ))}
             <div className="wz-card stagger" style={{ '--i': 3 } as React.CSSProperties}>
               <div className="font-semibold mb-1">{t('welcome.training.q')}</div>
-              <div className="small muted mb-3">{t('welcome.training.sub', { n: trainingDays })}{trainingIn === null && ogDays !== null ? ` · ${t('welcome.fromOpenGym')}` : ''}</div>
+              <div className="small muted mb-3">{t('welcome.training.sub', { n: trainingDays })}{trainingIn === null && ogDays !== null ? ` · ${t('welcome.fromTamGiacGym')}` : ''}</div>
               <div className="wz-days" role="radiogroup" aria-label={t('welcome.training.q')}>
                 {[0, 1, 2, 3, 4, 5, 6, 7].map((n) => (
                   <button key={n} role="radio" aria-checked={trainingDays === n} className={trainingDays === n ? 'on' : ''} onClick={() => setTrainingDays(n)}>

@@ -3,18 +3,18 @@
 //
 // Claude Code is Anthropic's own program. You install it on the server and sign in to it yourself,
 // with your own Claude account (`claude`, then /login). This small service sits beside it: the
-// openNutrition server hands it a meal photo, it asks the unmodified `claude` program, and gives
-// the answer back. No Claude login or token ever passes through openNutrition.
+// TamGiacNutrition server hands it a meal photo, it asks the unmodified `claude` program, and gives
+// the answer back. No Claude login or token ever passes through TamGiacNutrition.
 //
 // It is for YOUR photos only. Anthropic's terms do not allow one person's plan to serve other
-// people, so openNutrition only uses this for the account that switched it on (Settings, Photo
+// people, so TamGiacNutrition only uses this for the account that switched it on (Settings, Photo
 // analysis); everyone else on the server keeps the server's normal provider.
 //
 //   CLAUDE_CODE_BRIDGE_SECRET=<long random text> node scripts/claude-code-bridge.mjs
 //
-//   CLAUDE_CODE_BRIDGE_SECRET  required, at least 24 characters; the same text goes into openNutrition
+//   CLAUDE_CODE_BRIDGE_SECRET  required, at least 24 characters; the same text goes into TamGiacNutrition
 //   CLAUDE_CODE_BRIDGE_PORT    default 8788
-//   CLAUDE_CODE_BRIDGE_HOST    default 127.0.0.1; set the address the openNutrition container reaches
+//   CLAUDE_CODE_BRIDGE_HOST    default 127.0.0.1; set the address the TamGiacNutrition container reaches
 //   CLAUDE_CODE_BIN            default "claude" (from PATH)
 //   CLAUDE_CODE_MODEL          optional, e.g. "sonnet"; default is whatever your Claude Code uses
 //   CLAUDE_CODE_TIMEOUT_MS     default 120000
@@ -78,7 +78,7 @@ function run(bin, args, { cwd, timeoutMs }) {
 }
 
 /**
- * What Claude Code said, as one of openNutrition's error kinds (src/modules/ai/providers.ts) or
+ * What Claude Code said, as one of TamGiacNutrition's error kinds (src/modules/ai/providers.ts) or
  * the answer. `raw` is the JSON that `claude -p --output-format json` prints.
  */
 export function readResult(r) {

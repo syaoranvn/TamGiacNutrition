@@ -1,4 +1,4 @@
-# openNutrition with PostgreSQL. Quick start:
+# TamGiacNutrition with PostgreSQL. Quick start:
 #   cp .env.example .env   # set POSTGRES_PASSWORD at least
 #   docker compose up -d
 #   docker compose --profile tools run --rm tools npm run db:seed
@@ -9,8 +9,8 @@ services:
     image: postgres:17-alpine
     restart: unless-stopped
     environment:
-      POSTGRES_DB: ${POSTGRES_DB:-opennutrition}
-      POSTGRES_USER: ${POSTGRES_USER:-opennutrition}
+      POSTGRES_DB: ${POSTGRES_DB:-tamgiacnutrition}
+      POSTGRES_USER: ${POSTGRES_USER:-tamgiacnutrition}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
     volumes:
       - db:/var/lib/postgresql/data
@@ -22,13 +22,13 @@ services:
 
   app:
     build: { context: ., target: app }
-    image: ghcr.io/duartesantos8/opennutrition:latest
+    image: ghcr.io/duartesantos8/tamgiacnutrition:latest
     restart: unless-stopped
     depends_on:
       db: { condition: service_healthy }
     env_file: .env
     environment:
-      DATABASE_URL: postgres://${POSTGRES_USER:-opennutrition}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-opennutrition}
+      DATABASE_URL: postgres://${POSTGRES_USER:-tamgiacnutrition}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-tamgiacnutrition}
       UPLOAD_DIR: /data/uploads
     ports:
       - "${APP_PORT:-3000}:3000"
@@ -39,12 +39,12 @@ services:
   tools:
     profiles: ["tools"]
     build: { context: ., target: tools }
-    image: ghcr.io/duartesantos8/opennutrition-tools:latest
+    image: ghcr.io/duartesantos8/tamgiacnutrition-tools:latest
     depends_on:
       db: { condition: service_healthy }
     env_file: .env
     environment:
-      DATABASE_URL: postgres://${POSTGRES_USER:-opennutrition}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-opennutrition}
+      DATABASE_URL: postgres://${POSTGRES_USER:-tamgiacnutrition}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-tamgiacnutrition}
     volumes:
       - ./imports:/app/imports:ro
 

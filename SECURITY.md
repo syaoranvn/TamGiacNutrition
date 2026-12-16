@@ -1,6 +1,6 @@
 # Security policy
 
-openNutrition keeps a food diary, body weight and supplements, which is personal data. You run the server
+TamGiacNutrition keeps a food diary, body weight and supplements, which is personal data. You run the server
 (or the app keeps everything on the phone), so you hold that data. This file says which versions get fixes
 and how to report a problem privately.
 
@@ -18,7 +18,7 @@ git pull && docker compose up -d --build
 ## Reporting a vulnerability
 
 Use GitHub's private vulnerability reporting:
-<https://github.com/DuarteSantos8/openNutrition/security/advisories/new>. Only you and the maintainer see the
+<https://github.com/syaoranvn/TamGiacNutrition/security/advisories/new>. Only you and the maintainer see the
 report, and it becomes the thread where the fix is discussed and, once released, published.
 
 If you can't use GitHub, ask for an e-mail address on the [Discord](https://discord.gg/e62jY6fwVb) without

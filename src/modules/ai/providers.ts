@@ -1,4 +1,4 @@
-// Vision providers. openNutrition works without any of them; AI_PROVIDER=none disables the
+// Vision providers. TamGiacNutrition works without any of them; AI_PROVIDER=none disables the
 // photo workflow and the app falls back to manual entry.
 //
 //  - ollama:            local/self-hosted Ollama with a vision model (default, free)
@@ -112,6 +112,7 @@ export function envAiConfig(): AiConfig {
     model: c.OPENAI_COMPAT_MODEL ?? '',
     anthropicApiKey: c.ANTHROPIC_API_KEY ?? '',
     anthropicModel: c.ANTHROPIC_MODEL || ANTHROPIC_DEFAULT_MODEL,
+    anthropicBaseUrl: c.AI_ANTHROPIC_BASE_URL ?? '',
     // from the environment the bridge has no owner yet: the admin switches it on in the app
     claudeCodeUrl: c.CLAUDE_CODE_BRIDGE_URL ?? '',
     claudeCodeSecret: c.CLAUDE_CODE_BRIDGE_SECRET ?? '',
@@ -127,7 +128,7 @@ function ollama(c: AiConfig): VisionProvider {
     id: 'ollama',
     model: c.ollamaModel,
     thirdParty: c.thirdParty,
-    async analyze(img, signal, locale = 'en', task) {
+    async analyze(img, signal, locale = 'vi', task) {
       // Streamed: a vision model on a small CPU can need several minutes, and a single
       // unstreamed answer would run into Node's 5-minute wait for response headers.
       const res = await send(
@@ -194,7 +195,7 @@ function openaiCompatible(c: AiConfig): VisionProvider {
     id: 'openai-compatible',
     model: c.model,
     thirdParty: c.thirdParty,
-    async analyze(img, signal, locale = 'en', task) {
+    async analyze(img, signal, locale = 'vi', task) {
       if (!base || !c.model) throw new AiProviderError('unavailable', 'The provider address and model must be set')
       const r = await post(
         `${base}/chat/completions`,
@@ -251,12 +252,12 @@ function anthropic(c: AiConfig): VisionProvider {
   const model = c.anthropicModel || ANTHROPIC_DEFAULT_MODEL
   // dangerouslyAllowBrowser: the on-phone build runs this in the app's own web view, with the key
   // the person typed in on that phone. On a server the option changes nothing.
-  const client = () => new Anthropic({ apiKey: c.anthropicApiKey, maxRetries: 2, dangerouslyAllowBrowser: true })
+  const client = () => new Anthropic({ apiKey: c.anthropicApiKey, ...(c.anthropicBaseUrl ? { baseURL: c.anthropicBaseUrl } : {}), maxRetries: 2, dangerouslyAllowBrowser: true })
   return {
     id: 'anthropic',
     model,
     thirdParty: true,
-    async analyze(img, signal, locale = 'en', task) {
+    async analyze(img, signal, locale = 'vi', task) {
       if (!c.anthropicApiKey) throw new AiProviderError('auth', 'No Anthropic API key is set')
       try {
         const res = await client().messages.parse(
@@ -339,7 +340,7 @@ export function claudeCode(c: AiConfig): VisionProvider {
     id: 'claude-code',
     model: 'Claude Code',
     thirdParty: true,
-    async analyze(img, signal, locale = 'en', task) {
+    async analyze(img, signal, locale = 'vi', task) {
       let res: Response
       try {
         res = await fetch(`${base}/analyze`, { method: 'POST', headers, signal, body: JSON.stringify({ image: img, prompt: task?.prompt ?? promptFor(locale), schema: task?.schema ?? analysisJsonSchema }) })

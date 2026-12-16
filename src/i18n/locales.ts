@@ -1,4 +1,4 @@
-// The languages openNutrition speaks, and how each one formats numbers and dates. No React or
+// The languages TamGiacNutrition speaks, and how each one formats numbers and dates. No React or
 // dictionaries in here, so server code and zod schemas can import it cheaply.
 export const LOCALE_IDS = ['en', 'de', 'fr', 'it', 'es', 'pt', 'vi', 'zh-Hans', 'zh-Hant'] as const
 export type Locale = (typeof LOCALE_IDS)[number]
@@ -12,8 +12,8 @@ const SPEECH: Record<Locale, string> = { en: 'en-US', de: 'de-CH', fr: 'fr-CH', 
 const existing = (id: string): Locale | null => ((LOCALE_IDS as readonly string[]).includes(id) ? (id as Locale) : null)
 
 export const isLocale = (v: unknown): v is Locale => typeof v === 'string' && (LOCALE_IDS as readonly string[]).includes(v)
-export const intlLocale = (l: string) => INTL[isLocale(l) ? l : 'en']
-export const speechLocale = (l: string) => SPEECH[isLocale(l) ? l : 'en']
+export const intlLocale = (l: string) => INTL[isLocale(l) ? l : 'vi']
+export const speechLocale = (l: string) => SPEECH[isLocale(l) ? l : 'vi']
 
 /**
  * The app language for one BCP 47 tag, or null. Chinese is told by script: Hans is Simplified and
@@ -37,14 +37,14 @@ export function localName(names: Partial<Record<string, string>> | null | undefi
   return names?.[locale] ?? (locale === 'zh-Hant' ? names?.['zh-TW'] : undefined)
 }
 
-/** The first of the browser's (or Accept-Language's) languages we speak, else English. */
+/** The first of the browser's (or Accept-Language's) languages we speak, else Vietnamese. */
 export function pickLocale(langs: readonly string[] | string | null | undefined): Locale {
   const list = typeof langs === 'string' ? langs.split(',').map((x) => x.split(';')[0]) : (langs ?? [])
   for (const l of list) {
     const hit = localeFor(l)
     if (hit) return hit
   }
-  return 'en'
+  return 'vi'
 }
 
-export const browserLocale = (): Locale => (typeof navigator === 'undefined' ? 'en' : pickLocale(navigator.languages?.length ? navigator.languages : [navigator.language]))
+export const browserLocale = (): Locale => (typeof navigator === 'undefined' ? 'vi' : pickLocale(navigator.languages?.length ? navigator.languages : [navigator.language]))

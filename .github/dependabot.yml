@@ -1,4 +1,4 @@
-# Dependency updates, deliberately quiet (same approach as openGym): monthly, one grouped PR per
+# Dependency updates, deliberately quiet (same approach as TamGiacGym): monthly, one grouped PR per
 # ecosystem for minor/patch, majors on their own so they read as a decision. Security advisories
 # come regardless of this schedule.
 #

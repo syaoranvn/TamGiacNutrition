@@ -40,7 +40,7 @@ describe('Today order and hidden cards', () => {
     expect(todayVisible(conf)).toEqual(['overview', 'fits', 'fasting', 'meals', 'supplements', 'note'])
   })
 
-  it('the openGym chip can be switched off without having a place in the order', () => {
+  it('the TamGiacGym chip can be switched off without having a place in the order', () => {
     expect(todayHidden({ hidden: ['training'] }).has('training')).toBe(true)
     expect(todayOrder({ order: ['training', 'meals'] })).not.toContain('training')
   })

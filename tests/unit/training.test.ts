@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { e1rm, liftTrends, proteinFeedings, sessionKcal, strengthVerdict, usualStartMinutes, type WorkoutLike } from '@/lib/training'
 
 describe('training maths', () => {
-  it('estimates a one-rep max like openGym and refuses high reps', () => {
+  it('estimates a one-rep max like TamGiacGym and refuses high reps', () => {
     expect(e1rm(100, 1)).toBe(100)
     expect(e1rm(100, 5)).toBeCloseTo(116.67, 1)
     expect(e1rm(100, 13)).toBeNull()

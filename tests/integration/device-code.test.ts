@@ -1,5 +1,5 @@
 // #7: sign in on another device with a one-time code. Single use, ten minutes, per person, and
-// never usable as an openGym pairing code (or the other way round).
+// never usable as an TamGiacGym pairing code (or the other way round).
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest'
 import { call, cookieFrom, freshDb, signUp } from '../helpers'
 import { POST as makeCode } from '@/app/api/v1/auth/device-code/route'
@@ -47,7 +47,7 @@ describe('device sign-in codes', () => {
     expect((await call(makeCode, 'POST', '/api/v1/auth/device-code')).status).toBe(401)
   })
 
-  it('a device code is no openGym token, and a pairing code signs nobody in', async () => {
+  it('a device code is no TamGiacGym token, and a pairing code signs nobody in', async () => {
     const device = (await call(makeCode, 'POST', '/api/v1/auth/device-code', { cookie: alice.cookie })).json.code
     expect((await call(pairRedeem, 'POST', '/api/v1/integration/pair/redeem', { body: { code: device, app: 'opengym' } })).status).toBe(401)
     const pairing = (await call(pair, 'POST', '/api/v1/integration/pair', { cookie: alice.cookie })).json.code

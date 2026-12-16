@@ -82,7 +82,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   // offline writes belong to one account; sent once it is known, refreshed when they are in
   const userId = user?.id ?? null
-  const locale = user?.locale ?? 'en'
+  const locale = user?.locale ?? 'vi'
   useEffect(() => {
     setOutboxUser(userId)
     const t = translator(locale)

@@ -1,6 +1,6 @@
 'use client'
-// History from logged data only, laid out like openGym's Stats screen: stat tiles, the goal
-// heatmap of the last twelve months, then curves drawn by openGym's line chart. Averages count
+// History from logged data only, laid out like TamGiacGym's Stats screen: stat tiles, the goal
+// heatmap of the last twelve months, then curves drawn by TamGiacGym's line chart. Averages count
 // logged days; incomplete days say so in the tooltip and the table.
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
@@ -348,7 +348,7 @@ function WeightCard({ weights, goalInfo, user, short, monthName }: { weights: { 
   const [w, setW] = useState<number | null>(null)
   const [date, setDate] = useState(localISO())
   const target = goalInfo?.kg ?? null
-  const fromOpenGym = goalInfo?.source === 'opengym'
+  const fromTamGiacGym = goalInfo?.source === 'opengym'
   const [goal, setGoal] = useState<number | null>(target ? Math.round(fmt.weightValue(target) * 10) / 10 : null)
   const list = useApi<{ items: { id: string; date: string; weightKg: number; source?: string }[] }>(all ? `/api/v1/body-weights?from=${addDays(localISO(), -730)}&to=${localISO()}` : null)
   async function removeWeight(x: { id: string; date: string; weightKg: number }) {
@@ -407,7 +407,7 @@ function WeightCard({ weights, goalInfo, user, short, monthName }: { weights: { 
         <h2 id="w-h" className="h-ic !m-0"><Icon name="scale" />{t('insights.weight')}</h2>
         <div className="flex gap-2 ms-auto">
           <button className="btn sm" style={target ? { color: 'var(--yellow-t)' } : undefined} onClick={() => setGoalOpen(true)}>
-            <Icon name={fromOpenGym ? 'repeat' : 'target'} /> {target ? fmt.num(fmt.weightValue(target), 1) : t('insights.goal')}
+            <Icon name={fromTamGiacGym ? 'repeat' : 'target'} /> {target ? fmt.num(fmt.weightValue(target), 1) : t('insights.goal')}
           </button>
           <button className="btn sm" onClick={() => { setW(last ? Math.round(fmt.weightValue(last.weightKg) * 10) / 10 : null); setDate(localISO()); setLog(true) }}>
             <Icon name="plus" /> {t('insights.log')}
@@ -438,7 +438,7 @@ function WeightCard({ weights, goalInfo, user, short, monthName }: { weights: { 
         </p>
       )}
       <div className="row-between mt-1">
-        <OpenGymHint />
+        <TamGiacGymHint />
         <button className="btn plain xs !px-0 flex-none" onClick={() => setAll(true)}>{t('insights.allWeighIns')} <Icon name="chevronRight" /></button>
       </div>
 
@@ -455,7 +455,7 @@ function WeightCard({ weights, goalInfo, user, short, monthName }: { weights: { 
 
       <Sheet open={goalOpen} onClose={() => setGoalOpen(false)} title={t('insights.goalWeight')}>
         <p className="small muted mb-3">{t('insights.goalHint')}</p>
-        {fromOpenGym && <div className="banner info"><Icon name="repeat" /><span>{t('og.goalFromOpenGym')}</span></div>}
+        {fromTamGiacGym && <div className="banner info"><Icon name="repeat" /><span>{t('og.goalFromTamGiacGym')}</span></div>}
         <div className="mb-4"><Stepper value={goal} onChange={setGoal} step={0.5} min={20} max={900} unit={fmt.weightUnit} ariaLabel={t('insights.goalWeight')} /></div>
         <button className="btn primary mb-2" disabled={!goal} onClick={() => saveGoal(goal)}>{t('common.save')}</button>
         {target && <button className="btn danger" onClick={() => saveGoal(null)}>{t('insights.removeGoal')}</button>}
@@ -471,7 +471,7 @@ function WeightCard({ weights, goalInfo, user, short, monthName }: { weights: { 
               <div className="lrow">
                 <span className="lrow-m">
                   <span className="lrow-t num">{fmt.weight(x.weightKg)}</span>
-                  <span className="lrow-s">{fmt.date(x.date)}{x.source === 'opengym' ? ' · openGym' : ''}</span>
+                  <span className="lrow-s">{fmt.date(x.date)}{x.source === 'opengym' ? ' · TamGiacGym' : ''}</span>
                 </span>
                 <button className="iconbtn" aria-label={t('common.delete')} onClick={() => removeWeight(x)}><Icon name="trash" /></button>
               </div>
@@ -484,14 +484,14 @@ function WeightCard({ weights, goalInfo, user, short, monthName }: { weights: { 
   )
 }
 
-function OpenGymHint() {
+function TamGiacGymHint() {
   const { t } = useApp()
   const st = useApi<{ linked: boolean; remoteName?: string | null }>('/api/v1/integration/opengym')
   if (!st.data) return <span />
   return (
     <Link href="/settings/data#opengym" className="small flex items-center gap-1.5 text-acc-ink">
       <Icon name={st.data.linked ? 'checkCircle' : 'repeat'} />
-      {st.data.linked ? t('og.fromOpenGym') : t('og.connectHint')}
+      {st.data.linked ? t('og.fromTamGiacGym') : t('og.connectHint')}
     </Link>
   )
 }

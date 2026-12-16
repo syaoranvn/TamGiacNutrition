@@ -1,7 +1,7 @@
 /* ============================================================================
-   openNutrition design tokens
+   TamGiacNutrition design tokens
    ----------------------------------------------------------------------------
-   Same family as openGym (frontend/src/index.css there): a neutral surface ramp
+   Same family as TamGiacGym (frontend/src/index.css there): a neutral surface ramp
    on true black, Apple system colours, hairline separators and one accent.
    The accent (lime by default, the person's pick in Settings, Look) is spent on
    progress, active states and the primary action only; everything else is greys.
@@ -24,7 +24,7 @@
   --label-3: rgba(235, 235, 245, 0.32);
   --label-4: rgba(235, 235, 245, 0.18);
   /* small real text that should sit back (footnotes, axis labels, legends): readable at 4.5:1, unlike
-     --label-3, which stays for placeholders, disabled controls and chevrons (as openGym's --label-dim) */
+     --label-3, which stays for placeholders, disabled controls and chevrons (as TamGiacGym's --label-dim) */
   --label-dim: rgba(235, 235, 245, 0.52);
 
   --sep: rgba(84, 84, 88, 0.6);
@@ -37,7 +37,7 @@
      small text on white (2 to 3.5:1); light mode swaps in deeper ones that reach 4.5:1 */
   --red-t: var(--red); --orange-t: var(--orange); --green-t: var(--green); --blue-t: var(--blue); --yellow-t: var(--yellow); --grey-t: var(--grey);
 
-  /* the accent: lime, the family's logo green (openGym's "brand"). --acc fills, --acc-2 is the fill
+  /* the accent: lime, the family's logo green (TamGiacGym's "brand"). --acc fills, --acc-2 is the fill
      while pressed, --on-acc sits on a fill (dark ink, never white on lime), --acc-ink is the accent as
      words. The other accents are at "accents" below; lib/accent.ts holds the list. */
   --acc: #a3e635;
@@ -52,7 +52,7 @@
   --protein: #ff375f;
   --carbs: #3b82f6;
   --fat: #1f9e8d;
-  /* activity ring swatches, openNutrition's own palette (the user picks one per ring) */
+  /* activity ring swatches, TamGiacNutrition's own palette (the user picks one per ring) */
   --rc-pearl: #f3ede4; --rc-coral: #ff7b6b; --rc-amber: #ffc15a; --rc-lime: #c3ef5a; --rc-jade: #45d6a4;
   --rc-sky: #72b8ff; --rc-violet: #ab8cff; --rc-rose: #ff92c2; --rc-slate: #a7b0bf;
   --rc-cherry: #ff3b30; --rc-tangerine: #ff9500; --rc-lemon: #ffd60a; --rc-leaf: #30d158; --rc-aqua: #40c8e0; --rc-cobalt: #0a84ff; --rc-grape: #bf5af2; --rc-fuchsia: #ff2d78;
@@ -61,7 +61,7 @@
   /* floating things (popovers, the chart tooltip, the toast) sit one material step above a card */
   --surface-raised: #2c2c2e;
   --raised-line: rgba(255, 255, 255, 0.08);
-  /* one press per tier, as openGym 1.4.5: rows fill, controls scale, cards scale a little */
+  /* one press per tier, as TamGiacGym 1.4.5: rows fill, controls scale, cards scale a little */
   --press-fill: var(--surface-2);
   --press-scale: 0.97;
   --press-scale-sm: 0.92;
@@ -127,7 +127,7 @@
   }
 }
 
-/* Increase Contrast (iOS, macOS) and the other platforms' high-contrast settings, as openGym:
+/* Increase Contrast (iOS, macOS) and the other platforms' high-contrast settings, as TamGiacGym:
    Apple's increased-contrast system colours, firmer secondary text and hairlines. */
 @media (prefers-contrast: more) {
   :root {
@@ -238,13 +238,13 @@ body {
 .reduce-motion *, .reduce-motion *::before, .reduce-motion *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 
 /* ============================================================ components ==
-   Class vocabulary shared with openGym, so the two apps read as one family. */
+   Class vocabulary shared with TamGiacGym, so the two apps read as one family. */
 
 .app { padding: calc(var(--sat) + 8px) 16px calc(96px + var(--sab)); max-width: 640px; margin: 0 auto; }
 /* ========================================================== page stack ==
    components/PageStack.tsx: one .page per route, padded like .app. Pushes slide in from the side
    over the old page (a kept copy, drifting left in the shade), backs slide the old page off over
-   the one they return to, like openGym's settings and the iPhone. The copies live in
+   the one they return to, like TamGiacGym's settings and the iPhone. The copies live in
    .page-layers, fixed, inert, and gone once the real page is in place. */
 .app.app-stack { padding: 0; max-width: none; }
 .app-stack > .page, .page-layer > .page { padding: calc(var(--sat) + 8px) 16px calc(96px + var(--sab)); max-width: 640px; margin: 0 auto; }
@@ -327,7 +327,7 @@ body {
 .btn.danger { background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red-t); }
 .btn.plain { background: none; color: var(--acc-ink); font-weight: 400; }
 .btn.plain:active { transform: scale(var(--press-scale)); }
-/* the quiet way out (Skip, Cancel, Not now): grey, so the one primary above it stays the loudest thing (openGym A8) */
+/* the quiet way out (Skip, Cancel, Not now): grey, so the one primary above it stays the loudest thing (TamGiacGym A8) */
 .btn.plain.dim { color: var(--label-2); }
 .btn.sm { padding: 8px 14px; width: auto; font-size: 0.9375rem; border-radius: var(--r-sm); gap: 5px; }
 .btn.sm .icn { font-size: 1rem; }
@@ -397,14 +397,14 @@ textarea.field { min-height: 92px; resize: vertical; line-height: 1.42; }
 #tabbar .icn { font-size: 1.5625rem; stroke-width: 1.8; color: var(--grey); }
 #tabbar .on { color: var(--acc-ink); }
 #tabbar .on .icn { stroke-width: 2; color: inherit; opacity: 1; }
-/* the centre button as openGym's Start: a bigger disc that stands out of the bar, with a glow */
+/* the centre button as TamGiacGym's Start: a bigger disc that stands out of the bar, with a glow */
 #tabbar .tab-add { margin-top: -24px; }
 #tabbar .tab-add .add-dot { width: 52px; height: 52px; border-radius: 50%; background: var(--acc); color: var(--on-acc); display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 18px -4px color-mix(in srgb, var(--acc) 55%, transparent); transition: transform var(--fast) var(--ease); }
 #tabbar .tab-add:active .add-dot { transform: scale(0.93); }
 #tabbar .tab-add .add-dot .icn { color: var(--on-acc); opacity: 1; stroke-width: 2.2; font-size: 1.625rem; }
 #tabbar .tab-add > span:last-child { color: var(--acc-ink); font-weight: 600; }
 
-/* the toast, as openGym draws it: frosted, as wide as its text, a rounded box rather than a pill
+/* the toast, as TamGiacGym draws it: frosted, as wide as its text, a rounded box rather than a pill
    once it wraps; with an action it takes taps and carries a × at the start and the action at the end */
 .toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(96px + var(--sab)); z-index: 80; background: color-mix(in srgb, var(--surface-2) 88%, transparent); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); color: var(--label); padding: 11px 18px; border-radius: var(--r-xl); font-size: 0.9375rem; font-weight: 500; box-shadow: 0 10px 30px -6px rgba(0,0,0,.5); display: flex; gap: 8px; align-items: center; animation: toastin var(--med) var(--ease); width: max-content; max-width: 88vw; }
 @keyframes toastin { from { opacity: 0; transform: translateX(-50%) translateY(6px); } to { opacity: 1; transform: translateX(-50%); } }
@@ -628,8 +628,8 @@ textarea.field { min-height: 92px; resize: vertical; line-height: 1.42; }
 .date-field { display: flex; align-items: center; min-height: 50px; }
 .date-field .pill-date { width: 100%; padding: 13px 15px; border-radius: var(--r); font-size: 1.0625rem; }
 
-/* ======================================== openGym charts, tiles, stepper ==
-   Copied from openGym's index.css so the two apps draw the same. */
+/* ======================================== TamGiacGym charts, tiles, stepper ==
+   Copied from TamGiacGym's index.css so the two apps draw the same. */
 .chart { width: 100%; overflow: hidden; }
 .chart svg { display: block; width: 100%; height: auto; }
 .chart-i { position: relative; touch-action: pan-y; }
@@ -760,7 +760,7 @@ button.hm-c { cursor: pointer; }
 .cal-day { position: relative; }
 .cal-train { position: absolute; top: 4px; inset-inline-end: 6px; font-size: 0.6875rem; color: var(--acc-ink); }
 
-/* ===================================== swipe rows (from openGym's index.css) == */
+/* ===================================== swipe rows (from TamGiacGym's index.css) == */
 .swrow { position: relative; overflow: hidden; touch-action: pan-y; -webkit-touch-callout: none; }
 .swrow.dragging { -webkit-user-select: none; user-select: none; }
 .swfront { position: relative; z-index: 1; background: var(--surface); }
@@ -809,7 +809,7 @@ button.hm-c { cursor: pointer; }
 .cal-day.future .cal-n { color: var(--label-3); }
 
 /* bigger touch areas without changing the look (Apple asks for 44 pt) */
-/* openGym's rule: a painted control may be smaller, its hit area is not. Vertical only where
+/* TamGiacGym's rule: a painted control may be smaller, its hit area is not. Vertical only where
    neighbours sit side by side, so two areas never overlap. */
 .btn.sm { position: relative; }
 .btn.sm::after { content: ''; position: absolute; inset: -5px 0; }
@@ -926,7 +926,7 @@ body:has(.multi-bar) .app-stack > .page { padding-bottom: calc(170px + var(--sab
    and "Chicken, breast, meat and skin" were the same "Chicken, breast, bonel…" at 320 px */
 .clamp2 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; text-wrap: pretty; }
 
-/* Settings root: on phones the current value sits under the title, not beside it (openGym 1.4.5 P10) */
+/* Settings root: on phones the current value sits under the title, not beside it (TamGiacGym 1.4.5 P10) */
 .set-v-under { display: none; }
 @media (max-width: 430px) {
   .set-link .set-v-under { display: block; }
@@ -950,7 +950,7 @@ body:has(.multi-bar) .app-stack > .page { padding-bottom: calc(170px + var(--sab
 .pmeals-dots i.on { background: var(--protein); }
 .pmeals p { margin-top: 3px; }
 
-/* Link openGym: the address and the pairing code, read across the room from the other phone */
+/* Link TamGiacGym: the address and the pairing code, read across the room from the other phone */
 .pair-box { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 20px 16px; border-radius: var(--r-card); background: var(--surface); text-align: center; }
 .pair-l { font-size: 0.9375rem; font-weight: 500; color: var(--label-2); }
 .pair-addr { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; border-radius: var(--r-sm); font-size: 1.0625rem; font-weight: 500; color: var(--label); }
@@ -997,7 +997,7 @@ body:has(.multi-bar) .app-stack > .page { padding-bottom: calc(170px + var(--sab
 .acc-name { text-align: center; font-size: 0.8125rem; font-weight: 600; color: var(--acc-ink); margin-top: 10px; }
 /* a segmented control that takes the line under its row's words: long labels ("Comme le téléphone") need the width */
 .seg-fit { flex: 1 1 100%; min-width: 0; }
-/* the text size preview (openGym's .tsz-preview): the words grow with every tap */
+/* the text size preview (TamGiacGym's .tsz-preview): the words grow with every tap */
 .tsz-preview { background: var(--surface); border-radius: var(--r-card); padding: 12px 16px; margin-bottom: 14px; overflow-wrap: anywhere; }
 .tsz-p-t { font-size: 1.25rem; line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; }
 .tsz-p-s { font-size: 0.9375rem; color: var(--label-2); margin-top: 2px; }

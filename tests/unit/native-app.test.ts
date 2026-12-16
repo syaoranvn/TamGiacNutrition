@@ -43,7 +43,7 @@ describe('the bridge', () => {
   })
 
   it('knows the app by its user agent before the bridge is there', () => {
-    vi.stubGlobal('navigator', { userAgent: 'Mozilla/5.0 (iPhone) AppleWebKit/605.1.15 openNutritionApp/1' })
+    vi.stubGlobal('navigator', { userAgent: 'Mozilla/5.0 (iPhone) AppleWebKit/605.1.15 TamGiacNutritionApp/1' })
     expect(isNativeApp()).toBe(true)
   })
 

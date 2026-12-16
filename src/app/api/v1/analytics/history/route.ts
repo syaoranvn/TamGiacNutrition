@@ -8,7 +8,7 @@ import { json, route } from '@/server/http'
 export const GET = route(async (req) => {
   const { db, user } = await withUser(req)
   const { from, to } = parseRange(new URL(req.url).searchParams)
-  // linked openGym weigh-ins (and its weight goal) are refreshed when the charts are opened,
+  // linked TamGiacGym weigh-ins (and its weight goal) are refreshed when the charts are opened,
   // at most every few hours; the goal is read back afterwards so the chart shows the synced one
   await syncIfStale(db, user.id)
   const [fresh] = await db.select({ settings: users.settings }).from(users).where(eq(users.id, user.id))

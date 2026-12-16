@@ -106,9 +106,9 @@ describe('body weight', () => {
   })
 })
 
-describe('integration tokens (future openGym link)', () => {
+describe('integration tokens (future TamGiacGym link)', () => {
   it('a scoped token reads the summary and nothing else', async () => {
-    const c = await call(createToken, 'POST', '/x', { cookie: alice.cookie, body: { name: 'openGym', scopes: ['summary:read'] } })
+    const c = await call(createToken, 'POST', '/x', { cookie: alice.cookie, body: { name: 'TamGiacGym', scopes: ['summary:read'] } })
     expect(c.status).toBe(201)
     const token = c.json.token as string
     expect(token.startsWith('on_')).toBe(true)
@@ -119,7 +119,7 @@ describe('integration tokens (future openGym link)', () => {
     const auth = { authorization: `Bearer ${token}` }
     const s = await call(summary, 'GET', '/api/v1/integration/summary?from=2026-10-05&to=2026-10-08', { headers: auth })
     expect(s.status).toBe(200)
-    expect(s.json.schema).toBe('opennutrition.summary.v1')
+    expect(s.json.schema).toBe('tamgiacnutrition.summary.v1')
     expect(s.json.days.map((d: { date: string }) => d.date)).toEqual(['2026-10-05', '2026-10-06', '2026-10-08'])
     expect(s.json.days[1].complete).toBe(false)
     expect(s.json.bodyWeights.length).toBe(2)

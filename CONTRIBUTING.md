@@ -1,15 +1,15 @@
-# Contributing to openNutrition
+# Contributing to TamGiacNutrition
 
-Thanks for taking a look. openNutrition tries to stay honest about its numbers, quick to log with and
+Thanks for taking a look. TamGiacNutrition tries to stay honest about its numbers, quick to log with and
 easy to run at home. Contributions that keep it that way are very welcome.
 
 ## Before you start
 
-- **Bugs:** open an [issue](https://github.com/DuarteSantos8/openNutrition/issues) with the steps that
+- **Bugs:** open an [issue](https://github.com/syaoranvn/TamGiacNutrition/issues) with the steps that
   show it. A fix in a pull request is even better.
 - **Anything bigger than a small fix:** open an issue first and say what you want to build. That saves you
   from writing something that does not fit, and it gets you an answer on the approach before the work.
-- **Quick questions:** the [Discord](https://discord.gg/e62jY6fwVb) (the openGym server, which openNutrition
+- **Quick questions:** the [Discord](https://discord.gg/e62jY6fwVb) (the TamGiacGym server, which TamGiacNutrition
   shares).
 
 ## Project layout
@@ -25,7 +25,7 @@ src/server/     Sessions, passwords, request helpers, rate limits, idempotency
 src/db/         Drizzle schema; migrations live in drizzle/
 local/          The on-phone app: the same server running inside the Android/iPhone app (local/README.md)
 mobile/         The Capacitor shells for Android and iPhone
-website/        The static site at opennutrition.ch
+website/        The static site at nuti.lethelam.id.vn
 seed/           Bundled open food data (USDA Foundation Foods, NIH DSLD labels)
 tests/, e2e/    Vitest unit and integration tests, Playwright flows
 docs/           Architecture, data sources, AI setup, backups, limitations

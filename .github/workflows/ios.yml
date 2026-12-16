@@ -1,6 +1,6 @@
-# Builds the iPhone app (mobile/) on a Mac: nobody working on openNutrition has one, so this is where
+# Builds the iPhone app (mobile/) on a Mac: nobody working on TamGiacNutrition has one, so this is where
 # a change to the app shell (mobile/ios, mobile/shell, a Capacitor plugin) is first compiled. Like
-# openGym's: a simulator build that is started once and must reach its plugins, then the App Store
+# TamGiacGym's: a simulator build that is started once and must reach its plugins, then the App Store
 # build without a signature (App-unsigned.ipa), which the release machine signs with rcodesign and
 # uploads (docs/APP_STORES.md). One job for both: macOS minutes count ten times on a private repo.
 name: iOS
@@ -75,8 +75,8 @@ jobs:
           xcrun simctl install "$UDID" build/dd/Build/Products/Debug-iphonesimulator/App.app
           reached=""
           for attempt in 1 2 3; do
-            xcrun simctl terminate "$UDID" ch.duartesantos.opennutrition 2>/dev/null || true
-            xcrun simctl launch --console-pty "$UDID" ch.duartesantos.opennutrition > build/console.log 2>&1 &
+            xcrun simctl terminate "$UDID" vn.id.lethelam.nuti 2>/dev/null || true
+            xcrun simctl launch --console-pty "$UDID" vn.id.lethelam.nuti > build/console.log 2>&1 &
             LPID=$!
             for i in $(seq 36); do grep -q "OnServer" build/console.log && break; sleep 5; done
             if grep -q "OnServer" build/console.log; then reached=$attempt; break; fi
@@ -98,9 +98,9 @@ jobs:
       - name: On the phone alone, in the simulator
         working-directory: mobile/ios/App
         run: |
-          xcrun simctl terminate "$UDID" ch.duartesantos.opennutrition 2>/dev/null || true
-          xcrun simctl spawn "$UDID" defaults write ch.duartesantos.opennutrition openNutrition.serverURL local
-          xcrun simctl launch --console-pty "$UDID" ch.duartesantos.opennutrition > build/local-console.log 2>&1 &
+          xcrun simctl terminate "$UDID" vn.id.lethelam.nuti 2>/dev/null || true
+          xcrun simctl spawn "$UDID" defaults write vn.id.lethelam.nuti TamGiacNutrition.serverURL local
+          xcrun simctl launch --console-pty "$UDID" vn.id.lethelam.nuti > build/local-console.log 2>&1 &
           LPID=$!
           sleep 30; xcrun simctl io "$UDID" screenshot build/local-30s.png || true
           sleep 60; xcrun simctl io "$UDID" screenshot build/local-90s.png || true

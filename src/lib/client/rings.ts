@@ -1,5 +1,5 @@
 // Which goals the rings show and in which colour: the user's choice (Settings, Rings), up to
-// four rings. Colours are openNutrition's own swatches with a tuned value per theme
+// four rings. Colours are TamGiacNutrition's own swatches with a tuned value per theme
 // (globals.css --rc-*), so a ring stays bright on black and still reads on white.
 import type { RingSpec } from '@/components/ActivityRings'
 import type { User } from './types'
@@ -24,7 +24,7 @@ export const DEFAULT_RINGS: RingConf[] = [
   { metric: 'protein', color: 'coral' },
   { metric: 'carbohydrate', color: 'sky' },
 ]
-/** colours saved before the openNutrition palette, mapped to their nearest swatch */
+/** colours saved before the TamGiacNutrition palette, mapped to their nearest swatch */
 const LEGACY: Record<string, RingColor> = { red: 'coral', green: 'lime', cyan: 'sky', orange: 'amber', yellow: 'amber', purple: 'violet', blue: 'sky', pink: 'rose', white: 'pearl' }
 
 export const ringColor = (c: RingColor) => (isHexColor(c) ? c : `var(--rc-${c})`)

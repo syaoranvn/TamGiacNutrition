@@ -26,4 +26,4 @@ jobs:
     needs: check
     steps:
       - uses: actions/checkout@v4
-      - run: docker build --target app -t opennutrition:ci .
+      - run: docker build --target app -t tamgiacnutrition:ci .

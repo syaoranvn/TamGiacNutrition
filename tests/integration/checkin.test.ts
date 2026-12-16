@@ -121,7 +121,7 @@ describe('weekly check-in', () => {
     await call(patchMe, 'PATCH', '/x', { cookie: alice.cookie, body: { settings: { targetWeightKg: null, checkIn: {} } } })
   })
 
-  it('puts openGym lifts next to the diet: a slipping bench on a cut, sessions inside the burn', async () => {
+  it('puts TamGiacGym lifts next to the diet: a slipping bench on a cut, sessions inside the burn', async () => {
     const { opengymLinks } = await import('@/db/schema')
     const bench = (e: number) => [{ id: '0025', key: 'bench', name: null, e1rm: e }]
     await h.db.insert(opengymLinks).values({

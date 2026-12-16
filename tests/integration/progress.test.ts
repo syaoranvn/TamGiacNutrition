@@ -22,7 +22,7 @@ describe('getting started', () => {
     expect((await call(progress, 'GET', '/x', { cookie: alice.cookie })).json).toMatchObject({ logged: true, loggedDays: 1, weighedIn: true, reminder: true, passkey: false })
   })
 
-  it('offers the openGym step only where an openGym may live, and ticks it once linked', async () => {
+  it('offers the TamGiacGym step only where an TamGiacGym may live, and ticks it once linked', async () => {
     const { opengymLinks } = await import('@/db/schema')
     const bob = await signUp('bob-og')
     await h.db.insert(opengymLinks).values({ userId: bob.id, baseUrl: 'http://127.0.0.1:9', token: 't' })

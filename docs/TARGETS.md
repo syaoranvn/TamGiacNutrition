@@ -1,6 +1,6 @@
 # How your targets are worked out
 
-openNutrition shows every rule behind your numbers, in the app (the "How your numbers are calculated" screen)
+TamGiacNutrition shows every rule behind your numbers, in the app (the "How your numbers are calculated" screen)
 and here. These are starting points from published research, not medical advice; every target can be set
 by hand.
 

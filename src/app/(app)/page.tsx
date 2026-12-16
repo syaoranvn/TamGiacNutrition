@@ -1086,7 +1086,7 @@ function CheckInPill({ today }: { today: string }) {
 type DayKind = { training: boolean | null; delta: number; swapped?: boolean }
 
 /**
- * The training or rest chip. With fixed days or openGym it is a switch for this one day (#91):
+ * The training or rest chip. With fixed days or TamGiacGym it is a switch for this one day (#91):
  * a tap makes it the other kind, a tap on a swapped day puts it back on the schedule.
  */
 function DayKindChip({ date, day }: { date: string; day: DayKind }) {
@@ -1140,7 +1140,7 @@ function WeekPill({ today }: { today: string }) {
   )
 }
 
-/** What openGym says about this day: the workout done, the one planned, or a rest day. */
+/** What TamGiacGym says about this day: the workout done, the one planned, or a rest day. */
 function TrainingChip({ date, weightKg }: { date: string; weightKg: number | null }) {
   const { t, fmt } = useApp()
   const r = useApi<Training>(`/api/v1/integration/opengym/training?from=${addDays(date, -28)}&to=${date}`)

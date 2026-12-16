@@ -1,14 +1,14 @@
-# openNutrition Contributor License Agreement
+# TamGiacNutrition Contributor License Agreement
 
-Thank you for contributing to openNutrition. This agreement makes clear what rights you give the
-project when you contribute, so that openNutrition can keep being developed, published (including in
+Thank you for contributing to TamGiacNutrition. This agreement makes clear what rights you give the
+project when you contribute, so that TamGiacNutrition can keep being developed, published (including in
 app stores) and supported over the long term. Please read it once; signing takes a comment on
 your pull request.
 
-"We" and "us" means Duarte Santos, the maintainer of openNutrition, and any legal entity he forms or
-controls to continue the openNutrition project. "You" means the person signing this agreement.
+"We" and "us" means Duarte Santos, the maintainer of TamGiacNutrition, and any legal entity he forms or
+controls to continue the TamGiacNutrition project. "You" means the person signing this agreement.
 "Contribution" means any code, text, translation, documentation, design or other material you
-submit to the openNutrition project (for example by pull request, merge request, patch or issue), now,
+submit to the TamGiacNutrition project (for example by pull request, merge request, patch or issue), now,
 in the past or in the future.
 
 ## 1. You keep your rights
@@ -25,18 +25,18 @@ license them to others **under any terms, including the GNU AGPL v3, other open-
 and proprietary or commercial licences**. We may also remove or replace your Contributions at any
 time.
 
-We may transfer this licence to a successor of the openNutrition project, for example a buyer of the
+We may transfer this licence to a successor of the TamGiacNutrition project, for example a buyer of the
 project or a company that continues it.
 
 ## 3. Patents
 
-You grant us and everyone who receives openNutrition from us a perpetual, worldwide, non-exclusive,
+You grant us and everyone who receives TamGiacNutrition from us a perpetual, worldwide, non-exclusive,
 royalty-free, irrevocable licence under any patents you hold that are necessarily infringed by
-your Contributions, to make, use, sell and distribute them as part of openNutrition.
+your Contributions, to make, use, sell and distribute them as part of TamGiacNutrition.
 
 ## 4. Our promise
 
-Every version of openNutrition that we publish under the GNU AGPL v3 stays available under it. Your
+Every version of TamGiacNutrition that we publish under the GNU AGPL v3 stays available under it. Your
 Contributions in those versions stay open for everyone, whatever else we do later.
 
 ## 5. What you confirm
@@ -64,4 +64,4 @@ This agreement is governed by Swiss law.
 
 > I have read the CLA Document and I hereby sign the CLA
 
-This covers all your past and future Contributions to openNutrition.
+This covers all your past and future Contributions to TamGiacNutrition.

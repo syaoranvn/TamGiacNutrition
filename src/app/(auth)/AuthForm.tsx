@@ -16,7 +16,7 @@ export function AuthForm({ mode }: { mode: 'login' | 'register' }) {
   const locale = useSyncExternalStore(
     () => () => {},
     browserLocale,
-    () => 'en',
+    () => 'vi',
   )
   const t = useT(locale)
   const router = useRouter()
@@ -26,7 +26,7 @@ export function AuthForm({ mode }: { mode: 'login' | 'register' }) {
   const [name, setName] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  // passkeys first, like openGym; the password form is the fallback (and the only way without WebAuthn)
+  // passkeys first, like TamGiacGym; the password form is the fallback (and the only way without WebAuthn)
   const canPasskey = useSyncExternalStore(
     () => () => {},
     () => passkeysSupported(),

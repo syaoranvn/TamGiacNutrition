@@ -6,7 +6,7 @@ process, PostgreSQL through Drizzle ORM, Zod for every input. No microservices.
 ```
 src/
   app/                 UI routes ((app) signed-in, (auth), (public)) and api/v1 route handlers
-  components/          design system and shared UI (openGym idiom)
+  components/          design system and shared UI (TamGiacGym idiom)
   db/                  schema.ts (all tables) and the Postgres / PGlite client
   i18n/                en.ts plus de, fr, it, es, pt (every pack defines every key; the compiler checks)
   lib/nutrients/       registry (codes + canonical units), units, calculation engine  <- pure
@@ -41,7 +41,7 @@ carries its index (`__onIdx` in `history.state`, written by a wrapper around `pu
 same way react-router keeps `idx`), so the app knows which page is "before" this one and where it was
 scrolled. With that:
 
-- a push into a deeper page slides it in over the copy of the old one, as in openGym's settings;
+- a push into a deeper page slides it in over the copy of the old one, as in TamGiacGym's settings;
 - a back (header button, Android back, the edge swipe of `lib/client/edgeSwipeBack.ts`) lands on the page
   where it was left; if the route is still loading, its copy covers the screen until it is there;
 - the edge swipe (home-screen app on iOS, Android) shows that copy underneath, follows the finger, springs

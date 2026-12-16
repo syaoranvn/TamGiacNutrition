@@ -1,10 +1,10 @@
 name: Publish Docker images
 
-# Images come from a published release only (like openGym): a tag that is deleted later would
+# Images come from a published release only (like TamGiacGym): a tag that is deleted later would
 # otherwise leave image tags behind that look like a newer version. Each release publishes
 # X.Y.Z, X.Y and latest. Re-running the workflow by hand on a vX.Y.Z tag republishes that version.
-#   ghcr.io/duartesantos8/opennutrition        the app (Dockerfile target "app")
-#   ghcr.io/duartesantos8/opennutrition-tools  seeding, imports and migrations (target "tools")
+#   ghcr.io/duartesantos8/tamgiacnutrition        the app (Dockerfile target "app")
+#   ghcr.io/duartesantos8/tamgiacnutrition-tools  seeding, imports and migrations (target "tools")
 on:
   release:
     types: [published]
@@ -24,9 +24,9 @@ jobs:
     strategy:
       matrix:
         include:
-          - image: opennutrition
+          - image: tamgiacnutrition
             target: app
-          - image: opennutrition-tools
+          - image: tamgiacnutrition-tools
             target: tools
     steps:
       - uses: actions/checkout@v4
@@ -63,9 +63,9 @@ jobs:
             type=semver,pattern={{major}}.{{minor}}
           labels: |
             org.opencontainers.image.title=${{ matrix.image }}
-            org.opencontainers.image.description=openNutrition: food, supplement and body-weight tracking on your own server
+            org.opencontainers.image.description=TamGiacNutrition: food, supplement and body-weight tracking on your own server
             org.opencontainers.image.licenses=AGPL-3.0-or-later
-            org.opencontainers.image.url=https://opennutrition.ch
+            org.opencontainers.image.url=https://nuti.lethelam.id.vn
 
       - uses: docker/build-push-action@v6
         with:

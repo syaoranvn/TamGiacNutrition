@@ -1,4 +1,4 @@
-// Prints the brand handbook (book.py) to website/brand/kit/opennutrition-brand-guidelines.pdf with
+// Prints the brand handbook (book.py) to website/brand/kit/tamgiacnutrition-brand-guidelines.pdf with
 // headless Chrome. puppeteer-core is not a dependency of this repository: point PUPPETEER_FROM at any
 // package.json whose node_modules has it.
 //   CHROME=/path/to/chrome INTER_DIR=/dir/with/inter-latin-{400,600,700}.woff2 \
@@ -14,7 +14,7 @@ const require = createRequire(process.env.PUPPETEER_FROM || path.join(here, '../
 const puppeteer = require('puppeteer-core')
 const kit = path.resolve(process.argv[2] || path.join(here, '../../website/brand/kit'))
 const html = path.join(kit, '.book.html')
-const pdf = path.join(kit, 'opennutrition-brand-guidelines.pdf')
+const pdf = path.join(kit, 'tamgiacnutrition-brand-guidelines.pdf')
 fs.writeFileSync(html, execFileSync('python3', [path.join(here, 'book.py'), kit], { env: process.env, maxBuffer: 1 << 26 }))
 const b = await puppeteer.launch({ executablePath: process.env.CHROME, args: ['--no-sandbox', '--disable-gpu'] })
 try {
@@ -26,4 +26,4 @@ try {
   await b.close()
   if (!process.env.KEEP_HTML) fs.unlinkSync(html)
 }
-console.log('opennutrition-brand-guidelines.pdf written')
+console.log('tamgiacnutrition-brand-guidelines.pdf written')

@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">TamGiacNutrition</string>
+    <string name="title_activity_main">TamGiacNutrition</string>
+    <string name="package_name">vn.id.lethelam.nuti</string>
+    <string name="custom_url_scheme">vn.id.lethelam.nuti</string>
+    <string name="update_channel">Cập nhật ứng dụng</string>
+    <string name="update_title">TamGiacNutrition %1$s đã có bản mới</string>
+    <string name="update_text">Chạm để cập nhật. Dữ liệu của bạn vẫn còn.</string>
+    <string name="update_ready_text">Sẵn sàng. Chạm để cài đặt, dữ liệu của bạn vẫn còn.</string>
+    <string name="update_install">Cài đặt</string>
+</resources>

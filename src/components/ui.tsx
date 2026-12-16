@@ -1,5 +1,5 @@
 'use client'
-// Shared UI primitives in the openGym idiom.
+// Shared UI primitives in the TamGiacGym idiom.
 import { useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { useRouter } from 'next/navigation'
@@ -11,7 +11,7 @@ import { TipQueue } from '@/lib/client/tips'
 import { translator } from '@/i18n'
 
 /**
- * The page title, openGym style. `back` is the way up: a tap goes back where the user came from
+ * The page title, TamGiacGym style. `back` is the way up: a tap goes back where the user came from
  * (or to `back.to` when the page was opened directly), and its `data-back` lets the edge swipe
  * (lib/client/edgeSwipeBack.ts) do the same from the screen's edge.
  */
@@ -463,7 +463,7 @@ export function toast(text: string, bad = false, action?: { label: string; run: 
   emitToasts()
 }
 /**
- * The one toast, as openGym draws it. With an action (Undo) it takes taps, holds still while a
+ * The one toast, as TamGiacGym draws it. With an action (Undo) it takes taps, holds still while a
  * finger or the mouse rests on it, and has a × at the far end from the action, so a thumb aiming
  * for one never lands on the other.
  */
@@ -520,7 +520,7 @@ export function Toaster() {
 
 // the toast is a module-level store with no context of its own: the page's language says which word
 function closeLabel() {
-  const lang = typeof document !== 'undefined' ? document.documentElement.lang : 'en'
+  const lang = typeof document !== 'undefined' ? document.documentElement.lang : 'vi'
   return translator(lang)('common.close')
 }
 
@@ -546,7 +546,7 @@ export function DatePill({ value, onChange, label, max, format }: { value: strin
 }
 
 /**
- * openGym's stepper (components/ui.jsx Stepper): minus, a typed value, plus. Holding a button
+ * TamGiacGym's stepper (components/ui.jsx Stepper): minus, a typed value, plus. Holding a button
  * repeats the step and speeds up after a while; the click that follows a held press adds nothing.
  */
 export function Stepper({ value, onChange, step = 1, min = 0, max = Infinity, unit, label, ariaLabel }: { value: number | null; onChange: (v: number | null) => void; step?: number; min?: number; max?: number; unit?: string; label?: string; ariaLabel?: string }) {
@@ -617,7 +617,7 @@ export function Stepper({ value, onChange, step = 1, min = 0, max = Infinity, un
   return <div className="stp-w"><span className="stp-l">{label}</span>{inner}</div>
 }
 
-/** openGym's SelectRow: a row showing the current choice; tapping it opens a sheet with the options (and a search when there are many). */
+/** TamGiacGym's SelectRow: a row showing the current choice; tapping it opens a sheet with the options (and a search when there are many). */
 export function SelectRow<T extends string | number>({ icon, tint, title, value, options, onChange, sheetTitle, searchPlaceholder }: { icon?: string; tint?: string; title: ReactNode; value: T; options: { value: T; label: string; subtitle?: string }[]; onChange: (v: T) => void; sheetTitle?: string; searchPlaceholder?: string }) {
   const [open, setOpen] = useState(false)
   const [q, setQ] = useState('')

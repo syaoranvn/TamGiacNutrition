@@ -1,0 +1,8 @@
+/* TamGiacNutrition colours. The same family as TamGiacGym. */
+:root {
+  --tamgiacnutrition-lime: #A3E635;
+  --tamgiacnutrition-ground: #0C0E12;
+  --tamgiacnutrition-lime-on-light: #65A30D;
+  --tamgiacnutrition-green-text-on-light: #4D7C0F;
+  --tamgiacnutrition-mono: #F2F2F7;
+}

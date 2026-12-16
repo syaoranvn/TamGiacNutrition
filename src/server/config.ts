@@ -10,7 +10,7 @@ const bool = (def: boolean) =>
 const schema = z.object({
   APP_URL: z.string().default('http://localhost:3000'),
   /** WebAuthn relying party for passkeys; defaults to the host in APP_URL. Set it to the shared
-   * parent domain to use the same passkeys as openGym on a sibling subdomain. */
+   * parent domain to use the same passkeys as TamGiacGym on a sibling subdomain. */
   RP_ID: z.string().optional(),
   SESSION_DAYS: z.coerce.number().int().min(1).max(365).default(30),
   REGISTRATION_OPEN: bool(true),
@@ -26,15 +26,15 @@ const schema = z.object({
   /** e.g. "30 days"; how long the operator keeps backups after an account is deleted */
   PRIVACY_BACKUP_RETENTION: z.string().optional(),
 
-  /** openGym server to suggest when linking body weight; otherwise guessed from APP_URL (gym.<domain>). */
+  /** TamGiacGym server to suggest when linking body weight; otherwise guessed from APP_URL (gym.<domain>). */
   OPENGYM_URL: z.string().optional(),
   /** Browser origins allowed to call the integration routes (summary, pairing redeem), comma
-   * separated, e.g. the openGym web app. Defaults to the origin of OPENGYM_URL. Never "*". */
+   * separated, e.g. the TamGiacGym web app. Defaults to the origin of OPENGYM_URL. Never "*". */
   INTEGRATION_ORIGINS: z.string().optional(),
 
   OFF_ENABLED: bool(true),
   OFF_BASE_URL: z.string().default('https://world.openfoodfacts.org'),
-  OFF_USER_AGENT: z.string().default('openNutrition/0.1 (self-hosted; https://github.com/DuarteSantos8/openNutrition)'),
+  OFF_USER_AGENT: z.string().default('TamGiacNutrition/0.1 (self-hosted; https://github.com/syaoranvn/TamGiacNutrition)'),
   OFF_TIMEOUT_MS: z.coerce.number().int().min(500).default(6000),
 
   USDA_ENABLED: bool(false),
@@ -52,6 +52,7 @@ const schema = z.object({
   /** Claude through Anthropic's API: a key from console.anthropic.com (not a Claude.ai login) */
   ANTHROPIC_API_KEY: z.string().optional(),
   ANTHROPIC_MODEL: z.string().optional(),
+  AI_ANTHROPIC_BASE_URL: z.string().optional(),
   /** Claude Code on this server (scripts/claude-code-bridge.mjs): its address and shared secret.
    * Whose photos go there is chosen in the app, by the admin, for their own account only. */
   CLAUDE_CODE_BRIDGE_URL: z.string().optional(),

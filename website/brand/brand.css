@@ -1,5 +1,5 @@
-/* openNutrition brand page: only what that page has on top of ../styles.css (figures on fixed
-   backgrounds, swatches, the do and don't cards). Modelled on opengym.ch/brand. The panels keep their
+/* TamGiacNutrition brand page: only what that page has on top of ../styles.css (figures on fixed
+   backgrounds, swatches, the do and don't cards). Modelled on gym.lethelam.id.vn/brand. The panels keep their
    own background in both themes, because each one shows the logo on a specific colour. */
 .brand-doc figure { margin: 18px 0 0; }
 .bg-stage { background: #0c0e12; border-radius: var(--r-m); aspect-ratio: 16 / 7; display: grid; place-items: center; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07); }
@@ -32,7 +32,7 @@
 .bg-no .bg-panel::after { content: ""; position: absolute; left: -10%; right: -10%; top: 50%; height: 3px; margin-top: -1.5px; background: #e5484d; transform: rotate(-45deg); }
 .bg-retype { font: 700 clamp(15px, 2vw, 21px) Georgia, "Times New Roman", serif; color: #a3e635; }
 
-/* contents column: sub-entries, and the downloads under the menu (as on opengym.ch/brand).
+/* contents column: sub-entries, and the downloads under the menu (as on gym.lethelam.id.vn/brand).
    On phones the two buttons in the page head do that job, so these are hidden with the drawer. */
 .toc .toc-sub { padding-bottom: 0; }
 .toc .toc-sub a { min-height: 30px; padding-left: 14px; font-size: 14px; }

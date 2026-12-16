@@ -17,7 +17,7 @@ describe('pasting an AI answer', () => {
     expect(i.nutrients).toEqual({ energy: 394, fat: 25.5, saturated_fat: 16, protein: 24 })
   })
   it('skips headings and summary lines, also those of a copied day', () => {
-    const text = '# openNutrition, Monday\n# Eaten: 1800 kcal, 100 g protein\n\nBreakfast\n- Egg (50 g): 72 kcal, 6.3 g protein, 0.4 g carbs, 4.8 g fat\nTotal: 72 kcal'
+    const text = '# TamGiacNutrition, Monday\n# Eaten: 1800 kcal, 100 g protein\n\nBreakfast\n- Egg (50 g): 72 kcal, 6.3 g protein, 0.4 g carbs, 4.8 g fat\nTotal: 72 kcal'
     expect(parsePasted(text)!.map((i) => i.name)).toEqual(['Egg'])
   })
   it('works out energy from the macros when only those are given', () => {
@@ -53,7 +53,7 @@ describe('copying a day', () => {
   it('says what was eaten, per meal, with targets and totals', () => {
     expect(text).toBe(
       [
-        '# openNutrition, Monday 7 December 2026',
+        '# TamGiacNutrition, Monday 7 December 2026',
         '# Targets: 2200 kcal, 150 g protein, 2.5 l water',
         '# Eaten: 228 kcal, 10 g protein, 1.2 l water',
         '',

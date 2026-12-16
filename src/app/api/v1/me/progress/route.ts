@@ -22,7 +22,7 @@ export const GET = route(async (req) => {
     passkey: p.n > 0,
     reminder: !!(s.waterReminders?.enabled || s.supplementReminders || s.logReminder?.enabled || s.weeklySummary || s.weighInReminder?.enabled || s.proteinNudge?.enabled),
     imported: i.n > 0,
-    // the openGym step only where an openGym may live (configured, or gym./opengym. next to this server)
+    // the TamGiacGym step only where an TamGiacGym may live (configured, or gym./opengym. next to this server)
     opengym: og.n > 0 ? 'linked' : candidates().length ? 'available' : null,
   })
 })

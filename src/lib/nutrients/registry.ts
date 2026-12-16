@@ -1,6 +1,6 @@
 // The nutrient registry: one canonical code and one canonical unit per nutrient.
 //
-// Every value stored anywhere in openNutrition (catalogue records, diary snapshots,
+// Every value stored anywhere in TamGiacNutrition (catalogue records, diary snapshots,
 // supplement ingredients) uses these codes and these units. Providers are mapped onto
 // them at import time; the UI converts for display only.
 //
@@ -81,7 +81,7 @@ export type NutrientMap = Partial<Record<NutrientCode, number>>
  * Per-nutrient quality marks.
  *  - trace:      source says "traces" / below detection; stored as 0 but not a measured zero
  *  - estimated:  source marks the value as an estimate
- *  - derived:    computed by openNutrition from another value (e.g. sodium from salt, kcal from kJ)
+ *  - derived:    computed by TamGiacNutrition from another value (e.g. sodium from salt, kcal from kJ)
  *  - calculated: computed from a recipe or a chemical form
  *  - partial:    a sum where at least one contributor did not know the value (a lower bound)
  */

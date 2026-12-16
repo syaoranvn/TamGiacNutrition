@@ -1,5 +1,5 @@
 // Text size and Motion (Settings, Look): what is stored is never trusted, the six sizes are
-// openGym's, and the script that runs before the first paint agrees with applyDisplay.
+// TamGiacGym's, and the script that runs before the first paint agrees with applyDisplay.
 import { readFileSync } from 'node:fs'
 import vm from 'node:vm'
 import { afterEach, describe, expect, it } from 'vitest'
@@ -44,7 +44,7 @@ describe('display preferences', () => {
     for (const junk of ['', 'not json', '[]', '{"text":"huge","motion":"none"}', '{"text":7,"motion":true}', '{"text":"__proto__"}', 42]) expect(parseDisplay(junk), String(junk)).toEqual({ text: 'default', motion: 'system' })
   })
 
-  it('has the same six steps as openGym, smallest to largest', () => {
+  it('has the same six steps as TamGiacGym, smallest to largest', () => {
     expect(TEXT_ORDER).toEqual(['smallest', 'small', 'default', 'large', 'larger', 'largest'])
     expect(TEXT_ORDER.map((k) => TEXT_SIZES[k])).toEqual([0.82, 0.9, 1, 1.12, 1.25, 1.4])
   })

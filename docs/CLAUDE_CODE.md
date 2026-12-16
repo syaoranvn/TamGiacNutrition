@@ -1,6 +1,6 @@
 # Meal photos through Claude Code (your own Claude plan, no API key)
 
-If you run your own openNutrition server and have a Claude plan (Pro or Max), your photos can be
+If you run your own TamGiacNutrition server and have a Claude plan (Pro or Max), your photos can be
 read by Claude Code on that server. Nothing extra to pay, no API key.
 
 ## What it is, and who it is for
@@ -8,13 +8,13 @@ read by Claude Code on that server. Nothing extra to pay, no API key.
 [Claude Code](https://code.claude.com) is Anthropic's own program. You install it on your server
 and sign in to it yourself, with your own Claude account. Beside it runs a small service from this
 repository, the bridge (`scripts/claude-code-bridge.mjs`). When you take a meal photo,
-openNutrition hands it to the bridge, the bridge asks the unmodified `claude` program, and the
-answer comes back. openNutrition never sees or stores your Claude login.
+TamGiacNutrition hands it to the bridge, the bridge asks the unmodified `claude` program, and the
+answer comes back. TamGiacNutrition never sees or stores your Claude login.
 
 **It is for your own photos only.** Anthropic's terms say each person has to use their own
 credentials, and that one person's plan may not be passed on to others
 ([Authentication and credential use](https://code.claude.com/docs/en/legal-and-compliance)). So
-openNutrition uses the bridge only for the account that switched it on, and for the other
+TamGiacNutrition uses the bridge only for the account that switched it on, and for the other
 accounts on the server that this admin switches on as their own (a second login, a test
 account). Everyone else on your server keeps the server's normal provider (Ollama, or an API
 key). Do not switch on accounts that belong to other people.
@@ -31,11 +31,11 @@ nowhere for Claude Code to run. They put in an API key instead.
    openssl rand -hex 24          # the secret
    CLAUDE_CODE_BRIDGE_SECRET=<secret> CLAUDE_CODE_BRIDGE_HOST=<address> node scripts/claude-code-bridge.mjs
    ```
-   `CLAUDE_CODE_BRIDGE_HOST` is the address the openNutrition server reaches it at: `127.0.0.1`
+   `CLAUDE_CODE_BRIDGE_HOST` is the address the TamGiacNutrition server reaches it at: `127.0.0.1`
    when both run on the same machine without Docker; with Docker the host's address on the
    Docker or home network. Never an address the internet can reach. Keep it running with systemd
    (an example unit is at the end).
-3. In openNutrition, as the admin: Settings, AI meal photos, **Claude Code on this server**.
+3. In TamGiacNutrition, as the admin: Settings, AI meal photos, **Claude Code on this server**.
    Switch it on, put in the bridge's address (`http://<address>:8788`) and the secret, save. The
    page tells you whether the bridge answers.
 
@@ -73,12 +73,12 @@ for now (wait, or add a food by hand).
 
 ```ini
 [Unit]
-Description=openNutrition: Claude Code bridge (photo analysis with the owner's Claude plan)
+Description=TamGiacNutrition: Claude Code bridge (photo analysis with the owner's Claude plan)
 After=network-online.target
 
 [Service]
-EnvironmentFile=/etc/opennutrition/claude-code-bridge.env
-ExecStart=/usr/bin/node /opt/opennutrition/scripts/claude-code-bridge.mjs
+EnvironmentFile=/etc/tamgiacnutrition/claude-code-bridge.env
+ExecStart=/usr/bin/node /opt/tamgiacnutrition/scripts/claude-code-bridge.mjs
 Restart=on-failure
 User=<the user signed in to Claude Code>
 

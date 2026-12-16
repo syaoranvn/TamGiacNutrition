@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1.7
-# openNutrition: multi-stage build.
+# TamGiacNutrition: multi-stage build.
 #   target "app"   (default) - the Next.js standalone server, small runtime image
 #   target "tools"           - full dependencies for seeding, imports and migrations
 

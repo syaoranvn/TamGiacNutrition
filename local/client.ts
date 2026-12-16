@@ -11,7 +11,7 @@ let bootError: string | null = null
 
 function start(): Worker {
   if (worker) return worker
-  const w = new Worker('/local/w/worker.js', { type: 'module', name: 'openNutrition' })
+  const w = new Worker('/local/w/worker.js', { type: 'module', name: 'TamGiacNutrition' })
   w.addEventListener('message', (ev: MessageEvent<FromWorker>) => {
     const m = ev.data
     if (m.type === 'boot') {

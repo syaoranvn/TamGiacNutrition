@@ -14,7 +14,7 @@ export async function processMealPhoto(input: Uint8Array, maxBytes: number): Pro
   try {
     bitmap = await createImageBitmap(new Blob([input as BlobPart]), { imageOrientation: 'from-image' })
   } catch {
-    throw new HttpError(415, 'unsupported_image', 'This file is not an image openNutrition can read')
+    throw new HttpError(415, 'unsupported_image', 'This file is not an image TamGiacNutrition can read')
   }
   try {
     if (bitmap.width * bitmap.height > MAX_PIXELS) throw new HttpError(413, 'too_large', 'The photo has too many pixels')

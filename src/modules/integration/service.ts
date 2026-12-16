@@ -1,4 +1,4 @@
-// The integration boundary for other apps (first candidate: openGym). Access is by personal
+// The integration boundary for other apps (first candidate: TamGiacGym). Access is by personal
 // access token with explicit scopes, created by the user in Settings. Tokens are shown once
 // and stored hashed. See docs/integration-opengym.md for the contract.
 
@@ -17,7 +17,7 @@ import { DEVICE_SCOPE, isDeviceCode } from '../account/deviceCode'
 
 export const SCOPES = {
   'summary:read': 'Daily nutrition totals, protein meals per day, body weight and your fasting timer (start and goal only; no individual foods, no photos)',
-  'coach:read': 'A coach\'s read-only view: daily totals, the foods eaten, day notes, body weight, measurements, check-ins and openGym sessions with lift trends (no photos, nothing can be changed)',
+  'coach:read': 'A coach\'s read-only view: daily totals, the foods eaten, day notes, body weight, measurements, check-ins and TamGiacGym sessions with lift trends (no photos, nothing can be changed)',
 } as const
 export type Scope = keyof typeof SCOPES
 
@@ -65,7 +65,7 @@ export async function revokeToken(db: Db, userId: string, id: string) {
 
 /* ------------------------------------------------------------------ pairing codes ---- */
 
-/** Same alphabet as openGym's own pairing codes: no 0/O, 1/I. */
+/** Same alphabet as TamGiacGym's own pairing codes: no 0/O, 1/I. */
 const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
 export const PAIR_CODE_TTL_MS = 10 * 60_000
 const PAIR_SCOPES: Scope[] = ['summary:read']
@@ -73,7 +73,7 @@ const PAIR_SCOPES: Scope[] = ['summary:read']
 const normalizeCode = (raw: string) => raw.replace(/[\s-]/g, '').toUpperCase()
 
 /**
- * A fresh pairing code for linking openGym: 8 characters, ten minutes, single use, scope
+ * A fresh pairing code for linking TamGiacGym: 8 characters, ten minutes, single use, scope
  * summary:read. Stored hashed; a new code replaces this person's earlier unused ones.
  */
 export async function createPairCode(db: Db, userId: string, now = new Date()) {
@@ -95,10 +95,10 @@ export const redeemSchema = z.object({
   scopes: z.array(z.string().max(40)).max(8).optional(),
 })
 
-const APP_NAMES: Record<string, string> = { opengym: 'openGym', openrunning: 'openRunning' }
+const APP_NAMES: Record<string, string> = { opengym: 'TamGiacGym', openrunning: 'openRunning' }
 
 /**
- * Trade a pairing code for a token. Wrong, expired or used codes answer 401 (openGym says "the
+ * Trade a pairing code for a token. Wrong, expired or used codes answer 401 (TamGiacGym says "the
  * code did not work"); asking for more than the code allows answers 400. The code is marked used
  * in the same statement that checks it, so two redeems of one code cannot both win.
  */
@@ -143,7 +143,7 @@ export async function pairCodeStatus(db: Db, userId: string, now = new Date()) {
  * Protein meals per day, as Today counts them: the meals (drinks excluded) that reached the
  * protein-meal threshold (0.4 g per kg of the latest weigh-in in the 90 days before, at least
  * 20 g; without a weight a quarter of that day's protein target). Days with neither get no count:
- * openGym never guesses one.
+ * TamGiacGym never guesses one.
  */
 async function proteinMealsByDay(db: Db, user: User, from: string, to: string, targets: Map<string, number | null>) {
   const rows = await db
@@ -197,7 +197,7 @@ export async function summaryV1(db: Db, user: User, from: string, to: string) {
   const pm = await proteinMealsByDay(db, user, from, to, new Map(h.days.map((d) => [d.date, d.targets?.protein ?? null])))
   const fasting = fastingSummary(user.settings.fasting)
   return {
-    schema: 'opennutrition.summary.v1',
+    schema: 'tamgiacnutrition.summary.v1',
     subject: { id: user.id },
     range: { from, to },
     units: { energy: 'kcal', mass: 'g', weight: 'kg' },
@@ -213,7 +213,7 @@ export async function summaryV1(db: Db, user: User, from: string, to: string) {
         complete: !d.incomplete,
         estimatedShare: d.estimatedShare,
         targets: d.targets ? { energy: d.targets.energy ?? null, protein: d.targets.protein ?? null, fibre: d.targets.fibre ?? null } : null,
-        // left out (never null) when it cannot be counted: openGym reads a null as zero meals
+        // left out (never null) when it cannot be counted: TamGiacGym reads a null as zero meals
         ...(pm.has(d.date) ? { proteinMeals: pm.get(d.date)! } : {}),
       })),
     bodyWeights: h.bodyWeights,
@@ -236,10 +236,10 @@ export async function coachView(db: Db, user: User, from: string, to: string) {
   const meals = new Map(user.settings.mealSlots.map((m) => [m.id, m.name]))
   const notes = new Map((await db.select().from(dayNotes).where(and(eq(dayNotes.userId, user.id), gte(dayNotes.date, from), lte(dayNotes.date, to)))).map((n) => [n.date, n.text]))
   const recentCheckIns = await db.select().from(checkIns).where(eq(checkIns.userId, user.id)).orderBy(desc(checkIns.date)).limit(8)
-  // openGym, when linked: what was trained each day and whether the lifts hold up (no exercise details)
+  // TamGiacGym, when linked: what was trained each day and whether the lifts hold up (no exercise details)
   const og = await training(db, user.id, new Date(Date.parse(to + 'T12:00:00Z') - 34 * 86_400_000).toISOString().slice(0, 10), to)
   return {
-    schema: 'opennutrition.coach.v1',
+    schema: 'tamgiacnutrition.coach.v1',
     name: user.displayName.split(' ')[0],
     range: { from, to },
     days: h.days.map((d) => ({

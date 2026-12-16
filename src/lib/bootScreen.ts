@@ -1,5 +1,5 @@
 // The boot screen: the kiwi putting itself together while the app starts, then its seeds going
-// round in a slow wave until the first real screen can draw (openGym does the same with its
+// round in a slow wave until the first real screen can draw (TamGiacGym does the same with its
 // dumbbell). Plain markup and CSS, no script, so it paints with the HTML before anything loads:
 // the server's pages inline it (app/layout.tsx), the phone app's own first screen links it
 // (mobile/shell, whose CSP allows no inline style). Same dark ground as the native launch screen,

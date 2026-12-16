@@ -79,7 +79,7 @@ describe('swapping a single day (#91)', () => {
     expect((await day('2026-10-19')).day).toEqual({ training: false, delta: -150, swapped: true })
   })
 
-  it('openGym: a swap wins over a done workout and over the plan', async () => {
+  it('TamGiacGym: a swap wins over a done workout and over the plan', async () => {
     const { opengymLinks } = await import('@/db/schema')
     await h.db.insert(opengymLinks).values({
       userId: bob.id, baseUrl: 'http://127.0.0.1:9', token: 't',

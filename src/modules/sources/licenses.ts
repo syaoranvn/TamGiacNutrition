@@ -43,7 +43,7 @@ export const LICENSES = {
     id: 'user-contributed',
     name: 'Contributed by a user of this server',
     url: '',
-    attribution: 'Contributed on this openNutrition server',
+    attribution: 'Contributed on this TamGiacNutrition server',
     redistributable: true,
   },
 } satisfies Record<string, LicenseInfo>

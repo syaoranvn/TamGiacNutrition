@@ -1,11 +1,11 @@
-// The iPhone app (mobile/): openNutrition's own pages, loaded from this server inside the app's web
+// The iPhone app (mobile/): TamGiacNutrition's own pages, loaded from this server inside the app's web
 // view, reach the native side through the bridge Capacitor puts into every page (window.Capacitor).
 // No Capacitor package is bundled here; the server's pages stay the same for every browser, and
 // everything below does nothing outside the app.
 //
 // nativePromise answers plain data. Never resolve a promise with a plugin object itself: Capacitor's
 // plugin proxies answer every property, `then` included, so such a promise would never settle (the
-// trap openGym fell into, its issue #42).
+// trap TamGiacGym fell into, its issue #42).
 import { useSyncExternalStore } from 'react'
 
 type Bridge = {
@@ -18,9 +18,9 @@ type Bridge = {
 const bridge = (): Bridge | undefined => (typeof window === 'undefined' ? undefined : (window as unknown as { Capacitor?: Bridge }).Capacitor)
 
 /** The user agent the app adds (capacitor.config.json appendUserAgent), readable before the bridge is. */
-export const APP_USER_AGENT = 'openNutritionApp/'
+export const APP_USER_AGENT = 'TamGiacNutritionApp/'
 
-/** Inside the openNutrition iPhone app (not Safari, not the home-screen web app). */
+/** Inside the TamGiacNutrition iPhone app (not Safari, not the home-screen web app). */
 export function isNativeApp(): boolean {
   if (typeof navigator !== 'undefined' && navigator.userAgent.includes(APP_USER_AGENT)) return true
   return !!bridge()?.isNativePlatform?.()

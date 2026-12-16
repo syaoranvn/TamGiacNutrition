@@ -1,5 +1,5 @@
 'use client'
-// openGym's SwipeRow (frontend/src/components/SwipeRow.jsx): a row you swipe toward the start
+// TamGiacGym's SwipeRow (frontend/src/components/SwipeRow.jsx): a row you swipe toward the start
 // of the line to delete and toward the end to copy. Two panes sit behind the row, each growing
 // with the swipe and holding a real button; at rest they are zero wide and inert.
 import { useEffect, useRef, type ReactNode } from 'react'

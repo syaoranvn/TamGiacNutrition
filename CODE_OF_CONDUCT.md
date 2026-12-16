@@ -1,6 +1,6 @@
 # Code of conduct
 
-openNutrition is a small project, maintained by one person, with people from all over who care about
+TamGiacNutrition is a small project, maintained by one person, with people from all over who care about
 food, training and their data. Keep it a place where anyone can ask a question without feeling stupid.
 
 ## Expected

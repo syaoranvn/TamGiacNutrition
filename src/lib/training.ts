@@ -1,8 +1,8 @@
-// What openGym's training means for eating: strength trends next to the diet, the rough cost of a
+// What TamGiacGym's training means for eating: strength trends next to the diet, the rough cost of a
 // session, and protein spread over the day. Pure functions, used by the server (check-in) and the
 // client (Today). Nothing here changes a target by itself.
 
-/** The compound lifts openGym's catalogue knows by id, with our own short names (i18n keys). Only these
+/** The compound lifts TamGiacGym's catalogue knows by id, with our own short names (i18n keys). Only these
  *  and the person's own named exercises are tracked: a strength trend needs a lift people recognise. */
 export const LIFTS: Record<string, string> = {
   '0025': 'bench',
@@ -21,7 +21,7 @@ export const LIFTS: Record<string, string> = {
 }
 
 export interface LiftBest {
-  /** openGym exercise id */
+  /** TamGiacGym exercise id */
   id: string
   /** a key of LIFTS, or null for the person's own exercise (then `name` is theirs) */
   key: string | null
@@ -30,7 +30,7 @@ export interface LiftBest {
   e1rm: number
 }
 
-/** Epley, as openGym's default; refuses to guess above 12 reps (openGym's REP_CAP). */
+/** Epley, as TamGiacGym's default; refuses to guess above 12 reps (TamGiacGym's REP_CAP). */
 export function e1rm(kg: number, reps: number): number | null {
   if (!(kg > 0) || !(reps >= 1) || reps > 12) return null
   return reps === 1 ? kg : kg * (1 + reps / 30)

@@ -161,7 +161,7 @@ describe('profile, targets, export and deletion', () => {
     const u = await signUp('bye')
     const ex = await call(exportMe, 'GET', '/x', { cookie: u.cookie })
     expect(ex.status).toBe(200)
-    expect(ex.json.format).toBe('opennutrition-export')
+    expect(ex.json.format).toBe('tamgiacnutrition-export')
     expect(JSON.stringify(ex.json)).not.toContain('scrypt$')
     expect((await call(deleteMe, 'DELETE', '/x', { cookie: u.cookie, body: { password: 'wrong' } })).status).toBe(401)
     expect((await call(deleteMe, 'DELETE', '/x', { cookie: u.cookie, body: { password: 'correct horse battery' } })).status).toBe(200)

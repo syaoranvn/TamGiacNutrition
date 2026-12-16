@@ -7,7 +7,7 @@ body:
       value: |
         Thanks for helping with the food data! Products you scan are looked up in Open Food Facts; if a
         scanned product is wrong there, fixing it on [openfoodfacts.org](https://world.openfoodfacts.org)
-        helps everyone. For the foods and supplement labels built into openNutrition, tell me here.
+        helps everyone. For the foods and supplement labels built into TamGiacNutrition, tell me here.
         Please type the values yourself and don't paste text from other apps or websites.
   - type: input
     id: item

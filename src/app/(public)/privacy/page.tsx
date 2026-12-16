@@ -18,7 +18,7 @@ export default function PrivacyPage() {
         <section><h2 className="font-semibold mb-1">Who runs this server</h2>
           <p>
             {op?.name ? <>This server is run by <b>{op.name}</b>{op.contact ? <>, reachable at <b>{op.contact}</b></> : null}. </> : r.data ? <>The person running this server has not added their name yet. Ask whoever sent you the link. </> : null}
-            openNutrition is self-hosted software, so the operator, not the openNutrition project, looks after this instance and your data on it.
+            TamGiacNutrition is self-hosted software, so the operator, not the TamGiacNutrition project, looks after this instance and your data on it.
           </p>
         </section>
         <section><h2 className="font-semibold mb-1">What is stored</h2><p>Your account (email, name, password hash), your diary entries, recipes, saved meals, supplements and intakes, body weight, targets and settings. Meal photos are stored only if you choose a retention period in Settings; by default they are deleted right after analysis. Everything is stored in this server&apos;s database.</p></section>
@@ -35,7 +35,7 @@ export default function PrivacyPage() {
         </section>
         <section><h2 className="font-semibold mb-1">No tracking</h2><p>No advertising, no analytics, no tracking pixels and no telemetry. Product images from Open Food Facts load from their servers when shown.</p></section>
         <section><h2 className="font-semibold mb-1">Your rights</h2><p>Export everything (JSON, or CSV for spreadsheets) and delete your account in Settings at any time. Deleting removes your data from the database. {op?.backupRetention ? <>Backups still hold it for up to {op.backupRetention}.</> : <>Backups the operator made may still hold it for a while; ask them how long.</>}</p></section>
-        <section><h2 className="font-semibold mb-1">Not medical advice</h2><p>openNutrition shows the data you enter and label data from public databases. Targets are set by you. Nothing in the app is medical or dietary advice.</p></section>
+        <section><h2 className="font-semibold mb-1">Not medical advice</h2><p>TamGiacNutrition shows the data you enter and label data from public databases. Targets are set by you. Nothing in the app is medical or dietary advice.</p></section>
       </article>
     </PublicShell>
   )

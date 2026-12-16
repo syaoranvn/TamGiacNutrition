@@ -28,7 +28,7 @@ const pg_trgm = {
   setup: async () => ({ bundlePath: new URL('../pg_trgm.bundle', import.meta.url) }),
 }
 
-const NAME = 'opennutrition'
+const NAME = 'tamgiacnutrition'
 
 /** How far the start has come, for the page's first screen. */
 export type BootStep = 'opening' | 'catalogue' | 'migrating' | 'ready'

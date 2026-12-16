@@ -76,7 +76,7 @@ export function integrationOrigins(): Set<string> {
  * With an allow-list, only its origins. Without one (no INTEGRATION_ORIGINS, no OPENGYM_URL), any
  * http(s) origin: these routes take no cookie, only a pairing code or a bearer token, which a page
  * on any origin needs to have first, so CORS adds no protection there, it only kept a self-hosted
- * openGym on its own subdomain from linking until OPENGYM_URL was set (#70).
+ * TamGiacGym on its own subdomain from linking until OPENGYM_URL was set (#70).
  */
 function originAllowed(origin: string): boolean {
   const list = integrationOrigins()
@@ -98,7 +98,7 @@ function withCors(req: Request, res: Response): Response {
 }
 
 /**
- * A route another app's web page may call from its own origin (openGym reading the summary or
+ * A route another app's web page may call from its own origin (TamGiacGym reading the summary or
  * redeeming a pairing code). It answers with CORS headers for the allowed origins only, without
  * Allow-Credentials, so a browser never sends or reads a session cookie through it. These routes
  * authenticate by bearer token or pairing code, so there is no cookie to protect and the

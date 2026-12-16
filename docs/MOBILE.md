@@ -1,7 +1,7 @@
 # Phone apps
 
-openNutrition has an app for Android and one for iPhone, both in beta. Get them on
-[opennutrition.ch](https://opennutrition.ch/#download).
+TamGiacNutrition has an app for Android and one for iPhone, both in beta. Get them on
+[nuti.lethelam.id.vn](https://nuti.lethelam.id.vn/#download).
 
 ## Where your diary lives
 
@@ -9,7 +9,7 @@ openNutrition has an app for Android and one for iPhone, both in beta. Get them 
 flowchart TB
   start(["First start"]) --> choice{"Where should the diary live?"}
   choice -->|"Use on this phone only"| local["The app runs its own server inside itself<br>PGlite database, 13,600 foods built in<br>no account, works offline"]
-  choice -->|"Your server's address"| server["The app opens your server<br>one diary for every device<br>openGym can link to it"]
+  choice -->|"Your server's address"| server["The app opens your server<br>one diary for every device<br>TamGiacGym can link to it"]
   local -. "Save a backup: one file" .-> file[("backup file")]
 ```
 
@@ -25,8 +25,8 @@ You can switch later in Settings.
 
 | Way | Updates |
 |---|---|
-| The APK from [opennutrition.ch](https://opennutrition.ch/#download) | From inside the app: a notification and a card when a new build is out, Settings, Updates installs it. The download is checked against its SHA-256. |
-| The Google Play beta: join [the tester group](https://groups.google.com/g/opengym-testers), then [become a tester](https://play.google.com/apps/testing/ch.duartesantos.opennutrition) | Through Google Play. |
+| The APK from [nuti.lethelam.id.vn](https://nuti.lethelam.id.vn/#download) | From inside the app: a notification and a card when a new build is out, Settings, Updates installs it. The download is checked against its SHA-256. |
+| The Google Play beta: join [the tester group](https://groups.google.com/g/opengym-testers), then [become a tester](https://play.google.com/apps/testing/vn.id.lethelam.nuti) | Through Google Play. |
 
 Health Connect: switch it on in Settings and each day's energy, macros and water are written to Health
 Connect. Nothing is read back.
@@ -45,7 +45,7 @@ Screen; Chrome: Install app). Offline it shows what it loaded last and queues wh
 
 ### iPhone
 
-`mobile/` is the iPhone app (Capacitor 8), in beta on TestFlight, made the way openGym's is. On the first start it asks for your server's address (checked against `/api/v1/health`), then opens
+`mobile/` is the iPhone app (Capacitor 8), in beta on TestFlight, made the way TamGiacGym's is. On the first start it asks for your server's address (checked against `/api/v1/health`), then opens
 your server in the app; offline it shows its own "server not answering" screen. Inside the app you get a
 **native barcode scanner**, **Apple Health** (the day's energy, macros and water written as dietary
 samples, behind a switch, nothing read), **supplement reminders as local notifications** and haptics; the same
@@ -64,7 +64,7 @@ The `iOS` workflow (`.github/workflows/ios.yml`) compiles it on a macOS runner a
 
 ### Android
 
-The same app for Android: a signed APK from opennutrition.ch and a closed beta on Google Play. It does two things the iPhone app does not:
+The same app for Android: a signed APK from nuti.lethelam.id.vn and a closed beta on Google Play. It does two things the iPhone app does not:
 
 - **Use on this phone only.** The first screen offers it next to the server address: no server, no account, no
   internet needed. The app then runs its own server inside itself (the same route handlers, over PGlite, which is
@@ -72,7 +72,7 @@ The same app for Android: a signed APK from opennutrition.ch and a closed beta o
   still looked up at Open Food Facts when there is a connection. Settings, Your data has **Save a backup** and
   **Restore a backup** (one file with everything), because with no server there is no other copy. How it is put
   together: [local/README.md](../local/README.md).
-- **Updates from inside the app.** The app asks `https://opennutrition.ch/app/version.json` a few times a day, shows a
+- **Updates from inside the app.** The app asks `https://nuti.lethelam.id.vn/app/version.json` a few times a day, shows a
   notification and a card when a newer build is out, and Settings, Updates downloads and installs it over the
   old one (same signing key, so data stays). The download is checked against the SHA-256 in that file and has to
   be this very app in a newer build.
@@ -82,6 +82,6 @@ Photo analysis works in both modes; on the phone alone the person puts in their 
 ```bash
 node scripts/local/build.mjs                       # the on-phone app into .local-out/ (worker, catalogue, screens)
 mobile/scripts/build-android-release.sh out/       # the signed APK (builds the line above if it is missing)
-node mobile/scripts/publish-android.mjs out/openNutrition-x.y.z.apk notes.json   # website/app/ for the updater
+node mobile/scripts/publish-android.mjs out/TamGiacNutrition-x.y.z.apk notes.json   # website/app/ for the updater
 ```
 

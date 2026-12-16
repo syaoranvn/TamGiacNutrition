@@ -1,5 +1,5 @@
 'use client'
-// openGym's line chart (frontend/src/components/LineChart.jsx), ported as is so both apps draw
+// TamGiacGym's line chart (frontend/src/components/LineChart.jsx), ported as is so both apps draw
 // curves the same way: a soft gradient under the line, dotted grid, month ticks, a dashed goal
 // line with its value, a dot on the latest point, and a crosshair with a measured tooltip.
 //

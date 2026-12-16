@@ -1,6 +1,6 @@
-// openGym reads openNutrition (docs/integration-opengym.md, openGym docs/dev/SISTER_APPS.md):
-// pairing codes, CORS for the openGym web app, protein meals per day and the fasting timer in
-// summary.v1. The requests here are the ones openGym's lib/sister-nutrition.js sends.
+// TamGiacGym reads TamGiacNutrition (docs/integration-opengym.md, TamGiacGym docs/dev/SISTER_APPS.md):
+// pairing codes, CORS for the TamGiacGym web app, protein meals per day and the fasting timer in
+// summary.v1. The requests here are the ones TamGiacGym's lib/sister-nutrition.js sends.
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest'
 import { eq } from 'drizzle-orm'
 import { call, freshDb, signUp } from '../helpers'
@@ -23,7 +23,7 @@ let h: Awaited<ReturnType<typeof freshDb>>
 let alice: Awaited<ReturnType<typeof signUp>>
 let bob: Awaited<ReturnType<typeof signUp>>
 const GYM = 'https://gym.example.com'
-// exactly what openGym sends (sister-nutrition.js link())
+// exactly what TamGiacGym sends (sister-nutrition.js link())
 const redeemBody = (code: string) => ({ code, app: 'opengym', scopes: ['summary:read'] })
 const fromGym = { origin: GYM }
 
@@ -44,7 +44,7 @@ afterAll(async () => {
 beforeEach(() => resetRateLimits())
 
 describe('pairing code', () => {
-  it('Settings makes an 8-character code; openGym redeems it once for a summary:read token', async () => {
+  it('Settings makes an 8-character code; TamGiacGym redeems it once for a summary:read token', async () => {
     const c = await call(pair, 'POST', '/x', { cookie: alice.cookie })
     expect(c.status).toBe(201)
     expect(c.json.code).toMatch(/^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{8}$/)
@@ -54,17 +54,17 @@ describe('pairing code', () => {
     expect(JSON.stringify(rows)).not.toContain(c.json.code)
     expect((await call(pairStatus, 'GET', '/x', { cookie: alice.cookie })).json.state).toBe('waiting')
 
-    // openGym strips spaces and dashes and upper-cases; we accept the same forms
+    // TamGiacGym strips spaces and dashes and upper-cases; we accept the same forms
     const typed = c.json.code.slice(0, 4).toLowerCase() + '-' + c.json.code.slice(4)
     const r = await call(redeem, 'POST', '/api/v1/integration/pair/redeem', { body: redeemBody(typed), headers: fromGym })
     expect(r.status).toBe(200)
-    expect(r.json.token).toMatch(/^on_[A-Za-z0-9_-]{16,}$/) // the form openGym accepts
+    expect(r.json.token).toMatch(/^on_[A-Za-z0-9_-]{16,}$/) // the form TamGiacGym accepts
     expect(r.json.scopes).toEqual(['summary:read'])
     expect((await call(pairStatus, 'GET', '/x', { cookie: alice.cookie })).json.state).toBe('used')
 
-    // the token is listed as "openGym", revocable like any other
+    // the token is listed as "TamGiacGym", revocable like any other
     const list = await call(listTokens, 'GET', '/x', { cookie: alice.cookie })
-    const og = list.json.items.find((t: { name: string }) => t.name === 'openGym')
+    const og = list.json.items.find((t: { name: string }) => t.name === 'TamGiacGym')
     expect(og.scopes).toEqual(['summary:read'])
 
     const auth = { authorization: `Bearer ${r.json.token}` }
@@ -121,7 +121,7 @@ describe('pairing code', () => {
   })
 })
 
-describe('CORS for the openGym web app', () => {
+describe('CORS for the TamGiacGym web app', () => {
   it('preflight from the allowed origin, not from a foreign one, never "*"', async () => {
     for (const pre of [redeemPreflight, summaryPreflight]) {
       const ok = await call(pre, 'OPTIONS', '/x', { headers: { origin: GYM, 'access-control-request-method': 'POST', 'access-control-request-headers': 'authorization, content-type' } })
@@ -146,7 +146,7 @@ describe('CORS for the openGym web app', () => {
     expect(s.headers.get('access-control-allow-origin')).toBe(GYM)
     const bad = await call(summary, 'GET', '/x?from=2026-10-01&to=2026-10-02', { headers: { ...fromGym, authorization: 'Bearer on_nope' } })
     expect(bad.status).toBe(401)
-    expect(bad.headers.get('access-control-allow-origin')).toBe(GYM) // so openGym can tell "revoked" from "unreachable"
+    expect(bad.headers.get('access-control-allow-origin')).toBe(GYM) // so TamGiacGym can tell "revoked" from "unreachable"
     const plain = await call(summary, 'GET', '/x?from=2026-10-01&to=2026-10-02', { headers: { authorization: `Bearer ${r.json.token}` } })
     expect(plain.headers.get('access-control-allow-origin')).toBeNull()
   })
@@ -227,7 +227,7 @@ describe('summary.v1 extras', () => {
     expect(s.json.days[0].proteinMeals).toBe(1)
   })
 
-  it('fasting is left out while the timer is off, and sent as openGym reads it when on', async () => {
+  it('fasting is left out while the timer is off, and sent as TamGiacGym reads it when on', async () => {
     expect('fasting' in (await read(D1, D3)).json).toBe(false)
     const past = [{ start: '2026-11-02T20:00:00.000Z', end: '2026-11-03T12:00:00.000Z' }]
     await call(patchMe, 'PATCH', '/x', { cookie: alice.cookie, body: { settings: { fasting: { enabled: true, goalHours: 16, startedAt: '2026-11-03T20:00:00.000Z', past } } } })

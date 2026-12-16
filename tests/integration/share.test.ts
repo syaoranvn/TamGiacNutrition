@@ -34,7 +34,7 @@ describe('coach share link', () => {
     await call(revoke, 'DELETE', '/x', { cookie: alice.cookie, params: { id: tok.json.record.id } })
     expect((await call(share, 'GET', '/x', { headers: auth })).status).toBe(401)
   })
-  it('adds the openGym sessions of each day and the lift trends when linked', async () => {
+  it('adds the TamGiacGym sessions of each day and the lift trends when linked', async () => {
     const { opengymLinks } = await import('@/db/schema')
     const bench = (e: number) => [{ id: '0025', key: 'bench', name: null, e1rm: e }]
     await h.db.insert(opengymLinks).values({

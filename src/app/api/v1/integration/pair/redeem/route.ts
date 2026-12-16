@@ -4,8 +4,8 @@ import { body, clientIp, corsPreflight, corsRoute, json, limit } from '@/server/
 import { LIMITS } from '@/server/ratelimit'
 
 /**
- * openGym trades the code from Settings → Connected apps for a summary:read token. Public (the
- * code is the credential), rate limited per address like a sign-in, callable from openGym's web
+ * TamGiacGym trades the code from Settings → Connected apps for a summary:read token. Public (the
+ * code is the credential), rate limited per address like a sign-in, callable from TamGiacGym's web
  * origin (INTEGRATION_ORIGINS).
  */
 export const POST = corsRoute(async (req) => {

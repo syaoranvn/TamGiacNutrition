@@ -19,7 +19,7 @@ CREATE INDEX diary_user_rev_idx ON diary_entries (user_id, rev);
 ```
 
 **Why:** today a deleted entry is just gone, so a second device or a Health writer cannot learn about the
-delete. A global monotonic `rev` gives `GET /api/v1/changes?since=<rev>` for free and matches openGym's
+delete. A global monotonic `rev` gives `GET /api/v1/changes?since=<rev>` for free and matches TamGiacGym's
 `_rev` idea without its whole-document conflicts. Deletes become `deleted_at` + a nightly purge after 30 days.
 Reads add `WHERE deleted_at IS NULL` (one helper in each service).
 
@@ -30,7 +30,7 @@ export const nutritionTargets = pgTable('nutrition_targets', {
   // existing columns ...
   /** null = every day; 0..6 = only that weekday (0 = Sunday) */
   weekday: integer('weekday'),
-  /** null = any day; 'training' | 'rest' = only on days openGym plans as such */
+  /** null = any day; 'training' | 'rest' = only on days TamGiacGym plans as such */
   dayKind: text('day_kind', { enum: ['training', 'rest'] }),
 }, (t) => [uniqueIndex('targets_user_date_uq').on(t.userId, t.effectiveFrom, t.weekday, t.dayKind)])
 ```
@@ -116,9 +116,9 @@ synonyms: jsonb('synonyms').$type<string[]>().notNull().default([]),  // incl. D
 
 Ranking: `similarity(search_text) * 0.6 + user_history_boost * 0.25 + log(popularity+1) * 0.1 + short_name
 bonus * 0.05`. **Why:** fixes B4 (overripe bananas first) without a search engine. `commonName` can be filled
-by a curated CSV for the top 500 foods (like openGym's exercise alias table).
+by a curated CSV for the top 500 foods (like TamGiacGym's exercise alias table).
 
-## 7. App links (openGym and others)
+## 7. App links (TamGiacGym and others)
 
 ```ts
 export const appLinks = pgTable('app_links', {
@@ -164,7 +164,7 @@ export const passkeys = pgTable('passkeys', {
 // users.password_hash becomes nullable (passkey-only accounts)
 ```
 
-Same model as openGym's `passkeys-store.js`. `RP_ID` env so operators hosting both apps under one domain
+Same model as TamGiacGym's `passkeys-store.js`. `RP_ID` env so operators hosting both apps under one domain
 can share credentials.
 
 ## 9. Imports and exports
@@ -180,10 +180,10 @@ can share credentials.
 
 - `users.settings.weekStartsOn` (0/1) for the week strip and weekly averages.
 - `users.settings.fasting` `{ enabled, window: '16:8', start: '20:00' }`, no table needed.
-- `body_measurements` (waist, body fat %) only if openGym does not take it: keep one owner.
+- `body_measurements` (waist, body fat %) only if TamGiacGym does not take it: keep one owner.
 
 ## What not to change
 
 - Keep nutrients as jsonb maps with "absent = unknown". It is the app's best idea.
 - Keep snapshots. Every new table that logs something gets one.
-- Do not share a database with openGym, even on the same Postgres server.
+- Do not share a database with TamGiacGym, even on the same Postgres server.

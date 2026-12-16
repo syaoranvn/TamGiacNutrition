@@ -6,8 +6,8 @@ export async function GET() {
   try {
     const db = await getDb()
     await db.execute(sql`select 1`)
-    // `app` lets the iPhone app's server picker tell an openNutrition server from any other site
-    return json({ ok: true, app: 'openNutrition' })
+    // `app` lets the iPhone app's server picker tell an TamGiacNutrition server from any other site
+    return json({ ok: true, app: 'TamGiacNutrition' })
   } catch {
     return json({ ok: false }, { status: 503 })
   }

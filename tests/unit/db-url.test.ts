@@ -4,12 +4,12 @@ import { safeDatabaseUrl } from '@/db/url'
 
 describe('DATABASE_URL with a raw password', () => {
   it('encodes # @ / ? % in the password', () => {
-    const u = safeDatabaseUrl('postgres://opennutrition:a#b@c/d?e%f@db:5432/opennutrition')
-    expect(u).toBe('postgres://opennutrition:a%23b%40c%2Fd%3Fe%25f@db:5432/opennutrition')
+    const u = safeDatabaseUrl('postgres://tamgiacnutrition:a#b@c/d?e%f@db:5432/tamgiacnutrition')
+    expect(u).toBe('postgres://tamgiacnutrition:a%23b%40c%2Fd%3Fe%25f@db:5432/tamgiacnutrition')
     const parsed = new URL(u)
     expect(decodeURIComponent(parsed.password)).toBe('a#b@c/d?e%f')
     expect(parsed.hostname).toBe('db')
-    expect(parsed.pathname).toBe('/opennutrition')
+    expect(parsed.pathname).toBe('/tamgiacnutrition')
   })
   it('leaves a clean or already encoded URL alone, and keeps query options', () => {
     expect(safeDatabaseUrl('postgres://u:simple@db:5432/x')).toBe('postgres://u:simple@db:5432/x')

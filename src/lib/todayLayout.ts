@@ -8,7 +8,7 @@ export const TODAY_CARDS = ['week', 'overview', 'fits', 'drinks', 'fasting', 'me
 export type TodayCard = (typeof TODAY_CARDS)[number]
 /** cards that can be moved but never switched off: without them Today is not Today */
 export const TODAY_ALWAYS: readonly TodayCard[] = ['overview', 'meals']
-/** things on Today that can be switched off but have no place of their own in the order: the openGym
+/** things on Today that can be switched off but have no place of their own in the order: the TamGiacGym
  *  chips in the header row, and the protein-meals dots inside the overview card */
 export const TODAY_EXTRAS = ['training', 'pmeals'] as const
 export type TodayExtra = (typeof TODAY_EXTRAS)[number]

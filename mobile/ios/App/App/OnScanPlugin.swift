@@ -67,7 +67,7 @@ final class OnScanViewController: UIViewController, AVCaptureMetadataOutputObjec
     private let formats: Set<String>
     private var answer: ((String?, String?, String?) -> Void)?
     private let session = AVCaptureSession()
-    private let queue = DispatchQueue(label: "openNutrition.scan")
+    private let queue = DispatchQueue(label: "TamGiacNutrition.scan")
     private var previewLayer: AVCaptureVideoPreviewLayer?
     private let aim = CAShapeLayer()
     private let shade = CAShapeLayer()

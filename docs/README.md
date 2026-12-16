@@ -1,16 +1,16 @@
-# openNutrition documentation
+# TamGiacNutrition documentation
 
 Pick the part that matches what you are doing. For a quick question, try the [FAQ](FAQ.md) first.
-The guide for people using the app is also on [opennutrition.ch/docs](https://opennutrition.ch/docs).
+The guide for people using the app is also on [nuti.lethelam.id.vn/docs](https://nuti.lethelam.id.vn/docs).
 
 ## Using the app
 
 | Guide | Read it when |
 |---|---|
-| [FAQ](FAQ.md) | You have a quick question: cost, phones, openGym, your data, the food data |
+| [FAQ](FAQ.md) | You have a quick question: cost, phones, TamGiacGym, your data, the food data |
 | [Phone apps](MOBILE.md) | You want the Android or iPhone app, or wonder about "on this phone only" vs your own server |
 | [How your targets are worked out](TARGETS.md) | You want to know where a number comes from, and why the check-in moves it |
-| [openGym integration](integration-opengym.md) | You use openGym too and want both apps to know about each other |
+| [TamGiacGym integration](integration-opengym.md) | You use TamGiacGym too and want both apps to know about each other |
 | [Known limitations](limitations.md) | Something seems missing and you want to know if that is on purpose |
 
 ## Hosting it

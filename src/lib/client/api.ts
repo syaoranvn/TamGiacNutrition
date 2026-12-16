@@ -113,7 +113,7 @@ const subs = new Set<() => void>()
 const notify = () => subs.forEach((f) => f())
 
 // one request per path at a time: two cards asking for the same thing share it (Today asked for
-// the openGym training twice). `fresh` (after a write, a reload, back online) always asks again,
+// the TamGiacGym training twice). `fresh` (after a write, a reload, back online) always asks again,
 // and only the newest answer for a path is kept.
 const inflight = new Map<string, { n: number; p: Promise<void> }>()
 let seq = 0

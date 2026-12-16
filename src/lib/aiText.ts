@@ -1,5 +1,5 @@
 // Food as plain text an AI chat understands, and back (Discord: "copy the day for an LLM",
-// "paste the AI's answer during logging"). Works without any AI set up in openNutrition: the
+// "paste the AI's answer during logging"). Works without any AI set up in TamGiacNutrition: the
 // person uses whatever chat they already have, and only text crosses the clipboard.
 //
 // One line format both ways, so a day copied out, edited by an AI and pasted back reads again:
@@ -58,7 +58,7 @@ export function nutrientLine(n: Partial<Record<string, number>>): string {
 
 /** The day as text for an AI chat: summary lines start with "#", so pasting the text back skips them. */
 export function dayText(d: DayTextInput): string {
-  const lines = [`# openNutrition, ${d.title}`]
+  const lines = [`# TamGiacNutrition, ${d.title}`]
   if (d.targets && Object.keys(d.targets).length) lines.push(`# Targets: ${nutrientLine(d.targets)}${d.targets.water ? `, ${round1(d.targets.water / 1000)} l water` : ''}`)
   lines.push(`# Eaten: ${nutrientLine(d.totals) || 'nothing yet'}${d.waterMl ? `, ${round1(d.waterMl / 1000)} l water` : ''}`)
   for (const m of d.meals) {
@@ -73,7 +73,7 @@ export function dayText(d: DayTextInput): string {
 /** What to ask any AI chat for, so its answer pastes straight back in. */
 export function aiPrompt(language: string): string {
   return [
-    'I track my food in openNutrition. For the meal I describe below (or the photo I send), list every food on its own line,',
+    'I track my food in TamGiacNutrition. For the meal I describe below (or the photo I send), list every food on its own line,',
     'with your best estimate for the whole portion I ate, in exactly this form and nothing else:',
     '- Name (amount in g): 000 kcal, 00 g protein, 00 g carbs, 00 g fat, 0 g fibre',
     `Write the names in ${language}.`,

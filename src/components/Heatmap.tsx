@@ -1,5 +1,5 @@
 'use client'
-// openGym's activity heatmap (frontend/src/components/Heatmap.jsx), the same grid of 53 weeks
+// TamGiacGym's activity heatmap (frontend/src/components/Heatmap.jsx), the same grid of 53 weeks
 // and the same accent ramp, shaded here by how close each day came to the chosen goal. A day
 // with food but no target for that goal shows as logged (lowest step). Tap a day to open it.
 import { useEffect, useRef } from 'react'

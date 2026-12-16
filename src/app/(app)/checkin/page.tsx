@@ -250,7 +250,7 @@ export default function CheckInPage() {
   )
 }
 
-/** openGym's lifts next to the diet: is strength holding on this cut? Only lifts trained in both windows. */
+/** TamGiacGym's lifts next to the diet: is strength holding on this cut? Only lifts trained in both windows. */
 function StrengthCard({ training, pace, onSlow, paceLabel }: { training: NonNullable<CheckInState['training']>; pace: number; onSlow: (kgPerWeek: number) => void; paceLabel: (kg: number) => string }) {
   const { t, fmt } = useApp()
   const cutting = pace < 0

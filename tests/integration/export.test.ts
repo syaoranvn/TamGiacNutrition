@@ -32,7 +32,7 @@ describe('CSV export (B12)', () => {
     const r = await call(exportMe, 'GET', '/api/v1/me/export?format=csv&kind=diary', { cookie: alice.cookie })
     expect(r.status).toBe(200)
     expect(r.headers.get('content-type')).toContain('text/csv')
-    expect(r.headers.get('content-disposition')).toMatch(/opennutrition-diary-\d{4}-\d{2}-\d{2}\.csv/)
+    expect(r.headers.get('content-disposition')).toMatch(/tamgiacnutrition-diary-\d{4}-\d{2}-\d{2}\.csv/)
     const lines = (r.json as string).replace(/^﻿/, '').trim().split('\r\n')
     expect(lines[0]).toBe('date,meal,name,brand,amount,unit,grams_or_ml,estimated,energy_kcal,protein_g')
     expect(lines[1]).toBe('2026-10-14,lunch,"Pasta, ""al dente""",,1,serving,,true,650,25')

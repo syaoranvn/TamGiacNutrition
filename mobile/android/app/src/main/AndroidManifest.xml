@@ -78,7 +78,7 @@
 
     <!-- Permissions -->
 
-    <!-- The person's own openNutrition server. -->
+    <!-- The person's own TamGiacNutrition server. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- Scanning a barcode, and a photo of a meal or a nutrition label. Asked for when the person
          taps Scan or the camera button, not before. The app also runs on a device without a camera. -->

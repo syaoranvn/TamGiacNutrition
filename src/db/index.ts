@@ -76,7 +76,7 @@ export async function warnIfBehind(client: { unsafe: (q: string) => Promise<unkn
     const n = countPending(files, last)
     if (n > 0)
       console.error(
-        `\n*** openNutrition: the database is ${n} migration${n === 1 ? '' : 's'} behind this version, and AUTO_MIGRATE is off. ***\n` +
+        `\n*** TamGiacNutrition: the database is ${n} migration${n === 1 ? '' : 's'} behind this version, and AUTO_MIGRATE is off. ***\n` +
           '*** Parts of the app will fail until it is migrated. Either set AUTO_MIGRATE=true (or remove AUTO_MIGRATE=false from .env) and restart, ***\n' +
           '*** or run: docker compose --profile tools run --rm tools npm run db:migrate   (npm run db:migrate outside Docker) ***\n',
       )

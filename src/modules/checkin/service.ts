@@ -9,7 +9,7 @@ import { consecutiveDays, estimateExpenditure, KCAL_PER_KG, proposeTargets } fro
 import { paceKgPerWeek, suggestTargets } from '@/lib/targets'
 import { liftTrends, sessionKcal, strengthVerdict } from '@/lib/training'
 import { HttpError } from '@/server/http'
-import { training as openGymTraining } from '../integration/opengym'
+import { training as TamGiacGymTraining } from '../integration/opengym'
 import type { User } from '@/server/session'
 import { setTargets, targetHistory, targetsOn } from '../account/service'
 
@@ -113,8 +113,8 @@ export async function checkInState(db: Db, user: User, today: string) {
   const proposal = ready ? proposeTargets({ tdee: est.tdee, trendKg: trendKg!, kgPerWeek: pace.kgPerWeek, current, floor: floorFor(user), perKg: user.settings.macroPerKg }) : null
   // what is still missing before the first estimate, in plain numbers
   const recent = days.slice(-21)
-  // openGym: strength next to the diet, and what the sessions roughly cost (already inside the estimate)
-  const og = await openGymTraining(db, user.id, addDays(today, -34), today)
+  // TamGiacGym: strength next to the diet, and what the sessions roughly cost (already inside the estimate)
+  const og = await TamGiacGymTraining(db, user.id, addDays(today, -34), today)
   const recentSessions = og.workouts.filter((w) => w.d >= addDays(today, -20) && w.d <= to)
   const trends = og.linked ? liftTrends(og.workouts, today) : []
   const trainingInfo = og.linked

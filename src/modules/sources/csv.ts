@@ -2,7 +2,7 @@
 // menu. One row per food, a header row naming the columns; values per 100 g (or 100 ml, or one
 // serving with --per=serving). Server admins import it with `npm run import:csv` (#64, idea by
 // @crackedpotato007). Columns are matched loosely: "Energy (kcal)", "energy_kcal" and "Calories"
-// are the same column, and any nutrient openNutrition knows can be a column under its code.
+// are the same column, and any nutrient TamGiacNutrition knows can be a column under its code.
 import { isNutrientCode, NUTRIENT_BY_CODE, type NutrientCode, type NutrientFlags, type NutrientMap } from '@/lib/nutrients/registry'
 import type { NormalizedFood } from './types'
 

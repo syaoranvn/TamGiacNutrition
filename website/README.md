@@ -1,26 +1,26 @@
-# The openNutrition website
+# The TamGiacNutrition website
 
 Plain hand-written HTML, CSS and a little vanilla JavaScript. No build step, no framework, no
 external fonts, no CDN, no tracker. It works opened straight from the file system (`file://`) and
 behind nginx.
 
-Every page carries `<meta name="robots" content="noindex">` while openNutrition is a private beta.
+Every page carries `<meta name="robots" content="noindex">` while TamGiacNutrition is a private beta.
 Take it out only when the project goes public.
 
 ## Pages
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The product page: hero, logging, targets, how the numbers are calculated, vitamins, supplements, openGym, privacy, comparison, quick start, FAQ teaser |
+| `index.html` | The product page: hero, logging, targets, how the numbers are calculated, vitamins, supplements, TamGiacGym, privacy, comparison, quick start, FAQ teaser |
 | `docs.html` | Self-hosting docs with a contents column (sticky on wide screens, a drawer on phones) |
 | `faq.html` | 24 questions in five groups, each one a `<details>` with its own `id` to link to |
-| `brand.html` | Brand page: logo with its construction, versions, clear space, do and don't, colour, type, voice, openGym, downloads. The contents column has the two download buttons under the menu on wide screens; on phones the buttons in the page head do that job |
+| `brand.html` | Brand page: logo with its construction, versions, clear space, do and don't, colour, type, voice, TamGiacGym, downloads. The contents column has the two download buttons under the menu on wide screens; on phones the buttons in the page head do that job |
 | `about.html`, `privacy.html` | Short text pages |
 | `styles.css` | One stylesheet for every page. Colours are tokens on `:root`; dark is the default, light follows the system |
 | `site.js` | Theme button, phone menu, copy buttons on code, the contents column and its scrollspy, reveal on scroll. Every page is complete without it |
 | `brand/brand.css`, `brand/brand.js` | Only what the brand page needs (figures, swatches that copy their hex value) |
-| `brand/kit/` | The downloadable logo files, copied from `../assets/logo/`, the handbook `opennutrition-brand-guidelines.pdf` (made by `../scripts/brand/`), plus `opennutrition-brand-kit.zip` |
-| `img/` | Screenshots as WebP, the favicon and touch icon, and openGym's own icon for the two "sister apps" figures |
+| `brand/kit/` | The downloadable logo files, copied from `../assets/logo/`, the handbook `tamgiacnutrition-brand-guidelines.pdf` (made by `../scripts/brand/`), plus `tamgiacnutrition-brand-kit.zip` |
+| `img/` | Screenshots as WebP, the favicon and touch icon, and TamGiacGym's own icon for the two "sister apps" figures |
 
 ## Editing
 
@@ -45,18 +45,18 @@ into `../assets/logo/` and the three icons in `img/`. After a logo change, copy 
 rebuild the zip:
 
 ```bash
-cp ../assets/logo/opennutrition-mark*.svg ../assets/logo/opennutrition-wordmark* brand/kit/logo/
-cp ../assets/logo/opennutrition-icon-* brand/kit/icons/
-cd brand/kit && rm -f opennutrition-brand-kit.zip && zip -r -9 opennutrition-brand-kit.zip logo icons colors README.txt opennutrition-brand-guidelines.pdf
+cp ../assets/logo/tamgiacnutrition-mark*.svg ../assets/logo/tamgiacnutrition-wordmark* brand/kit/logo/
+cp ../assets/logo/tamgiacnutrition-icon-* brand/kit/icons/
+cd brand/kit && rm -f tamgiacnutrition-brand-kit.zip && zip -r -9 tamgiacnutrition-brand-kit.zip logo icons colors README.txt tamgiacnutrition-brand-guidelines.pdf
 ```
 
 (The zip in the repository was built with Python's `zipfile`, because `zip` was not installed on
-the build machine. The result is the same, with the files under `opennutrition-brand-kit/`.)
+the build machine. The result is the same, with the files under `tamgiacnutrition-brand-kit/`.)
 
 ## The brand guidelines PDF
 
-`brand/kit/opennutrition-brand-guidelines.pdf` is a 29 page A4 handbook in the same document style
-as openGym's. It is not written by hand: `../scripts/brand/book.py` writes the print HTML and
+`brand/kit/tamgiacnutrition-brand-guidelines.pdf` is a 29 page A4 handbook in the same document style
+as TamGiacGym's. It is not written by hand: `../scripts/brand/book.py` writes the print HTML and
 `../scripts/brand/render-book.mjs` prints it with headless Chrome. From the repository root:
 
 ```bash
@@ -92,17 +92,17 @@ After a new PDF, rebuild the zip so it carries the new one (same layout as the `
 python3 - <<'PY'
 import os, zipfile
 K = 'website/brand/kit'
-with zipfile.ZipFile(K + '/opennutrition-brand-kit.zip', 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+with zipfile.ZipFile(K + '/tamgiacnutrition-brand-kit.zip', 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
     for d, _, fs in sorted(os.walk(K)):
         for f in sorted(fs):
             p = os.path.relpath(os.path.join(d, f), K)
             if not p.endswith('.zip') and not f.startswith('.'):
-                z.write(os.path.join(K, p), 'opennutrition-brand-kit/' + p)
+                z.write(os.path.join(K, p), 'tamgiacnutrition-brand-kit/' + p)
 PY
 ```
 
-`img/opengym-icon-512.png` is openGym's own icon, copied from the openGym website. Replace it with
-a new copy if openGym's icon changes; never redraw it.
+`img/opengym-icon-512.png` is TamGiacGym's own icon, copied from the TamGiacGym website. Replace it with
+a new copy if TamGiacGym's icon changes; never redraw it.
 
 ## Deploy
 
@@ -119,4 +119,4 @@ location / { try_files $uri $uri.html $uri/ =404; }
 ```
 
 There is no cache busting on `styles.css` and `site.js`. If a proxy or CDN in front caches them,
-add a `?v=N` to the links in all six pages and bump it on every change, as opengym.ch does.
+add a `?v=N` to the links in all six pages and bump it on every change, as gym.lethelam.id.vn does.

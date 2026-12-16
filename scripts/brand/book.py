@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""openNutrition brand guidelines: the handbook as print HTML (A4 portrait, Inter, the same document
-style as openGym's brand guidelines). render-book.mjs prints it to
-website/brand/kit/opennutrition-brand-guidelines.pdf.
+"""TamGiacNutrition brand guidelines: the handbook as print HTML (A4 portrait, Inter, the same document
+style as TamGiacGym's brand guidelines). render-book.mjs prints it to
+website/brand/kit/tamgiacnutrition-brand-guidelines.pdf.
 
   INTER_DIR=/path/with/inter-latin-{400,600,700}.woff2 python3 scripts/brand/book.py <kit-dir> > book.html
   python3 scripts/brand/book.py --construction      # the two construction drawings, for website/brand.html
@@ -163,7 +163,7 @@ def svg(name, extra=''):
     s = open(os.path.join(KIT, name)).read().replace('id="k"', f'id="k{_n[0]}"').replace('url(#k)', f'url(#k{_n[0]})')
     return re.sub(r'width="[^"]*"\s*height="[^"]*"', f'width="100%" {extra}', s, count=1)
 def mark(c='', w='100%'):
-    s = svg('logo/opennutrition-mark.svg', 'style="display:block"')
+    s = svg('logo/tamgiacnutrition-mark.svg', 'style="display:block"')
     return f'<div style="width:{w}">{s.replace(GREEN, c) if c else s}</div>'
 def tile(name, w, round_=False):
     return f'<div style="width:{w};border-radius:{"50%" if round_ else "23%"};overflow:hidden;line-height:0">{svg("icons/" + name, "style=display:block")}</div>'
@@ -171,13 +171,13 @@ def img(path, style=''):
     return f'<img src="{path}" style="display:block;{style}">'
 def data(path, mime='image/png'):
     return f'data:{mime};base64,' + base64.b64encode(open(os.path.join(ROOT, path), 'rb').read()).decode()
-WORD_DARK, WORD_LIGHT = 'logo/opennutrition-wordmark-dark.png', 'logo/opennutrition-wordmark-light.png'
+WORD_DARK, WORD_LIGHT = 'logo/tamgiacnutrition-wordmark-dark.png', 'logo/tamgiacnutrition-wordmark-light.png'
 
 CSS = fonts() + f'''
 @page {{ size: A4; margin: 18mm 16mm 18mm;
-  @top-left {{ content: "openNutrition brand guidelines"; font: 600 7pt/1 Inter, sans-serif; color: #9aa0ad; letter-spacing: .02em; }}
+  @top-left {{ content: "TamGiacNutrition brand guidelines"; font: 600 7pt/1 Inter, sans-serif; color: #9aa0ad; letter-spacing: .02em; }}
   @top-right {{ content: "Version {VERSION} · {DATE}"; font: 7pt/1 Inter, sans-serif; color: #9aa0ad; }}
-  @bottom-left {{ content: "opennutrition.ch/brand"; font: 7pt/1 Inter, sans-serif; color: #9aa0ad; }}
+  @bottom-left {{ content: "nuti.lethelam.id.vn/brand"; font: 7pt/1 Inter, sans-serif; color: #9aa0ad; }}
   @bottom-right {{ content: "Page " counter(page) " of " counter(pages); font: 7pt/1 Inter, sans-serif; color: #9aa0ad; }} }}
 @page cover {{ size: A4; margin: 0; @top-left {{ content: none }} @top-right {{ content: none }} @bottom-left {{ content: none }} @bottom-right {{ content: none }} }}
 @page chapter {{ size: A4; margin: 0; @top-left {{ content: none }} @top-right {{ content: none }} @bottom-left {{ content: none }} @bottom-right {{ content: none }} }}
@@ -242,22 +242,22 @@ add(f'''<section class="cover"><div style="position:absolute;inset:0;background:
 <div style="position:absolute;left:18mm;right:18mm;bottom:26mm">
 <p style="color:{GREEN};font-weight:700;letter-spacing:.12em;font-size:8pt;text-transform:uppercase;margin:0 0 8pt">Brand guidelines</p>
 <p style="font-size:46pt;font-weight:700;letter-spacing:-.04em;line-height:.98;margin:0 0 12pt;max-width:none">Eat like<br>you <span style="color:{GREEN}">train.</span></p>
-<p style="font-size:9pt;color:#9aa0ad;margin:0">Version {VERSION} · {DATE} · opennutrition.ch/brand</p></div></section>''')
+<p style="font-size:9pt;color:#9aa0ad;margin:0">Version {VERSION} · {DATE} · nuti.lethelam.id.vn/brand</p></div></section>''')
 
 # ---- document info + contents
 add(f'''<div><div class="sec"><span class="n">00</span><h2>About this document</h2></div>
-<p class="lead">This handbook describes how openNutrition looks and sounds: the kiwi logo and how it is drawn, the colours it shares with openGym, the type, the app icon and the voice. It is the reference for everyone who builds, writes about or contributes to openNutrition.</p>
+<p class="lead">This handbook describes how TamGiacNutrition looks and sounds: the kiwi logo and how it is drawn, the colours it shares with TamGiacGym, the type, the app icon and the voice. It is the reference for everyone who builds, writes about or contributes to TamGiacNutrition.</p>
 <div class="grid2"><div><table>
 <tr><th colspan="2">Document</th></tr>
-<tr><td class="muted">Title</td><td><b>openNutrition brand guidelines</b></td></tr>
+<tr><td class="muted">Title</td><td><b>TamGiacNutrition brand guidelines</b></td></tr>
 <tr><td class="muted">Version</td><td>{VERSION}</td></tr><tr><td class="muted">Date</td><td>{DATE}</td></tr>
-<tr><td class="muted">Owner</td><td>Duarte Santos, openNutrition maintainer</td></tr>
+<tr><td class="muted">Owner</td><td>Duarte Santos, TamGiacNutrition maintainer</td></tr>
 <tr><td class="muted">Applies to</td><td>The web app, the iPhone app in preparation, the website and documents</td></tr>
 <tr><td class="muted">Product status</td><td>Private beta. Not released, no store app.</td></tr>
-<tr><td class="muted">Downloads</td><td>opennutrition.ch/brand</td></tr></table></div>
+<tr><td class="muted">Downloads</td><td>nuti.lethelam.id.vn/brand</td></tr></table></div>
 <div><table><tr><th>Version</th><th>Date</th><th>Change</th></tr>
-<tr><td>1.0</td><td>{DATE_SHORT}</td><td>First edition: the kiwi mark and its construction, the colours shared with openGym, type, voice.</td></tr></table>
-<div class="callout"><b>The one rule.</b> Use the official files from opennutrition.ch/brand. Never redraw, recolour, turn or mirror the logo.</div></div></div>
+<tr><td>1.0</td><td>{DATE_SHORT}</td><td>First edition: the kiwi mark and its construction, the colours shared with TamGiacGym, type, voice.</td></tr></table>
+<div class="callout"><b>The one rule.</b> Use the official files from nuti.lethelam.id.vn/brand. Never redraw, recolour, turn or mirror the logo.</div></div></div>
 <h3 style="margin-top:16pt">Contents</h3>
 <table class="toc">
 <tr><td class="n">01</td><td>Brand foundations</td><td class="muted">Mission, promise, audience, where it stands</td></tr>
@@ -267,26 +267,26 @@ add(f'''<div><div class="sec"><span class="n">00</span><h2>About this document</
 <tr><td class="n">05</td><td>Icons and platform marks</td><td class="muted">App icon, its four versions, where each is used</td></tr>
 <tr><td class="n">06</td><td>Design principles</td><td class="muted">The rules the app keeps, interface, website</td></tr>
 <tr><td class="n">07</td><td>Imagery</td><td class="muted">Screenshots, and what does not exist yet</td></tr>
-<tr><td class="n">08</td><td>Voice and tone</td><td class="muted">How openNutrition writes, in six languages</td></tr>
+<tr><td class="n">08</td><td>Voice and tone</td><td class="muted">How TamGiacNutrition writes, in six languages</td></tr>
 <tr><td class="n">09</td><td>Applications</td><td class="muted">Where the brand appears today</td></tr>
 <tr><td class="n">10</td><td>Using the brand</td><td class="muted">Permissions, licences, files, contact</td></tr></table></div>''')
 
 # ---- 01 foundations
-chapter('01', 'Brand foundations', 'What openNutrition is for, and why it looks like openGym\'s sister.')
+chapter('01', 'Brand foundations', 'What TamGiacNutrition is for, and why it looks like TamGiacGym\'s sister.')
 section('01.1', 'Mission and promise', 'A food, supplement and body-weight tracker that runs on your own server. Made for people who already write down their sets.')
-add('''<div class="grid2"><div><h3>Mission</h3><p>openGym tracks training. What you lift depends a lot on what you eat. openNutrition is the kitchen side of openGym: it helps people who train to log food quickly and to get targets that follow what they really burn.</p>
-<h3>Promise</h3><p>Your server. Your data. There is no openNutrition cloud. The diary lives in the user's own database. No ads, no tracking, no subscription, and no paid API key needed for anything.</p>
-<h3>Positioning</h3><p>Same look as openGym, separate app. Both stay fully usable alone. openNutrition is not a diet coach, not a medical product and not an advertising product.</p></div>
+add('''<div class="grid2"><div><h3>Mission</h3><p>TamGiacGym tracks training. What you lift depends a lot on what you eat. TamGiacNutrition is the kitchen side of TamGiacGym: it helps people who train to log food quickly and to get targets that follow what they really burn.</p>
+<h3>Promise</h3><p>Your server. Your data. There is no TamGiacNutrition cloud. The diary lives in the user's own database. No ads, no tracking, no subscription, and no paid API key needed for anything.</p>
+<h3>Positioning</h3><p>Same look as TamGiacGym, separate app. Both stay fully usable alone. TamGiacNutrition is not a diet coach, not a medical product and not an advertising product.</p></div>
 <div><h3>Audience</h3><table><tr><th>Who</th><th>What they want</th></tr>
 <tr><td><b>People who train</b></td><td>Logging in seconds, targets in g per kg, their lifts next to the diet.</td></tr>
 <tr><td><b>People who take their numbers seriously</b></td><td>Every formula shown with their own values. Vitamins and minerals without guessing.</td></tr>
 <tr><td><b>Self-hosters and privacy-minded people</b></td><td>One Docker Compose file, nothing that phones home, export and import.</td></tr>
-<tr><td><b>openGym users</b></td><td>The two apps talking about the same person.</td></tr></table></div></div>''')
+<tr><td><b>TamGiacGym users</b></td><td>The two apps talking about the same person.</td></tr></table></div></div>''')
 add(f'''<h3>The idea in the logo</h3><div class="grid3">
 <div class="panel" style="background:{INK};color:{LIGHT};flex-direction:column;align-items:flex-start;justify-content:flex-end;height:34mm"><b style="font-size:13pt;color:{GREEN}">Food, not a diet</b><span class="small" style="color:#b7bcc6">A piece of fruit. No scale, no flame, no measuring tape.</span></div>
 <div class="panel" style="background:{GREEN};color:{INK};flex-direction:column;align-items:flex-start;justify-content:flex-end;height:34mm"><b style="font-size:13pt">Looking up</b><span class="small">It is turned {GEO['turn']} degrees, up and to the right. Optimistic, not strict.</span></div>
-<div class="panel" style="background:{LIGHT};color:#12151b;flex-direction:column;align-items:flex-start;justify-content:flex-end;height:34mm"><b style="font-size:13pt">Family</b><span class="small">The same lime on the same ground as openGym's barbell.</span></div></div>
-<h3>Personality</h3><table><tr><th>openNutrition is</th><th>openNutrition is not</th></tr>
+<div class="panel" style="background:{LIGHT};color:#12151b;flex-direction:column;align-items:flex-start;justify-content:flex-end;height:34mm"><b style="font-size:13pt">Family</b><span class="small">The same lime on the same ground as TamGiacGym's barbell.</span></div></div>
+<h3>Personality</h3><table><tr><th>TamGiacNutrition is</th><th>TamGiacNutrition is not</th></tr>
 <tr><td>A friend who happens to know nutrition: plain, human, a little funny</td><td>A diet coach, a hype machine, a medical authority</td></tr>
 <tr><td>Honest about its numbers: unknown stays unknown</td><td>A black box that invents a value to look complete</td></tr>
 <tr><td>Kind: nobody is shamed for a pizza or a missed day</td><td>A streak counter that punishes</td></tr></table>''')
@@ -298,16 +298,16 @@ add('''<table class="keep"><tr><th style="width:28%">Topic</th><th>Status on 15 
 <tr><td><b>Apps</b></td><td>A web app that installs from the browser to the home screen. No store apps. An iPhone app is in preparation.</td></tr>
 <tr><td><b>Hosting</b></td><td>Self-hosted only. There is no hosted service.</td></tr>
 <tr><td><b>Languages</b></td><td>Six: English, German, French, Italian, Spanish and Portuguese.</td></tr>
-<tr><td><b>Name</b></td><td>openNutrition, at opennutrition.ch. An unrelated open dataset project has a similar name; the two have nothing to do with each other.</td></tr>
-<tr><td><b>Website</b></td><td>opennutrition.ch, not indexed by search engines during the beta.</td></tr></table>''')
+<tr><td><b>Name</b></td><td>TamGiacNutrition, at nuti.lethelam.id.vn. An unrelated open dataset project has a similar name; the two have nothing to do with each other.</td></tr>
+<tr><td><b>Website</b></td><td>nuti.lethelam.id.vn, not indexed by search engines during the beta.</td></tr></table>''')
 end()
 
 # ---- 02 logo
-chapter('02', 'Logo', 'A kiwi cut in half, and the word openNutrition.')
+chapter('02', 'Logo', 'A kiwi cut in half, and the word TamGiacNutrition.')
 section('02.1', 'The logo', 'The logo is a kiwi cut in half that looks up and to the right. The skin is a lime crescent. The cut face is the dark ground showing through, with a core and twelve seeds.')
 add(f'''<div class="panel keep" style="background:{INK};height:66mm;margin-bottom:8pt;padding:0"><div style="width:128mm">{img(WORD_DARK, 'width:100%')}</div></div>
 <div class="grid2"><div><h3>The mark</h3><p>The kiwi alone. It is used wherever there is no room for the word: app icons, favicons, avatars and notifications. The mark and the app icon come from one drawing, so they never drift apart.</p></div>
-<div><h3>The wordmark</h3><p>The mark next to the name: <b>open</b> in the text colour of the background and <b style="color:{ONL}">Nutrition</b> in lime. The spelling is always <b>openNutrition</b>: lower-case o, capital N, one word, also at the start of a sentence.</p></div></div>
+<div><h3>The wordmark</h3><p>The mark next to the name: <b>open</b> in the text colour of the background and <b style="color:{ONL}">Nutrition</b> in lime. The spelling is always <b>TamGiacNutrition</b>: lower-case o, capital N, one word, also at the start of a sentence.</p></div></div>
 <div class="callout"><b>Use the files.</b> Do not redraw the kiwi, however tempting a fruit may be.</div>''')
 end()
 section('02.2', 'Construction', f'One drawing produces every file. It is made in a {GEO["tile"]} unit square from the numbers on this page and nothing else, first with the cut face looking right, then turned {GEO["turn"]} degrees. One unit is 1/{GEO["tile"]} of the icon tile.', new=True)
@@ -344,20 +344,20 @@ add(f'''<div class="grid2"><div><h3>Clear space</h3><p>Give the kiwi room to bre
 <tr><td><b>Mark alone</b></td><td>24 px</td><td>Below that the seeds close up.</td></tr>
 <tr><td><b>App icon</b></td><td>32 px</td><td>The favicon size in the kit.</td></tr>
 <tr><td><b>Wordmark</b></td><td>140 px wide</td><td>Smaller than that, use the mark alone.</td></tr></table>
-<div style="display:flex;align-items:center;gap:10pt;margin-top:10pt"><div style="width:37mm">{img(WORD_LIGHT, 'width:100%')}</div><span class="cap">140 px</span>{tile('opennutrition-icon-dark.svg', '8.5mm')}<span class="cap">32 px</span><div style="background:{INK};border-radius:2pt">{mark('', '6.4mm')}</div><span class="cap">24 px</span></div>
+<div style="display:flex;align-items:center;gap:10pt;margin-top:10pt"><div style="width:37mm">{img(WORD_LIGHT, 'width:100%')}</div><span class="cap">140 px</span>{tile('tamgiacnutrition-icon-dark.svg', '8.5mm')}<span class="cap">32 px</span><div style="background:{INK};border-radius:2pt">{mark('', '6.4mm')}</div><span class="cap">24 px</span></div>
 <p class="small muted" style="margin-top:8pt">Shown at 96 px per inch. Nothing has been printed yet, so there are no print sizes. Test before you print small.</p></div></div>''')
 end()
 section('02.5', 'Versions', 'Choose by the background. The lime versions are for dark backgrounds. On light backgrounds the mark uses a darker lime, because the bright one disappears on white.', new=True)
-icons = [('opennutrition-icon-dark.svg', '#000', 'Dark', 'The default', False), ('opennutrition-icon-light.svg', '#d9dce3', 'Light', 'White tile, darker lime', False),
-         ('opennutrition-icon-mono.svg', '#000', 'Mono', 'One colour', False), ('opennutrition-icon-maskable.svg', '#000', 'Maskable', f'Mark at {GEO["maskable"] * 100:.0f} %, safe to crop round', True)]
+icons = [('tamgiacnutrition-icon-dark.svg', '#000', 'Dark', 'The default', False), ('tamgiacnutrition-icon-light.svg', '#d9dce3', 'Light', 'White tile, darker lime', False),
+         ('tamgiacnutrition-icon-mono.svg', '#000', 'Mono', 'One colour', False), ('tamgiacnutrition-icon-maskable.svg', '#000', 'Maskable', f'Mark at {GEO["maskable"] * 100:.0f} %, safe to crop round', True)]
 add('<h3 style="margin-top:0">App icon</h3><div class="grid4">' + ''.join(f'<div class="keep"><div class="panel" style="background:{bg};height:32mm">{tile(f, "20mm", rnd)}</div><p class="cap"><b>{t}</b> · {d}<br>{f}</p></div>' for f, bg, t, d, rnd in icons) + '</div>')
-marks = [('opennutrition-mark.svg', INK, 'Lime', 'For dark backgrounds'), ('opennutrition-mark-light.svg', '#ffffff', 'Lime on light', 'For light backgrounds'),
-         ('opennutrition-mark-mono.svg', '#262c36', 'Mono', 'One colour, on dark'), ('opennutrition-mark-black.svg', GREEN, 'Black', 'One colour, and on lime')]
+marks = [('tamgiacnutrition-mark.svg', INK, 'Lime', 'For dark backgrounds'), ('tamgiacnutrition-mark-light.svg', '#ffffff', 'Lime on light', 'For light backgrounds'),
+         ('tamgiacnutrition-mark-mono.svg', '#262c36', 'Mono', 'One colour, on dark'), ('tamgiacnutrition-mark-black.svg', GREEN, 'Black', 'One colour, and on lime')]
 add('<h3>Mark</h3><div class="grid4">' + ''.join(f'<div class="keep"><div class="panel" style="background:{bg};height:32mm;border:.5pt solid #e3e6ec"><div style="width:26mm">{svg("logo/" + f)}</div></div><p class="cap"><b>{t}</b> · {d}<br>{f}</p></div>' for f, bg, t, d in marks) + '</div>')
 add(f'''<h3>Wordmark</h3><div class="grid2">
-<div class="keep"><div class="panel" style="background:{INK};height:30mm;padding:0"><div style="width:70mm">{img(WORD_DARK, 'width:100%')}</div></div><p class="cap"><b>Dark</b> · Ground included<br>opennutrition-wordmark-dark.svg / .png</p></div>
-<div class="keep"><div class="panel" style="background:#fff;height:30mm;padding:0;border:.5pt solid #e3e6ec"><div style="width:70mm">{img(WORD_LIGHT, 'width:100%')}</div></div><p class="cap"><b>Light</b> · White included<br>opennutrition-wordmark-light.svg / .png</p></div></div>
-<p>There is also a transparent wordmark for dark backgrounds: opennutrition-wordmark.svg.</p>
+<div class="keep"><div class="panel" style="background:{INK};height:30mm;padding:0"><div style="width:70mm">{img(WORD_DARK, 'width:100%')}</div></div><p class="cap"><b>Dark</b> · Ground included<br>tamgiacnutrition-wordmark-dark.svg / .png</p></div>
+<div class="keep"><div class="panel" style="background:#fff;height:30mm;padding:0;border:.5pt solid #e3e6ec"><div style="width:70mm">{img(WORD_LIGHT, 'width:100%')}</div></div><p class="cap"><b>Light</b> · White included<br>tamgiacnutrition-wordmark-light.svg / .png</p></div></div>
+<p>There is also a transparent wordmark for dark backgrounds: tamgiacnutrition-wordmark.svg.</p>
 <div class="callout"><b>Good to know.</b> The wordmark SVGs contain live text in the system font, so the letters differ a little from computer to computer. When it has to look the same everywhere, use the PNG.</div>''')
 end()
 section('02.6', 'Backgrounds')
@@ -368,7 +368,7 @@ add(f'''<table class="keep"><tr><th>Background</th><th>Use</th><th>Why</th></tr>
 <tr><td><b>Other colours and photographs</b></td><td>The dark icon, which brings its own ground</td><td>The lime mark does not go on other colours.</td></tr></table>''')
 end()
 section('02.7', 'Misuse', 'These break the logo, at every size.')
-MK = 'logo/opennutrition-mark.svg'
+MK = 'logo/tamgiacnutrition-mark.svg'
 d = [(f'<div style="width:13mm;transform:scaleX(1.4)">{svg(MK)}</div>', INK, 'Stretch or squash it'),
      (f'<div style="width:18mm">{svg(MK).replace(GREEN, "#38bdf8")}</div>', INK, 'Use another colour'),
      (f'<div style="width:18mm;transform:rotate(135deg)">{svg(MK)}</div>', INK, 'Turn it. It looks up and to the right.'),
@@ -379,20 +379,20 @@ d = [(f'<div style="width:13mm;transform:scaleX(1.4)">{svg(MK)}</div>', INK, 'St
      (f'<p style="font:700 11pt Georgia,serif;margin:0;color:{GREEN};max-width:none">Open Nutrition</p>', INK, 'Retype it or change the spelling')]
 add('<div class="grid4">' + ''.join(f'<div class="keep"><div class="panel no" style="background:{bg};height:21mm;{"border:.5pt solid #e3e6ec;" if bg == "#ffffff" else ""}">{x}</div><p class="cap">{t}</p></div>' for x, bg, t in d) + '</div>')
 end()
-section('02.8', 'Next to openGym', 'openNutrition and openGym are sister apps. When they appear together, they appear as equals.', keep=True)
-add(f'''<div class="grid2 keep"><div class="panel" style="background:#000;gap:8mm"><img src="{data('website/img/opengym-icon-512.png')}" style="width:16mm;border-radius:23%">{tile('opennutrition-icon-dark.svg', '16mm')}</div>
+section('02.8', 'Next to TamGiacGym', 'TamGiacNutrition and TamGiacGym are sister apps. When they appear together, they appear as equals.', keep=True)
+add(f'''<div class="grid2 keep"><div class="panel" style="background:#000;gap:8mm"><img src="{data('website/img/opengym-icon-512.png')}" style="width:16mm;border-radius:23%">{tile('tamgiacnutrition-icon-dark.svg', '16mm')}</div>
 <div><table>
 <tr><td><b>Same size</b></td><td>Same tile, same corner rounding. Neither is the big one.</td></tr>
 <tr><td><b>Distance</b></td><td>Half an icon's width between them.</td></tr>
-<tr><td><b>Order</b></td><td>openGym first, openNutrition second. It was here first.</td></tr>
+<tr><td><b>Order</b></td><td>TamGiacGym first, TamGiacNutrition second. It was here first.</td></tr>
 <tr><td><b>Never merge</b></td><td>No kiwi on the barbell, no barbell in the kiwi.</td></tr>
-<tr><td><b>In text</b></td><td>"The sister app of openGym". Both names keep their capital letter in the middle.</td></tr></table></div></div>
-<p class="small muted">The openGym icon shown here is openGym's own file. Its rules are in the openGym brand guidelines at opengym.ch/brand.</p>''')
+<tr><td><b>In text</b></td><td>"The sister app of TamGiacGym". Both names keep their capital letter in the middle.</td></tr></table></div></div>
+<p class="small muted">The TamGiacGym icon shown here is TamGiacGym's own file. Its rules are in the TamGiacGym brand guidelines at gym.lethelam.id.vn/brand.</p>''')
 end()
 
 # ---- 03 colour
 chapter('03', 'Colour', 'One lime, lots of dark.')
-section('03.1', 'Palette', 'The colours are the same family as openGym. The lime and the ground are identical in both, so the two icons belong together at a glance.')
+section('03.1', 'Palette', 'The colours are the same family as TamGiacGym. The lime and the ground are identical in both, so the two icons belong together at a glance.')
 cols = [('Lime', '#A3E635', '163 230 53', INK, 'The mark, the word Nutrition, buttons and links on dark'),
         ('Ground', '#0C0E12', '12 14 18', LIGHT, 'The icon tile, dark figures, text on lime'),
         ('Mono', '#F2F2F7', '242 242 247', INK, 'The one-colour mark, "open" on dark'),
@@ -411,7 +411,7 @@ add(f'''<h3>Rules</h3><table class="keep">
 <tr><td><b>Put the ground on lime, never white</b></td><td>Text on a lime button is #0C0E12.</td></tr>
 <tr><td><b>On light: shapes #65A30D, words #4D7C0F</b></td><td>The first is too light for small text.</td></tr>
 <tr><td><b>Active is green words, not a green block</b></td><td>A selected tab or link turns green. It does not get a filled bar.</td></tr></table>
-<div class="callout"><b>Where the lime lives today.</b> The lime is the colour of the logo, the app icon and the website. Inside the app the interface accent is a system green (#30D158 on dark, #1A7832 on light) on a black surface, the same family as openGym's interface. Do not recolour the logo to match it.</div>''')
+<div class="callout"><b>Where the lime lives today.</b> The lime is the colour of the logo, the app icon and the website. Inside the app the interface accent is a system green (#30D158 on dark, #1A7832 on light) on a black surface, the same family as TamGiacGym's interface. Do not recolour the logo to match it.</div>''')
 end()
 
 # ---- 04 type
@@ -420,7 +420,7 @@ section('04.1', 'Typefaces', 'The app and the website use the font the device al
 add(f'''<table><tr><th>Role</th><th>Typeface</th><th>Where</th></tr>
 <tr><td><b>Interface</b></td><td>The platform's own font: SF Pro on Apple devices, Roboto on Android, Segoe UI on Windows</td><td>The app and the website. No web fonts.</td></tr>
 <tr><td><b>Wordmark</b></td><td>The system font at weight {GEO['wm_weight']}, letter spacing {M['wm_ls_em']:.2f} em</td><td>Only inside the logo. Live text in the SVG, fixed in the PNG. Never type the logo out.</td></tr>
-<tr><td><b>This document</b></td><td>Inter</td><td>The PDF you are reading, like openGym's.</td></tr></table>
+<tr><td><b>This document</b></td><td>Inter</td><td>The PDF you are reading, like TamGiacGym's.</td></tr></table>
 <h3>Type scale on the website</h3><table class="keep"><tr><th>Style</th><th>Size</th><th>Weight</th><th>Letter spacing</th></tr>
 <tr><td><b>Display</b></td><td>44 to 92 px</td><td>Bold</td><td>-0.045 em</td></tr>
 <tr><td><b>Heading</b></td><td>31 to 54 px</td><td>Bold</td><td>-0.035 em</td></tr>
@@ -441,8 +441,8 @@ end()
 chapter('05', 'Icons and platform marks', 'The kiwi, wherever there is no room for the word.')
 section('05.1', 'App icon', 'The lime mark on the dark ground, centred, nothing else. The master is square. Let the phone or the store round the corners.')
 add(f'''<div style="display:flex;gap:12pt;align-items:flex-end;margin:6pt 0 10pt">
-{tile('opennutrition-icon-dark.svg', '44mm')}{tile('opennutrition-icon-dark.svg', '26mm')}{tile('opennutrition-icon-dark.svg', '14mm')}{tile('opennutrition-icon-dark.svg', '8mm')}
-<div style="width:44mm;margin-left:10pt;line-height:0">{svg('icons/opennutrition-icon-dark.svg')}</div></div>
+{tile('tamgiacnutrition-icon-dark.svg', '44mm')}{tile('tamgiacnutrition-icon-dark.svg', '26mm')}{tile('tamgiacnutrition-icon-dark.svg', '14mm')}{tile('tamgiacnutrition-icon-dark.svg', '8mm')}
+<div style="width:44mm;margin-left:10pt;line-height:0">{svg('icons/tamgiacnutrition-icon-dark.svg')}</div></div>
 <p class="cap">Left: the icon as a phone rounds it. Right: the square master, as it is in the kit.</p>
 <table class="keep"><tr><th>Where</th><th>Files</th><th>Notes</th></tr>
 <tr><td><b>Web app on the home screen</b></td><td>192 and 512 px, plus a maskable 512 px</td><td>The maskable icon draws the mark at {GEO['maskable'] * 100:.0f} %, so a round or squircle crop never cuts it.</td></tr>
@@ -484,7 +484,7 @@ end()
 
 # ---- 07 imagery
 chapter('07', 'Imagery', 'The real app, and nothing made up.')
-section('07.1', 'Screenshots', 'The only pictures openNutrition uses are its own screens.')
+section('07.1', 'Screenshots', 'The only pictures TamGiacNutrition uses are its own screens.')
 shots = [('today-dark.png', 'Today'), ('food-sheet-dark.png', 'Logging a portion'), ('checkin-dark.png', 'Weekly check-in'), ('supplements-dark.png', 'Supplements')]
 add('<div class="grid4 keep" style="gap:10pt;margin-bottom:8pt">' + ''.join(f'<div><img class="shot" src="{data("docs/screenshots/" + f)}"><p class="cap"><b>{t}</b></p></div>' for f, t in shots) + '</div>')
 add('''<div class="grid2"><div><h3>Rules</h3><table>
@@ -493,12 +493,12 @@ add('''<div class="grid2"><div><h3>Rules</h3><table>
 <tr><td><b>One theme per view</b></td><td>Never mix them. A dark page shows dark screens, a light page light ones. Every screenshot exists in both themes, swapped with the page theme.</td></tr>
 <tr><td><b>Frame</b></td><td>On the website: a plain phone outline drawn in CSS, no photo of a device. WebP, 585 px wide.</td></tr></table></div>
 <div><h3>What does not exist</h3><p>There is no brand photography and there are no illustrations. No food photos, no bodies, no before and after. If photos are ever needed, this chapter gets its rules first.</p>
-<div class="callout" style="margin-top:6pt"><b>Not brand material.</b> Food data and product pictures come from open datasets and keep their own licences. Open Food Facts images are under CC BY-SA. Do not use them as openNutrition imagery.</div></div></div>''')
+<div class="callout" style="margin-top:6pt"><b>Not brand material.</b> Food data and product pictures come from open datasets and keep their own licences. Open Food Facts images are under CC BY-SA. Do not use them as TamGiacNutrition imagery.</div></div></div>''')
 end()
 
 # ---- 08 voice
 chapter('08', 'Voice and tone', 'A friend who happens to know nutrition.')
-section('08.1', 'How openNutrition writes', 'Plain, human, a little funny. No hype.')
+section('08.1', 'How TamGiacNutrition writes', 'Plain, human, a little funny. No hype.')
 add('''<div class="grid2"><div><table>
 <tr><td><b>Plain words, short sentences</b></td><td>"You" and "your". If a sentence needs a second read, cut it in two.</td></tr>
 <tr><td><b>Say what it does</b></td><td>And what it does not. No "revolutionary", no "smart", no "journey".</td></tr>
@@ -507,7 +507,7 @@ add('''<div class="grid2"><div><table>
 <div><h3 style="margin-top:0">Like this</h3><span class="chip">Wine still does not count as water.</span><span class="chip">500 mg of magnesium citrate is not 500 mg of magnesium.</span><span class="chip">Not enough data.</span>
 <h3>Not like this</h3><span class="chip" style="text-decoration:line-through">Unlock your ultimate nutrition journey!</span><span class="chip" style="text-decoration:line-through">Error 0x81: operation failed</span><span class="chip" style="text-decoration:line-through">You went over your calories. Again.</span></div></div>
 <h3>Mechanics</h3><table class="keep">
-<tr><td style="width:22%"><b>Name</b></td><td>openNutrition, always. Never OpenNutrition, Open Nutrition or opennutrition, also at the start of a sentence.</td></tr>
+<tr><td style="width:22%"><b>Name</b></td><td>TamGiacNutrition, always. Never TamGiacNutrition, Open Nutrition or tamgiacnutrition, also at the start of a sentence.</td></tr>
 <tr><td><b>Punctuation</b></td><td>No em dashes. Use a full stop, a comma or a colon.</td></tr>
 <tr><td><b>Case</b></td><td>Sentence case for buttons, titles and menus.</td></tr>
 <tr><td><b>Numbers</b></td><td>Digits with their unit: 200 g, 0.5 %, 2.2 g/kg.</td></tr>
@@ -517,14 +517,14 @@ end()
 
 # ---- 09 applications
 chapter('09', 'Applications', 'Where the brand appears today.')
-section('09.1', 'What exists', 'openNutrition is in private beta, so this list is short. It grows when the product does.')
+section('09.1', 'What exists', 'TamGiacNutrition is in private beta, so this list is short. It grows when the product does.')
 add(f'''<table><tr><th style="width:24%">Where</th><th>What is used</th><th style="width:26%">Status</th></tr>
-<tr><td><b>Website</b></td><td>The mark with the name next to it in the header and footer, favicon, touch icon, this brand page</td><td>Live at opennutrition.ch, not indexed</td></tr>
+<tr><td><b>Website</b></td><td>The mark with the name next to it in the header and footer, favicon, touch icon, this brand page</td><td>Live at nuti.lethelam.id.vn, not indexed</td></tr>
 <tr><td><b>Web app</b></td><td>The dark icon on the home screen, the maskable icon on Android launchers</td><td>In use, private beta</td></tr>
 <tr><td><b>iPhone app</b></td><td>App icon and launch screen, both from the dark icon</td><td>In preparation, not in the App Store</td></tr>
 <tr><td><b>Repository</b></td><td>The dark wordmark PNG at the top of the README</td><td>Private</td></tr>
-<tr><td><b>Brand kit</b></td><td>Logo, icons, colours and this handbook</td><td>opennutrition.ch/brand</td></tr></table>
-<div class="panel keep" style="background:{INK};height:50mm;gap:10mm;margin:8pt 0 4pt">{tile('opennutrition-icon-dark.svg', '24mm')}<div style="width:92mm">{img(WORD_DARK, 'width:100%')}</div></div>
+<tr><td><b>Brand kit</b></td><td>Logo, icons, colours and this handbook</td><td>nuti.lethelam.id.vn/brand</td></tr></table>
+<div class="panel keep" style="background:{INK};height:50mm;gap:10mm;margin:8pt 0 4pt">{tile('tamgiacnutrition-icon-dark.svg', '24mm')}<div style="width:92mm">{img(WORD_DARK, 'width:100%')}</div></div>
 <p class="cap">The two things that are in use everywhere today: the dark icon and the dark wordmark.</p>
 <h3>Not there yet</h3><p>Store listings, banners, social media graphics, print and merchandise do not exist. Nothing in this handbook should be read as if they did. When one of them is made, it is built from the kit files, checked against chapters 02 and 03, and added here.</p>''')
 end()
@@ -533,9 +533,9 @@ end()
 chapter('10', 'Using the brand', 'Permissions, licences and contact.')
 section('10.1', 'Permissions and licences')
 add('''<table><tr><th>You may</th><th>Please don't</th></tr>
-<tr><td>Use the logo when you write about openNutrition or link to it</td><td>Use it in a way that makes your product look like it is openNutrition</td></tr>
-<tr><td>Use the logo for something you build that works with openNutrition</td><td>Make it look like openNutrition made or endorses your product</td></tr>
-<tr><td>Show openNutrition and openGym together, as in 02.8</td><td>Merge the two marks, or redraw either of them</td></tr></table>
+<tr><td>Use the logo when you write about TamGiacNutrition or link to it</td><td>Use it in a way that makes your product look like it is TamGiacNutrition</td></tr>
+<tr><td>Use the logo for something you build that works with TamGiacNutrition</td><td>Make it look like TamGiacNutrition made or endorses your product</td></tr>
+<tr><td>Show TamGiacNutrition and TamGiacGym together, as in 02.8</td><td>Merge the two marks, or redraw either of them</td></tr></table>
 <h3>Licences at a glance</h3><table class="keep">
 <tr><td style="width:24%"><b>Source code</b></td><td>AGPL-3.0-or-later. The repository is private during the beta.</td></tr>
 <tr><td><b>Name and logo</b></td><td>Use them as described in this handbook. Ask when in doubt.</td></tr>
@@ -543,14 +543,14 @@ add('''<table><tr><th>You may</th><th>Please don't</th></tr>
 <h3>Files</h3><table class="keep">
 <tr><td style="width:24%"><b>logo/</b></td><td>The mark in lime, lime on light, mono and black (SVG). The wordmark dark and light (SVG, PNG) and transparent (SVG).</td></tr>
 <tr><td><b>icons/</b></td><td>The app icon: dark (SVG, PNG 1024 to 32), light and mono (SVG, PNG 1024), maskable (SVG).</td></tr>
-<tr><td><b>colors/</b></td><td>opennutrition-colors.css (CSS variables) and opennutrition-colors.json.</td></tr>
-<tr><td><b>Handbook</b></td><td>opennutrition-brand-guidelines.pdf, this document.</td></tr></table>
+<tr><td><b>colors/</b></td><td>tamgiacnutrition-colors.css (CSS variables) and tamgiacnutrition-colors.json.</td></tr>
+<tr><td><b>Handbook</b></td><td>tamgiacnutrition-brand-guidelines.pdf, this document.</td></tr></table>
 <h3>Contact</h3><p>Not sure whether a use is fine? Ask: contact@duarte-santos.ch.</p>''')
 end()
 
 # ---- back cover
 add(f'''<section class="chap"><div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8mm">
 <div style="width:104mm">{img(WORD_DARK, 'width:100%')}</div>
-<p style="color:#9aa0ad;font-size:9pt;margin:0;max-width:none">opennutrition.ch · the sister app of openGym</p></div></section>''')
+<p style="color:#9aa0ad;font-size:9pt;margin:0;max-width:none">nuti.lethelam.id.vn · the sister app of TamGiacGym</p></div></section>''')
 
-print(f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>openNutrition brand guidelines</title><style>{CSS}</style></head><body>{"".join(P)}</body></html>')
+print(f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>TamGiacNutrition brand guidelines</title><style>{CSS}</style></head><body>{"".join(P)}</body></html>')

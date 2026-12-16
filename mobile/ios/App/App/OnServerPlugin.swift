@@ -3,8 +3,8 @@ import Foundation
 import WebKit
 
 /**
- * Which openNutrition server this iPhone talks to. The shell (mobile/shell) asks for it on the
- * first start, checks it answers like an openNutrition server (/api/v1/health), and saves it here,
+ * Which TamGiacNutrition server this iPhone talks to. The shell (mobile/shell) asks for it on the
+ * first start, checks it answers like an TamGiacNutrition server (/api/v1/health), and saves it here,
  * in UserDefaults, before it navigates there.
  *
  * It is also the web view's gatekeeper: Capacitor asks every plugin about a navigation before its
@@ -23,7 +23,7 @@ public class OnServerPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "clear", returnType: CAPPluginReturnPromise),
     ]
 
-    static let key = "openNutrition.serverURL"
+    static let key = "TamGiacNutrition.serverURL"
     /// Saved instead of an address: no server at all, the app's own database on this phone.
     static let local = "local"
 

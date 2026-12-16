@@ -51,7 +51,7 @@ describe('translations', () => {
     expect(pickLocale(['zh-HK'])).toBe('zh-Hant')
     expect(pickLocale(['zh-MO'])).toBe('zh-Hant')
     expect(pickLocale(['zh-CN', 'zh-TW'])).toBe('zh-Hans')
-    expect(pickLocale(['ja-JP'])).toBe('en')
+    expect(pickLocale(['ja-JP'])).toBe('vi')
     expect(intlLocale('zh-Hans')).toBe('zh-CN')
     expect(intlLocale('zh-Hant')).toBe('zh-TW')
     // a Taiwan source's name stored under zh-TW shows in Traditional Chinese, not in Simplified
@@ -59,6 +59,6 @@ describe('translations', () => {
     expect(localName({ 'zh-Hant': '雞胸肉(生)', 'zh-TW': '雞胸肉' }, 'zh-Hant')).toBe('雞胸肉(生)')
     expect(localName({ 'zh-TW': '雞胸肉' }, 'zh-Hans')).toBeUndefined()
     expect(intlLocale('fr')).toBe('fr-CH')
-    expect(intlLocale('xx')).toBe('en-GB')
+    expect(intlLocale('xx')).toBe('vi-VN')
   })
 })

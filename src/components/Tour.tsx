@@ -1,7 +1,7 @@
 'use client'
 // The app tour and its tutorials: coach marks on the real screens (lib/client/tour.ts has the
 // stops and the record). Its own chunk, loaded by TourHost only while the tour or its question is
-// open, so a normal start pays nothing for it. After openGym's components/Tour.jsx.
+// open, so a normal start pays nothing for it. After TamGiacGym's components/Tour.jsx.
 //
 // A spotlight is cut out over one element (data-tour="..."), the rest of the screen is dimmed and
 // takes no taps or scrolling, and a small card says what it is. The spotlight follows its element

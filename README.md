@@ -3,35 +3,35 @@
 <p>
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="assets/readme/hero-light.png">
-  <img src="assets/readme/hero-dark.png" alt="openNutrition: eat like you train. Food, supplements and body weight on your phone or your own server" width="100%">
+  <img src="assets/readme/hero-dark.png" alt="TamGiacNutrition: eat like you train. Food, supplements and body weight on your phone or your own server" width="100%">
 </picture>
 </p>
 
 <a href="https://discord.gg/e62jY6fwVb"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fdiscord.com%2Fapi%2Finvites%2Fe62jY6fwVb%3Fwith_counts%3Dtrue&query=%24.approximate_member_count&suffix=%20members&label=Discord&logo=discord&logoColor=white&style=flat-square&labelColor=0c0e12&color=a3e635" alt="Discord"></a>
-<a href="https://github.com/DuarteSantos8/openNutrition/stargazers"><img src="https://img.shields.io/github/stars/DuarteSantos8/openNutrition?logo=github&logoColor=white&label=stars&style=flat-square&labelColor=0c0e12&color=a3e635" alt="Stars"></a>
-<a href="https://opennutrition.ch/#download"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fopennutrition.ch%2Fapp%2Fversion.json&query=%24.android.version&label=android&style=flat-square&labelColor=0c0e12&color=a3e635" alt="Android version"></a>
-<a href="https://github.com/DuarteSantos8/openNutrition/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/DuarteSantos8/openNutrition/ci.yml?branch=main&label=tests&style=flat-square&labelColor=0c0e12&color=a3e635" alt="Tests"></a>
+<a href="https://github.com/syaoranvn/TamGiacNutrition/stargazers"><img src="https://img.shields.io/github/stars/syaoranvn/TamGiacNutrition?logo=github&logoColor=white&label=stars&style=flat-square&labelColor=0c0e12&color=a3e635" alt="Stars"></a>
+<a href="https://nuti.lethelam.id.vn/#download"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fnuti.lethelam.id.vn%2Fapp%2Fversion.json&query=%24.android.version&label=android&style=flat-square&labelColor=0c0e12&color=a3e635" alt="Android version"></a>
+<a href="https://github.com/syaoranvn/TamGiacNutrition/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/syaoranvn/TamGiacNutrition/ci.yml?branch=main&label=tests&style=flat-square&labelColor=0c0e12&color=a3e635" alt="Tests"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-a3e635?style=flat-square&labelColor=0c0e12&color=a3e635" alt="AGPL-3.0"></a>
 
-<a href="https://opennutrition.ch/#download"><img src="assets/readme/badge-android.svg" alt="Download the Android APK" height="40"></a>
-<a href="https://play.google.com/apps/testing/ch.duartesantos.opennutrition"><img src="assets/readme/badge-play.svg" alt="Join the beta on Google Play" height="40"></a>
+<a href="https://nuti.lethelam.id.vn/#download"><img src="assets/readme/badge-android.svg" alt="Download the Android APK" height="40"></a>
+<a href="https://play.google.com/apps/testing/vn.id.lethelam.nuti"><img src="assets/readme/badge-play.svg" alt="Join the beta on Google Play" height="40"></a>
 <a href="https://testflight.apple.com/join/M3fKS4Z7"><img src="assets/readme/badge-testflight.svg" alt="iPhone beta on TestFlight" height="40"></a>
 <a href="docs/SELF_HOSTING.md"><img src="assets/readme/badge-selfhost.svg" alt="Self-host with Docker" height="40"></a>
 
-[Website](https://opennutrition.ch) · [Documentation](docs/README.md) · [FAQ](docs/FAQ.md) · [Discord](https://discord.gg/e62jY6fwVb)
+[Website](https://nuti.lethelam.id.vn) · [Documentation](docs/README.md) · [FAQ](docs/FAQ.md) · [Discord](https://discord.gg/e62jY6fwVb)
 
 <a href="https://buymeacoffee.com/duartesantos"><img src="assets/readme/badge-coffee.svg" alt="Buy me a coffee" height="40"></a>
 <a href="https://ko-fi.com/opengym"><img src="assets/readme/badge-kofi.svg" alt="Support the project on Ko-fi" height="40"></a>
 
 </div>
 
-## Why openNutrition
+## Why TamGiacNutrition
 
 Food trackers tend to show ads, lock the barcode scanner behind a subscription and keep your diary on
-their servers. openNutrition does none of that. It runs on your phone or on your own server, every
+their servers. TamGiacNutrition does none of that. It runs on your phone or on your own server, every
 number shows how it was worked out, and nothing is sent anywhere you did not ask for.
 
-It is the kitchen side of [openGym](https://github.com/DuarteSantos8/openGym): same look, separate
+It is the kitchen side of [TamGiacGym](https://github.com/DuarteSantos8/TamGiacGym): same look, separate
 app, and the two can link up so the weekly check-in knows whether this cut is costing you your bench.
 
 > **Public beta since 5 December 2026.** In daily use and getting better every week. Things can still
@@ -55,7 +55,7 @@ app, and the two can link up so the weekly check-in knows whether this cut is co
 
 ### How it compares
 
-| | MyFitnessPal | Cronometer | MacroFactor | **openNutrition** |
+| | MyFitnessPal | Cronometer | MacroFactor | **TamGiacNutrition** |
 | --- | --- | --- | --- | --- |
 | Barcode scanner | paid | free | paid app | **free** |
 | Adaptive expenditure + weekly check-in | no | no | yes (paid) | **yes** |
@@ -67,7 +67,7 @@ app, and the two can link up so the weekly check-in knows whether this cut is co
 | Body measurements + tape body fat | yes | yes | yes | **yes, with waist-to-height** |
 | Calorie goals per meal | paid | – | – | **yes** |
 | Supplements with schedules | no | via custom foods | no | **first-class** |
-| Lifts next to the diet ("bench −4 % on this cut") | no | no | no (separate Workouts app, no link) | **yes, with openGym** |
+| Lifts next to the diet ("bench −4 % on this cut") | no | no | no (separate Workouts app, no link) | **yes, with TamGiacGym** |
 | Protein meals counted per day | no | no | no | **yes, 0.4 g/kg each** |
 | Ads, tracking, subscription | yes | ads/paid | paid | **none, self-hosted, AGPL** |
 
@@ -90,9 +90,9 @@ app, and the two can link up so the weekly check-in knows whether this cut is co
 - **Reference values that fit you**: vitamins and minerals are compared by sex and age band, from 14 years
   on. Whoever picks "Other" chooses which set of values to calculate with.
 
-### Better together with openGym
+### Better together with TamGiacGym
 
-Link your [openGym](https://github.com/DuarteSantos8/openGym) account once (a pairing code, openGym is only
+Link your [TamGiacGym](https://github.com/DuarteSantos8/TamGiacGym) account once (a pairing code, TamGiacGym is only
 read) and the two apps start talking about the same person:
 
 - **Strength on this diet**: the weekly check-in puts the best estimated one-rep max of your three most
@@ -105,12 +105,12 @@ read) and the two apps start talking about the same person:
 - **Training days, timed**: "Push today, usually around 17:00" with a carbs-before hint, worked out from when you
   really train, and each session's rough cost ("62 min · about 400 kcal"), shown but never eaten back: the
   check-in already measures what you burn, training included, and says so.
-- **Training-day targets** from openGym's plan, weigh-ins and the goal weight coming over by themselves, and
-  "Link openGym" in the first-run checklist when openGym lives next door.
-- **And the other way round**: Settings → Connected apps → **Link openGym** shows a code; type it into openGym
-  (Settings → Integrations → Sister apps) and openGym reads your daily totals, protein meals and fasting window
+- **Training-day targets** from TamGiacGym's plan, weigh-ins and the goal weight coming over by themselves, and
+  "Link TamGiacGym" in the first-run checklist when TamGiacGym lives next door.
+- **And the other way round**: Settings → Connected apps → **Link TamGiacGym** shows a code; type it into TamGiacGym
+  (Settings → Integrations → Sister apps) and TamGiacGym reads your daily totals, protein meals and fasting window
   for its performance report, month story and Home card. Totals only, never a food name; revoke it any time.
-  The openGym web app needs its address in `INTEGRATION_ORIGINS` (or `OPENGYM_URL`).
+  The TamGiacGym web app needs its address in `INTEGRATION_ORIGINS` (or `OPENGYM_URL`).
 - **Your coach sees both**: the read-only coach link lists each day's sessions under the food and the same lift
   trends as the check-in.
 
@@ -139,7 +139,7 @@ read) and the two apps start talking about the same person:
   your trend weight moved (energy balance, 7,700 kcal per kg, tested on simulated people). It explains every
   number, moves targets halfway per week, holds your goal weight once reached, and can be paused.
 - **Training-day targets**: more carbs on training days, a little less on rest days, the same weekly total;
-  fixed weekdays or the plan from your openGym account.
+  fixed weekdays or the plan from your TamGiacGym account.
 - **What fits now**: three foods you actually eat that fit what is left today, protein first.
 - **Vitamins and minerals**: your average against adult reference values (food plus supplements), sources
   per nutrient, and "not enough data" instead of a fake "low" when your foods do not state a value.
@@ -169,7 +169,7 @@ read) and the two apps start talking about the same person:
 - **Text size and motion**: six text sizes (the default follows the phone or the browser) with a live
   preview, and a "Less" motion switch on top of the system's Reduce Motion. Kept per device.
 - **Your Today**: hide the cards you never look at (week strip, what fits, drinks, fasting, supplements, day
-  note, the openGym chip) and put the rest in your order. Overview and meals always stay.
+  note, the TamGiacGym chip) and put the rest in your order. Overview and meals always stay.
 - **Notifications in one place**: every reminder with its switch and time, **quiet hours** in your own time
   zone, and a test notification. On iPhone the page says plainly that the app has to be on the Home Screen first.
 
@@ -182,17 +182,17 @@ read) and the two apps start talking about the same person:
   avoid and a scanned product warns you.
 - **Day notes**: one line about the day ("dinner out"), on Today, in the export and on the coach link.
 - **Honest numbers**: unknown stays unknown, partial totals show as "≥ x", every entry keeps a snapshot.
-- **Passkeys, like openGym**: sign up and sign in with your face or fingerprint; passwords as a fallback.
+- **Passkeys, like TamGiacGym**: sign up and sign in with your face or fingerprint; passwords as a fallback.
 - **Import from MyFitnessPal, Cronometer, Lose It!, FatSecret** (food and weight CSVs; FatSecret's Detailed report in any app language), preview first, **undo** any import.
 - **Share with a coach**: a revocable read-only link with 4 weeks of totals, foods, notes, weight,
   measurements and check-ins, printable as a PDF report.
-- **openGym link**: weigh-ins, goal weight, workouts and the plan come over; openGym is only read.
+- **TamGiacGym link**: weigh-ins, goal weight, workouts and the plan come over; TamGiacGym is only read.
 - **Works offline**: queued writes, cached screens, duplicates dropped by idempotency key.
 - **Private by default**: no ads, no tracking. Export everything as JSON or CSV, delete your account.
 - **Food names in your language** where the source has them: the Swiss database comes in German, French,
   Italian and English (`npm run import:swiss-names`).
 - A **getting started** card walks a new account through the first meal, weigh-in, passkey and reminders.
-- **Looks and moves like openGym**: the same colours, type, cards, rows, sheets and toasts; pages slide in
+- **Looks and moves like TamGiacGym**: the same colours, type, cards, rows, sheets and toasts; pages slide in
   like iPhone settings, and the **edge swipe back** (home-screen app on iPhone, Android) shows the page you
   came from under your finger, then lands right where you had scrolled to. Back always returns to the spot
   you left, tabs do not pile up in history, Increase Contrast and Reduce Motion are respected.
@@ -204,8 +204,8 @@ read) and the two apps start talking about the same person:
 
 | | |
 |---|---|
-| **Android** | The APK from the [latest release](https://github.com/DuarteSantos8/openNutrition/releases/latest) or [opennutrition.ch](https://opennutrition.ch/#download). It updates itself from inside the app, and it can run on the phone alone: no server, no account, 13,600 foods built in. |
-| **Google Play beta** | Join [the tester group](https://groups.google.com/g/opengym-testers), then [become a tester](https://play.google.com/apps/testing/ch.duartesantos.opennutrition). |
+| **Android** | The APK from the [latest release](https://github.com/syaoranvn/TamGiacNutrition/releases/latest) or [nuti.lethelam.id.vn](https://nuti.lethelam.id.vn/#download). It updates itself from inside the app, and it can run on the phone alone: no server, no account, 13,600 foods built in. |
+| **Google Play beta** | Join [the tester group](https://groups.google.com/g/opengym-testers), then [become a tester](https://play.google.com/apps/testing/vn.id.lethelam.nuti). |
 | **iPhone** | [The TestFlight beta](https://testflight.apple.com/join/M3fKS4Z7): install Apple's TestFlight app, then open the link. It connects to your own server; the on-phone mode comes with its next build. |
 | **Your own server** | Docker Compose, four commands. Every phone and browser then shares one diary. |
 
@@ -214,7 +214,7 @@ More in [Phone apps](docs/MOBILE.md).
 ## Quick start
 
 ```bash
-git clone https://github.com/DuarteSantos8/openNutrition.git && cd openNutrition
+git clone https://github.com/syaoranvn/TamGiacNutrition.git && cd TamGiacNutrition
 cp .env.example .env          # set POSTGRES_PASSWORD, APP_URL and OFF_USER_AGENT (your contact)
 docker compose up -d          # PostgreSQL 17 + app on http://localhost:3000
 docker compose --profile tools run --rm tools npm run db:seed   # bundled USDA foods + supplement labels
@@ -228,11 +228,11 @@ and troubleshooting: [Self-hosting](docs/SELF_HOSTING.md). Every setting: [Confi
 ```mermaid
 flowchart LR
   subgraph phone["Your phone"]
-    app["openNutrition app"]
+    app["TamGiacNutrition app"]
     local[("on this phone only:<br>built-in server + PGlite")]
   end
   subgraph home["Your server (optional)"]
-    srv["openNutrition<br>Next.js"]
+    srv["TamGiacNutrition<br>Next.js"]
     db[("PostgreSQL")]
   end
   app -->|"on this phone only"| local
@@ -241,7 +241,7 @@ flowchart LR
   srv --> db
   srv -. "barcode lookups" .-> off["Open Food Facts"]
   srv -. "optional: meal photos" .-> ai["Ollama or an AI provider"]
-  srv <-. "optional: pairing code" .-> gym["openGym"]
+  srv <-. "optional: pairing code" .-> gym["TamGiacGym"]
 ```
 
 - **One codebase.** The server is a Next.js app with a versioned JSON API under `/api/v1` on PostgreSQL. The
@@ -249,7 +249,7 @@ flowchart LR
 - **Honest numbers.** Unknown stays unknown, a partial total shows as "≥ x", estimates are flagged, and every
   entry keeps a snapshot of the food data it was logged with. How targets are worked out:
   [docs/TARGETS.md](docs/TARGETS.md).
-- **openGym link.** Weigh-ins, goal weight, workouts and the plan come over; openGym only ever gets daily
+- **TamGiacGym link.** Weigh-ins, goal weight, workouts and the plan come over; TamGiacGym only ever gets daily
   totals, never a food name: [docs/integration-opengym.md](docs/integration-opengym.md).
 
 More: [Architecture](docs/architecture.md).
@@ -271,16 +271,16 @@ The [documentation index](docs/README.md) sorts every guide by who it is for. Th
 
 ## Community
 
-- **[Discord](https://discord.gg/e62jY6fwVb)**: openNutrition shares the openGym server. News lands in
+- **[Discord](https://discord.gg/e62jY6fwVb)**: TamGiacNutrition shares the TamGiacGym server. News lands in
   #announcements, and it is the fastest place for a quick question.
-- **[Issues](https://github.com/DuarteSantos8/openNutrition/issues)** for bugs you can reproduce and for ideas.
-- **[Pull requests](https://github.com/DuarteSantos8/openNutrition/pulls)** are welcome. Read
+- **[Issues](https://github.com/syaoranvn/TamGiacNutrition/issues)** for bugs you can reproduce and for ideas.
+- **[Pull requests](https://github.com/syaoranvn/TamGiacNutrition/pulls)** are welcome. Read
   [CONTRIBUTING.md](CONTRIBUTING.md) first; for anything big, open an issue first so we can agree on the approach.
 - Everyone follows the [code of conduct](CODE_OF_CONDUCT.md).
 
-## How openNutrition is built
+## How TamGiacNutrition is built
 
-openNutrition is made by one person, [Duarte Santos](https://github.com/DuarteSantos8), and developed with
+TamGiacNutrition is made by one person, [Duarte Santos](https://github.com/DuarteSantos8), and developed with
 [Claude Code](https://claude.com/claude-code), Anthropic's coding agent. A large share of the code, tests and
 documentation is drafted in Claude Code sessions.
 
@@ -293,7 +293,7 @@ documentation is drafted in Claude Code sessions.
 
 ## Support
 
-openNutrition is free and stays free: AGPL, no paid tier. If it replaced a paid tracker for you and you would
+TamGiacNutrition is free and stays free: AGPL, no paid tier. If it replaced a paid tracker for you and you would
 like to chip in, there is [Buy Me a Coffee](https://buymeacoffee.com/duartesantos),
 [Ko-fi](https://ko-fi.com/opengym) and [GitHub Sponsors](https://github.com/sponsors/DuarteSantos8). A star, a
 bug report or a pull request helps just as much.
@@ -303,4 +303,4 @@ bug report or a pull request helps just as much.
 **The code** is licensed under the [GNU AGPL v3.0 or later](LICENSE). You can self-host, use, change and share
 it; if you run a changed version as a network service, you have to offer that version's source under the same
 licence. The app store permission, the food data licences and the name and logo are in [NOTICE.md](NOTICE.md).
-Privacy: [PRIVACY.md](PRIVACY.md) and [opennutrition.ch/privacy](https://opennutrition.ch/privacy).
+Privacy: [PRIVACY.md](PRIVACY.md) and [nuti.lethelam.id.vn/privacy](https://nuti.lethelam.id.vn/privacy).

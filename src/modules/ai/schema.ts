@@ -1,4 +1,4 @@
-// The contract between a vision model and openNutrition. Models are asked for exactly this
+// The contract between a vision model and TamGiacNutrition. Models are asked for exactly this
 // shape and their answer is validated strictly; anything else is rejected, never patched up.
 // Nutrition never comes from the model: it only proposes what the foods are and roughly how
 // much, and nutrients are calculated from the catalogue after the user confirms.

@@ -1,5 +1,5 @@
 'use client'
-// One page per route, with openGym's page motion and a real page under the edge swipe back.
+// One page per route, with TamGiacGym's page motion and a real page under the edge swipe back.
 //
 // Each route renders in its own `.page` (keyed on the pathname). When one leaves, a copy of it is
 // kept (lib/client/pageStack.ts), so:

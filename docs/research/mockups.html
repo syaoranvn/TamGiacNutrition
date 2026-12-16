@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>openNutrition mockups</title>
+<title>TamGiacNutrition mockups</title>
 <style>
 /* Clickable mockups for the research round 2026-10-15. Same vocabulary as src/app/globals.css
    (card, sect, lrow, btn, chip, seg, sheet, #tabbar) so the real screens can copy the markup. */
@@ -103,9 +103,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 <body>
 <div class="top">
   <div>
-    <h1>openNutrition mockups (research 2026-10-15)</h1>
+    <h1>TamGiacNutrition mockups (research 2026-10-15)</h1>
     <p>Four screens from ROADMAP.md and INTEGRATION.md. Everything is clickable: tick foods, accept the check-in,
-      log the shake from openGym. Copy in EN; DE versions are in ROADMAP.md.</p>
+      log the shake from TamGiacGym. Copy in EN; DE versions are in ROADMAP.md.</p>
   </div>
   <button class="toggle" onclick="const h=document.documentElement;h.dataset.theme=h.dataset.theme==='dark'?'light':'dark'">Light / dark</button>
 </div>
@@ -163,13 +163,13 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
   <!-- 2. Today with training-day targets -->
   <div class="frame">
-    <h2>2 · Today on a training day (openGym plan)</h2>
+    <h2>2 · Today on a training day (TamGiacGym plan)</h2>
     <div class="phone" id="today">
       <div class="toast" id="nudge">💪 Good session. 8 g protein since then, a shake would fix that. <b style="color:var(--acc)">Log</b></div>
       <div class="scroll">
         <div class="lt">Today</div>
         <div class="sub">Thursday 15 October</div>
-        <div class="pill"><div class="ico" style="background:var(--orange)">🏋</div><div><b>Leg day.</b> 250 kcal more, mostly carbs.<div style="font-size:12px;color:var(--label-2)">From your openGym plan · Legs A at 17:00</div></div></div>
+        <div class="pill"><div class="ico" style="background:var(--orange)">🏋</div><div><b>Leg day.</b> 250 kcal more, mostly carbs.<div style="font-size:12px;color:var(--label-2)">From your TamGiacGym plan · Legs A at 17:00</div></div></div>
         <div class="card">
           <h2>Overview</h2>
           <div style="display:flex;gap:18px;align-items:center">
@@ -192,7 +192,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
           <div class="sect-b">
             <div class="lrow"><div class="ico" style="background:var(--green)">✓</div><div class="grow">Legs A<div class="t2">62 min · 21 sets · 1 PR · 410 kcal (Watch)</div></div><div class="v">17:05</div></div>
           </div>
-          <div class="sect-f">From openGym. Shown for context, not added to your target: the weekly check-in already counts training.</div>
+          <div class="sect-f">From TamGiacGym. Shown for context, not added to your target: the weekly check-in already counts training.</div>
         </div>
         <button class="btn tint" onclick="document.getElementById('nudge').classList.toggle('show')">Preview the post-workout nudge</button>
       </div>
@@ -201,9 +201,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
     <p class="note">Data: <code>nutrition_targets.day_kind</code> + <code>training_days</code> (DB-CHANGES §2, §7).</p>
   </div>
 
-  <!-- 3. openGym side -->
+  <!-- 3. TamGiacGym side -->
   <div class="frame og">
-    <h2>3 · In openGym: fuel line + finished workout</h2>
+    <h2>3 · In TamGiacGym: fuel line + finished workout</h2>
     <div class="phone" id="og">
       <div class="scroll">
         <div class="lt">Today</div>
@@ -224,7 +224,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
           </div>
         </div>
         <button class="btn" onclick="document.getElementById('og').classList.add('open')">Finish workout</button>
-        <p class="sect-f" style="margin-top:12px">The fuel line only shows when openNutrition is linked (Settings, Connected apps). Tap it to open openNutrition.</p>
+        <p class="sect-f" style="margin-top:12px">The fuel line only shows when TamGiacNutrition is linked (Settings, Connected apps). Tap it to open TamGiacNutrition.</p>
       </div>
       <div class="sheet-bg" onclick="document.getElementById('og').classList.remove('open')"></div>
       <div class="sheet">
@@ -235,12 +235,12 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
           <div style="display:flex;justify-content:space-between;align-items:baseline"><span>Protein since training</span><b style="font-size:22px">8 g</b></div>
           <div class="sect-f" style="padding-left:0">A shake would do it. Or dinner, if it's soon.</div>
         </div>
-        <button class="btn" id="shake" onclick="this.textContent='Opening openNutrition…';setTimeout(()=>{document.getElementById('og').classList.remove('open');this.textContent='Log a shake in openNutrition'},900)">Log a shake in openNutrition</button>
+        <button class="btn" id="shake" onclick="this.textContent='Opening TamGiacNutrition…';setTimeout(()=>{document.getElementById('og').classList.remove('open');this.textContent='Log a shake in TamGiacNutrition'},900)">Log a shake in TamGiacNutrition</button>
         <div class="btns"><button class="btn sec" onclick="document.getElementById('og').classList.remove('open')">Later</button><button class="btn sec" onclick="document.getElementById('og').classList.remove('open')">Done</button></div>
       </div>
       <nav id="tabbar"><span class="on"><i></i>Today</span><span><i></i>Routines</span><span class="plus">+</span><span><i></i>Progress</span><span><i></i>Settings</span></nav>
     </div>
-    <p class="note">openGym change (owner decision): <code>opennutrition.today.v1</code> + deep link <code>opennutrition://track?meal=post_workout&amp;focus=protein</code>.</p>
+    <p class="note">TamGiacGym change (owner decision): <code>tamgiacnutrition.today.v1</code> + deep link <code>tamgiacnutrition://track?meal=post_workout&amp;focus=protein</code>.</p>
   </div>
 
   <!-- 4. Multi-add -->

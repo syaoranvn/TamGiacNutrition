@@ -14,7 +14,7 @@ export function TabBar() {
   // a screen without a tab of its own lights the one it is opened from (Settings under Today)
   const cur = tabOf(path)
   const tab = (href: string, icon: string, label: string, tour: string) => (
-    // Tabs are peers, not levels: switching replaces the entry (as in openGym), so Back never walks
+    // Tabs are peers, not levels: switching replaces the entry (as in TamGiacGym), so Back never walks
     // through every tab visited. The tab you are on takes you to the top of its page instead.
     <Link
       href={href}
@@ -43,7 +43,7 @@ export function TabBar() {
           </span>
           <span>{t('tab.add')}</span>
         </button>
-        {/* Stats sits where openGym has it, right of the centre button */}
+        {/* Stats sits where TamGiacGym has it, right of the centre button */}
         {tab('/stats', 'chart', t('tab.insights'), 'tab-stats')}
         {tab('/foods', 'utensils', t('tab.foods'), 'tab-foods')}
       </nav>

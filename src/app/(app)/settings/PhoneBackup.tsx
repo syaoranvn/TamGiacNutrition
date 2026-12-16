@@ -16,7 +16,7 @@ export function PhoneBackup() {
   async function save() {
     setBusy('save')
     try {
-      await saveFromApi('/api/local/backup', 'opennutrition-backup.tar.gz')
+      await saveFromApi('/api/local/backup', 'tamgiacnutrition-backup.tar.gz')
     } catch (e) {
       toast(errorText(e, t), true)
     } finally {

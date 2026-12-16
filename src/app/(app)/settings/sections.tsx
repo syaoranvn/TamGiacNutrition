@@ -137,7 +137,7 @@ function DayTargetsSection({ base }: { base: Targets | null }) {
   const custom = c.source === 'custom'
   const perDay = Array.from({ length: 7 }, (_, i) => c.perDay?.[i] ?? 0)
   const off = weekBalance(perDay)
-  const sources = [...(og.data?.linked ? [{ value: 'opengym' as const, label: <span className="text-[0.8125rem]">openGym</span> }] : []), { value: 'weekdays' as const, label: <span className="text-[0.8125rem]">{t('dayT.weekdays')}</span> }, { value: 'custom' as const, label: <span className="text-[0.8125rem]">{t('dayT.custom')}</span> }]
+  const sources = [...(og.data?.linked ? [{ value: 'opengym' as const, label: <span className="text-[0.8125rem]">TamGiacGym</span> }] : []), { value: 'weekdays' as const, label: <span className="text-[0.8125rem]">{t('dayT.weekdays')}</span> }, { value: 'custom' as const, label: <span className="text-[0.8125rem]">{t('dayT.custom')}</span> }]
   return (
     <section className="sect">
       <span className="sect-t">{t('dayT.title')}</span>
@@ -490,7 +490,7 @@ function RingsPage() {
               {ALL_SWATCHES.map((c) => (
                 <button key={c} role="radio" aria-checked={c === r.color} aria-label={t(`rings.colour.${c}` as MessageKey)} className={'swatch' + (c === r.color ? ' on' : '')} style={{ '--sw': ringColor(c) } as React.CSSProperties} onClick={() => set(i, { color: c })} />
               ))}
-              {/* your own colour, like openGym's accent */}
+              {/* your own colour, like TamGiacGym's accent */}
               <label className={'swatch swatch-own' + (isHexColor(r.color) ? ' on' : '')} style={isHexColor(r.color) ? ({ '--sw': r.color } as React.CSSProperties) : undefined} title={t('rings.colour.own')}>
                 <input type="color" aria-label={t('rings.colour.own')} value={isHexColor(r.color) ? r.color : '#ff3b30'} onChange={(e) => set(i, { color: e.target.value as RingColor })} />
               </label>
@@ -993,7 +993,7 @@ function DataPage() {
   const { t, fmt } = useApp()
   const tokens = useApi<{ items: { id: string; name: string; hint: string; createdAt: string; lastUsedAt: string | null; scopes: string[] }[] }>('/api/v1/me/tokens')
   const [tokOpen, setTokOpen] = useState(false)
-  const [tokName, setTokName] = useState('openGym')
+  const [tokName, setTokName] = useState('TamGiacGym')
   const [tokScopes, setTokScopes] = useState<TokenScope[]>(['summary:read'])
   const toggleScope = (s: TokenScope, on: boolean) => setTokScopes((cur) => TOKEN_SCOPES.map((x) => x.scope).filter((x) => (x === s ? on : cur.includes(x))))
   const scopeNames = (list: string[]) => TOKEN_SCOPES.filter((x) => list.includes(x.scope)).map((x) => t(x.title)).join(', ')
@@ -1001,17 +1001,17 @@ function DataPage() {
   return (
     <>
       {IS_LOCAL && <PhoneBackup />}
-      <OpenGymSection />
+      <TamGiacGymSection />
       <Section>
         {EXPORTS.map((x) => (
           // in the on-phone app a link to /api would leave the app: the file is handed over instead
-          <Row key={x.path} icon="download" tint={x.tint} title={t(x.title)} {...(IS_LOCAL ? { onClick: () => void saveFromApi(x.path, 'opennutrition-export').catch((e) => toast(errorText(e, t), true)) } : { href: x.path })} />
+          <Row key={x.path} icon="download" tint={x.tint} title={t(x.title)} {...(IS_LOCAL ? { onClick: () => void saveFromApi(x.path, 'tamgiacnutrition-export').catch((e) => toast(errorText(e, t), true)) } : { href: x.path })} />
         ))}
         <Row icon="shield" tint="var(--teal)" title={t('settings.privacy')} chevron href="/privacy" />
       </Section>
       <CoachShare />
       <Section title={t('settings.tokens')} footer={t('settings.tokensHint')}>
-        <LinkOpenGym />
+        <LinkTamGiacGym />
         {tokens.data?.items.map((k) => (
           <div key={k.id} className="lrow">
             <span className="lrow-i" style={{ '--tint': 'var(--grey)' } as React.CSSProperties}><Icon name="key" /></span>
@@ -1130,19 +1130,19 @@ function DeviceCodeRow() {
 }
 
 /**
- * "Link openGym": a short code openGym redeems for a summary:read token (POST
+ * "Link TamGiacGym": a short code TamGiacGym redeems for a summary:read token (POST
  * /api/v1/integration/pair/redeem), so nobody copies a token by hand. The sheet shows the address
- * and the code big, counts the ten minutes down and says "Linked" once openGym used it.
+ * and the code big, counts the ten minutes down and says "Linked" once TamGiacGym used it.
  */
-function LinkOpenGym() {
+function LinkTamGiacGym() {
   const { t } = useApp()
-  // openGym's server links by calling this server; an app that runs on the phone alone has none to
-  // call (the sheet showed https://localhost, and openGym said the address was invalid)
+  // TamGiacGym's server links by calling this server; an app that runs on the phone alone has none to
+  // call (the sheet showed https://localhost, and TamGiacGym said the address was invalid)
   if (IS_LOCAL) return <Row icon="dumbbell" title={t('pair.row')} subtitle={t('pair.localOnly')} />
-  return <LinkOpenGymSheet />
+  return <LinkTamGiacGymSheet />
 }
 
-function LinkOpenGymSheet() {
+function LinkTamGiacGymSheet() {
   const { t, user } = useApp()
   const [open, setOpen] = useState(false)
   const [code, setCode] = useState<{ code: string; expiresAt: string; origins?: string[] } | null>(null)
@@ -1166,7 +1166,7 @@ function LinkOpenGymSheet() {
   useEffect(() => {
     if (!waiting) return
     const tick = setInterval(() => setNow(Date.now()), 1000)
-    // openGym redeems it from the other device: look every few seconds
+    // TamGiacGym redeems it from the other device: look every few seconds
     const poll = setInterval(async () => {
       const r = await api<{ state: string }>('/api/v1/integration/pair').catch(() => null)
       if (r?.state === 'used') {
@@ -1225,11 +1225,11 @@ function LinkOpenGymSheet() {
   )
 }
 
-// ------------------------------------------------------------------ openGym --
+// ------------------------------------------------------------------ TamGiacGym --
 
 type OgStatus = { linked: false; suggestion: string | null } | { linked: true; baseUrl: string; remoteName: string | null; lastSyncAt: string | null; lastError: string | null; imported: number }
 
-function OpenGymSection() {
+function TamGiacGymSection() {
   const { t, fmt } = useApp()
   const st = useApi<OgStatus>('/api/v1/integration/opengym')
   const [url, setUrl] = useState<string | null>(null)
@@ -1251,13 +1251,13 @@ function OpenGymSection() {
   const refresh = () => invalidate('/api/v1/integration/opengym', '/api/v1/body-weights', '/api/v1/analytics/')
   return (
     <section className="sect" id="opengym">
-      <span className="sect-t">openGym</span>
+      <span className="sect-t">TamGiacGym</span>
       <div className="sect-b">
         {!data ? (
           <div className="skeleton" style={{ height: 120 }} />
         ) : data.linked ? (
           <>
-            <Row icon="scale" tint="var(--green)" title={t('og.linked', { name: data.remoteName ?? 'openGym' })} subtitle={new URL(data.baseUrl).host} />
+            <Row icon="scale" tint="var(--green)" title={t('og.linked', { name: data.remoteName ?? 'TamGiacGym' })} subtitle={new URL(data.baseUrl).host} />
             <Row
               icon="repeat"
               tint="var(--blue)"
@@ -1490,7 +1490,7 @@ export function SettingsLink({ id, value, subtitle }: { id: PageId; value?: Reac
       <span className="lrow-m">
         <span className="lrow-t">{t(p.title)}</span>
         {subtitle && <span className="lrow-s">{subtitle}</span>}
-        {/* phones: the value moves under the title, so "Language & units" keeps one line (openGym P10) */}
+        {/* phones: the value moves under the title, so "Language & units" keeps one line (TamGiacGym P10) */}
         {value && !subtitle && <span className="lrow-s set-v-under">{value}</span>}
       </span>
       {value && <span className="lrow-v set-v-side">{value}</span>}

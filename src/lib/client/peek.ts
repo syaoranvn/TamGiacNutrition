@@ -1,5 +1,5 @@
 // The little motion hints: a control that can be swiped moves by itself once, for about a second,
-// so the gesture is seen rather than read about (openGym's set rows "peek" the same way). The
+// so the gesture is seen rather than read about (TamGiacGym's set rows "peek" the same way). The
 // rows' own peek lives in the swipe gesture (swipeRow.ts); this is the one for whole cards, the
 // Today overview that swipes to the day before. Nothing moves when the phone or the app asks for
 // less motion.

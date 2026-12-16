@@ -1,13 +1,13 @@
 # FAQ
 
-Short answers. The same questions are on [opennutrition.ch/faq](https://opennutrition.ch/faq).
+Short answers. The same questions are on [nuti.lethelam.id.vn/faq](https://nuti.lethelam.id.vn/faq).
 
 
 ## The basics
 
-### What is openNutrition?
+### What is TamGiacNutrition?
 
-A tracker for food, drinks, supplements and body weight, on your phone or on your own server. It is the sister app of openGym and is made for people who train, though nobody checks.
+A tracker for food, drinks, supplements and body weight, on your phone or on your own server. It is the sister app of TamGiacGym and is made for people who train, though nobody checks.
 
 ### Is it free?
 
@@ -17,19 +17,19 @@ The Android app works on its own, without any server (the iPhone app gets that w
 
 ### How finished is it?
 
-It is a public beta since 5 December 2026. The code is on [GitHub](https://github.com/DuarteSantos8/openNutrition), the Android and iPhone apps are in beta, and it is in daily use by its author.
+It is a public beta since 5 December 2026. The code is on [GitHub](https://github.com/syaoranvn/TamGiacNutrition), the Android and iPhone apps are in beta, and it is in daily use by its author.
 
 Beta means things can still move around between versions. Your diary is kept safe across updates.
 
 ### Can I try it now?
 
-Yes. Install the Android app from [Get it](https://opennutrition.ch/#download) and pick "Use on this phone only" when it asks. No account, no server, the foods are built in. You can switch to your own server later. The iPhone beta connects to a server for now; the on-phone option comes with its next build.
+Yes. Install the Android app from [Get it](https://nuti.lethelam.id.vn/#download) and pick "Use on this phone only" when it asks. No account, no server, the foods are built in. You can switch to your own server later. The iPhone beta connects to a server for now; the on-phone option comes with its next build.
 
 ### Is there an iPhone or Android app?
 
-Both, in beta. On Android, download the APK from [Get it](https://opennutrition.ch/#download) or join the Google Play beta. On iPhone, join the beta through Apple's TestFlight app; the link is on [Get it](https://opennutrition.ch/#download) too.
+Both, in beta. On Android, download the APK from [Get it](https://nuti.lethelam.id.vn/#download) or join the Google Play beta. On iPhone, join the beta through Apple's TestFlight app; the link is on [Get it](https://nuti.lethelam.id.vn/#download) too.
 
-On any other device the web app installs to the home screen from the browser. [How to install it](https://opennutrition.ch/docs#phone)
+On any other device the web app installs to the home screen from the browser. [How to install it](https://nuti.lethelam.id.vn/docs#phone)
 
 ### Which languages does it speak?
 
@@ -37,16 +37,16 @@ Nine: English, German, French, Italian, Spanish, Portuguese, Vietnamese, Simplif
 
 ### Is this the same as opennutrition.app?
 
-No. That is a different project with a similar name, built around an open food dataset. The two are unrelated: different people, different code, and openNutrition does not use its data.
+No. That is a different project with a similar name, built around an open food dataset. The two are unrelated: different people, different code, and TamGiacNutrition does not use its data.
 
 
-## openGym and other apps
+## TamGiacGym and other apps
 
-### Does it need openGym?
+### Does it need TamGiacGym?
 
-No. openNutrition works fully on its own. Linking openGym is optional. If you do, your weigh-ins, training days and lifts show up next to your diet.
+No. TamGiacNutrition works fully on its own. Linking TamGiacGym is optional. If you do, your weigh-ins, training days and lifts show up next to your diet.
 
-### Does it share a database with openGym?
+### Does it share a database with TamGiacGym?
 
 No. They are two applications with two databases and two deployments, and neither reads the other's database. They talk over HTTP after you type a pairing code, and you can end the link at any time.
 
@@ -54,7 +54,7 @@ This is on purpose. A bug in one app should not be able to hurt the data in the 
 
 ### Why not build on OpenNutriTracker?
 
-OpenNutriTracker is a phone app that keeps everything on the phone, with no server and no sync. openNutrition starts from the other end: a server you host, with accounts, an API and the openGym link. The two are also written in different languages, Flutter there and web here, so there is no shared foundation to build on.
+OpenNutriTracker is a phone app that keeps everything on the phone, with no server and no sync. TamGiacNutrition starts from the other end: a server you host, with accounts, an API and the TamGiacGym link. The two are also written in different languages, Flutter there and web here, so there is no shared foundation to build on.
 
 Its ideas are welcome, and it stays a good choice if you want a simple app that lives on one phone.
 
@@ -106,7 +106,7 @@ It starts with a formula: resting energy from the Mifflin-St Jeor equation, time
 
 After about two weeks of logging and a few weigh-ins, the app measures instead: what you ate, minus the energy your trend weight gained or lost. Your goal pace is then added or taken away, at 7,700 kcal per kg. Each weekly check-in moves halfway to the new number, and you approve it.
 
-The app has a screen that shows all of this with your own values and the sources. [The short version is here](https://opennutrition.ch/#numbers)
+The app has a screen that shows all of this with your own values and the sources. [The short version is here](https://nuti.lethelam.id.vn/#numbers)
 
 ### Can I use it without counting calories every day?
 
@@ -127,7 +127,7 @@ No. The numbers are starting points from published research, and you can change 
 
 ### What do I need to run it?
 
-A machine with Docker and Docker Compose. Compose starts PostgreSQL and the app. For the camera and for push reminders the app has to be reachable over HTTPS. [Getting started](https://opennutrition.ch/docs#start)
+A machine with Docker and Docker Compose. Compose starts PostgreSQL and the app. For the camera and for push reminders the app has to be reachable over HTTPS. [Getting started](https://nuti.lethelam.id.vn/docs#start)
 
 ### Can several people use one server?
 
@@ -135,7 +135,7 @@ Yes. Everyone gets their own account and their own data. The first account becom
 
 ### How do I back it up?
 
-Dump the PostgreSQL database, and copy the uploads volume if people keep their meal photos. Both are one command each. [Backup and restore](https://opennutrition.ch/docs#backup)
+Dump the PostgreSQL database, and copy the uploads volume if people keep their meal photos. Both are one command each. [Backup and restore](https://nuti.lethelam.id.vn/docs#backup)
 
 Every user can also export their own data as JSON or CSV in Settings.
 

@@ -1,17 +1,17 @@
 # Self-hosting
 
-Run your own openNutrition server, so every phone and browser in the house shares one diary. If you only
+Run your own TamGiacNutrition server, so every phone and browser in the house shares one diary. If you only
 want the app on one Android phone, you need none of this: pick "Use on this phone only" in the app.
 
 ```mermaid
 flowchart LR
   phone["Phone app<br>(Android, iPhone)"] -->|HTTPS| proxy["Reverse proxy<br>(Caddy, Traefik, nginx)"]
   browser["Browser / home-screen web app"] -->|HTTPS| proxy
-  proxy --> app["openNutrition<br>Next.js, port 3000"]
+  proxy --> app["TamGiacNutrition<br>Next.js, port 3000"]
   app --> db[("PostgreSQL 17")]
   app -. barcode lookups .-> off["Open Food Facts"]
   app -. optional .-> ai["Ollama or an AI provider<br>(meal photos)"]
-  app -. optional, read only .-> gym["your openGym server"]
+  app -. optional, read only .-> gym["your TamGiacGym server"]
 ```
 
 ## What you need
@@ -24,7 +24,7 @@ flowchart LR
 
 
 ```bash
-git clone https://github.com/DuarteSantos8/openNutrition.git && cd openNutrition
+git clone https://github.com/syaoranvn/TamGiacNutrition.git && cd TamGiacNutrition
 cp .env.example .env          # set POSTGRES_PASSWORD, APP_URL and OFF_USER_AGENT (your contact)
 docker compose up -d          # PostgreSQL 17 + app on http://localhost:3000
 docker compose --profile tools run --rm tools npm run db:seed   # bundled USDA foods + supplement labels
@@ -71,17 +71,17 @@ filtered dump with `npm run import:off`. Licences and details: [docs/data-source
 ## Prebuilt images
 
 Every release is also on GitHub Packages, for amd64 and arm64 (a Raspberry Pi 4 or 5 works):
-`ghcr.io/duartesantos8/opennutrition` (the app) and `ghcr.io/duartesantos8/opennutrition-tools` (seeding and
+`ghcr.io/duartesantos8/tamgiacnutrition` (the app) and `ghcr.io/duartesantos8/tamgiacnutrition-tools` (seeding and
 imports). To use them instead of building, put this next to `docker-compose.yml` as
 `docker-compose.override.yml`:
 
 ```yaml
 services:
   app:
-    image: ghcr.io/duartesantos8/opennutrition:latest
+    image: ghcr.io/duartesantos8/tamgiacnutrition:latest
     pull_policy: always
   tools:
-    image: ghcr.io/duartesantos8/opennutrition-tools:latest
+    image: ghcr.io/duartesantos8/tamgiacnutrition-tools:latest
     pull_policy: always
 ```
 

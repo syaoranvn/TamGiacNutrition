@@ -9,7 +9,7 @@ import { candidates, remoteGoal, remotePlan, remoteWeights, remoteWorkouts } fro
 import { GET as trainingRoute } from '@/app/api/v1/integration/opengym/training/route'
 import { GET as me, PATCH as patchMe } from '@/app/api/v1/me/route'
 
-// a stand-in for an openGym server: health, config, pairing, /api/me and /api/data
+// a stand-in for an TamGiacGym server: health, config, pairing, /api/me and /api/data
 let server: Server
 let base = ''
 const remote = { unit: 'kg', bodyweight: [] as { d: string; w: number }[], targetW: null as number | null }
@@ -49,7 +49,7 @@ afterAll(() => h.close())
 
 const list = async (cookie: string) => (await call(weights, 'GET', '/api/v1/body-weights?from=2026-01-01&to=2026-12-31', { cookie })).json.items as { date: string; weightKg: number; source: string }[]
 
-describe('openGym body weight link', () => {
+describe('TamGiacGym body weight link', () => {
   it('reads working volume and the best estimate per recognised lift, in kg', () => {
     const state = {
       unit: 'lb',
@@ -92,7 +92,7 @@ describe('openGym body weight link', () => {
     expect(plan['2026-10-12']).toBe('rest')
     expect(plan['2026-10-13']).toBeUndefined()
   })
-  it('reads a week whose days hold a list of routines, as openGym stores them now', () => {
+  it('reads a week whose days hold a list of routines, as TamGiacGym stores them now', () => {
     const state = {
       routines: [{ id: 'r1', name: 'Push' }, { id: 'r2', name: 'Core' }],
       week: { '6': ['r1', 'r2'], '0': ['gone'], '1': [] },
@@ -110,8 +110,8 @@ describe('openGym body weight link', () => {
     expect(remoteGoal({ state: { unit: 'kg', targetW: null } })).toBeNull()
   })
 
-  it('guesses where openGym lives from this server address', () => {
-    expect(candidates('https://nutrition.example.ch', undefined)).toEqual(['https://gym.example.ch', 'https://opengym.example.ch', 'https://app.opengym.ch'])
+  it('guesses where TamGiacGym lives from this server address', () => {
+    expect(candidates('https://nutrition.example.ch', undefined)).toEqual(['https://gym.example.ch', 'https://opengym.example.ch', 'https://app.gym.lethelam.id.vn'])
     expect(candidates('https://nutrition.example.ch', 'gym.other.org')[0]).toBe('https://gym.other.org')
   })
 
@@ -149,14 +149,14 @@ describe('openGym body weight link', () => {
     const tr = await call(trainingRoute, 'GET', '/x?from=2026-10-01&to=2026-10-05', { cookie: u.cookie })
     expect(tr.json).toMatchObject({ linked: true, workouts: [{ d: '2026-10-03', name: 'Push', minutes: 60 }] })
 
-    // the weight goal follows openGym, and leaves with it
+    // the weight goal follows TamGiacGym, and leaves with it
     remote.targetW = 76.5
     await call(runSync, 'POST', '/x', { cookie: u.cookie })
     expect((await call(me, 'GET', '/x', { cookie: u.cookie })).json.user.settings).toMatchObject({ targetWeightKg: 76.5, targetWeightSource: 'opengym' })
     remote.targetW = null
     await call(runSync, 'POST', '/x', { cookie: u.cookie })
     expect((await call(me, 'GET', '/x', { cookie: u.cookie })).json.user.settings.targetWeightKg).toBeNull()
-    // a goal set here stays when openGym has none
+    // a goal set here stays when TamGiacGym has none
     await call(patchMe, 'PATCH', '/x', { cookie: u.cookie, body: { settings: { targetWeightKg: 75, targetWeightSource: 'manual' } } })
     await call(runSync, 'POST', '/x', { cookie: u.cookie })
     expect((await call(me, 'GET', '/x', { cookie: u.cookie })).json.user.settings.targetWeightKg).toBe(75)
@@ -169,7 +169,7 @@ describe('openGym body weight link', () => {
     expect((await call(linkStatus, 'GET', '/x', { cookie: u.cookie })).json.linked).toBe(false)
   })
 
-  it('does not stall pages while openGym is down: one try, then a pause', async () => {
+  it('does not stall pages while TamGiacGym is down: one try, then a pause', async () => {
     const { syncIfStale } = await import('@/modules/integration/opengym')
     const { opengymLinks } = await import('@/db/schema')
     const u = await signUp('og-down')
@@ -182,7 +182,7 @@ describe('openGym body weight link', () => {
     expect(st.json.lastError).toBeTruthy()
   })
 
-  it('refuses servers that are not openGym', async () => {
+  it('refuses servers that are not TamGiacGym', async () => {
     const u = await signUp('og2')
     const r = await call(link, 'POST', '/x', { cookie: u.cookie, body: { baseUrl: 'http://127.0.0.1:9', code: 'K7WQ2MZP' } })
     expect(r.status).toBe(400)

@@ -1,4 +1,4 @@
-// Shared design tokens, as openGym 1.4.5's design review: the greys that carry words reach 4.5:1 on
+// Shared design tokens, as TamGiacGym 1.4.5's design review: the greys that carry words reach 4.5:1 on
 // the page and on a card in both themes, and the shared component rules stay in place.
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'

@@ -48,7 +48,7 @@ const range = (dates: string[]) => (dates.length ? { from: dates.reduce((a, b) =
 const key = (date: string, name: string, energy: number | undefined) => JSON.stringify([date, name, Math.round(energy ?? -1)])
 const foodKey = (f: { name: string; brand: string | null; basisUnit: string; nutrients: { energy?: number } }) => `${searchKey(f.name, f.brand)}|${f.basisUnit}|${Math.round(f.nutrients.energy ?? -1)}`
 
-/** The goal weight comes over only when there is none yet: the person's own (or openGym's) wins. */
+/** The goal weight comes over only when there is none yet: the person's own (or TamGiacGym's) wins. */
 const goalToSet = (user: User, goalKg: number | null) => (goalKg !== null && !user.settings.targetWeightKg ? goalKg : null)
 
 /** What an import would do, without writing anything. */

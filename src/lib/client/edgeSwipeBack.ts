@@ -1,4 +1,4 @@
-// Swipe from the left edge to go back, the iPhone way. Ported from openGym
+// Swipe from the left edge to go back, the iPhone way. Ported from TamGiacGym
 // (frontend/src/lib/edge-swipe-back.js), with one difference: the page underneath is real here.
 //
 // Only where the screen shows its own back button: the Header's back button carries `data-back`

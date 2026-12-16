@@ -141,8 +141,8 @@ export async function createAccount(db: Db, input: { id?: string; email: string;
         displayName: input.displayName,
         // the first account on a fresh server administers it (moderation of contributions)
         role: gate.first ? 'admin' : 'user',
-        locale: input.locale ?? 'en',
-        settings: { ...DEFAULT_SETTINGS, mealSlots: localizeSlots(DEFAULT_SETTINGS.mealSlots, 'en', input.locale ?? 'en') },
+        locale: input.locale ?? 'vi',
+        settings: { ...DEFAULT_SETTINGS, mealSlots: localizeSlots(DEFAULT_SETTINGS.mealSlots, 'en', input.locale ?? 'vi') },
       })
       .returning()
     if (inviteId) await tx.update(invites).set({ usedBy: u.id }).where(eq(invites.id, inviteId))
@@ -353,7 +353,7 @@ export async function exportUserData(db: Db, user: User) {
     ? await db.select().from(supplementIngredients).where(inArray(supplementIngredients.supplementId, mySupps.map((s) => s.id)))
     : []
   return {
-    format: 'opennutrition-export',
+    format: 'tamgiacnutrition-export',
     version: 1,
     exportedAt: new Date().toISOString(),
     account: {

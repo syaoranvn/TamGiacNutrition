@@ -17,7 +17,7 @@ describe('training-day targets', () => {
     expect(adjustForDay({ protein: 170 }, conf, true, 3).targets).toEqual({ protein: 170 })
     expect(adjustForDay(base, conf, true, 7).delta).toBe(0)
   })
-  it('knows training days by weekday or from openGym (done beats plan, unknown is rest)', () => {
+  it('knows training days by weekday or from TamGiacGym (done beats plan, unknown is rest)', () => {
     expect(isTrainingDay(conf, '2026-10-19', null)).toBe(true) // a Monday
     expect(isTrainingDay(conf, '2026-10-18', null)).toBe(false)
     const og = { done: new Set(['2026-10-14']), plan: { '2026-10-20': 'Legs', '2026-10-21': 'rest' } }
@@ -29,7 +29,7 @@ describe('training-day targets', () => {
     const two = (days: string[]) => Object.fromEntries([...days, ...days].map((p, i) => [`d${i}`, p]))
     expect(trainingPerWeek(c, { plan: two(['Legs', 'rest', 'Push', 'rest', 'Pull', 'rest', 'rest']) })).toBe(3)
   })
-  it('counts the free days openGym leaves out of its plan as rest (#90)', () => {
+  it('counts the free days TamGiacGym leaves out of its plan as rest (#90)', () => {
     const c = { ...conf, source: 'opengym' as const }
     // 14 days ahead, 10 workouts listed, the 4 free days missing
     const plan = Object.fromEntries(Array.from({ length: 10 }, (_, i) => [`2026-12-${String(10 + i).padStart(2, '0')}`, 'Full body']))

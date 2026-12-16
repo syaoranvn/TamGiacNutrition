@@ -110,4 +110,4 @@ npm run import:csv -- --delete --id=ifct                               # the who
 `FoodSourceAdapter` interface (`lookupBarcode`), set `persistable: false` unless your contract allows storing
 and showing results to other users, register it and set `COMMERCIAL_BARCODE_PROVIDER=<name>`. Non-persistable
 results are logged from a snapshot without entering the shared catalogue. No commercial adapter ships with
-openNutrition.
+TamGiacNutrition.

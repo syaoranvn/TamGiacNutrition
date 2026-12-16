@@ -1,5 +1,5 @@
 // README hero (assets/readme/hero-{dark,light}.png, 2024 x 880): the app on three phones next to the
-// name, like openGym's. Uses the website screenshots (website/img/*-{dark,light}.webp) and Inter.
+// name, like TamGiacGym's. Uses the website screenshots (website/img/*-{dark,light}.webp) and Inter.
 // Also the GitHub social preview (assets/readme/social-preview.png, 1280 x 640, dark, square
 // corners): upload it by hand in the repository's Settings → General → Social preview.
 //   PW_CHROMIUM_PATH=… node scripts/readme/hero.mjs
@@ -46,7 +46,7 @@ const page = (t, social = false) => {
   ${social ? `body{width:2048px;height:1024px;background:${c.bg}}.card{border-radius:0;box-shadow:none}.left{top:150px;left:120px}.p1{top:300px;left:1010px}.p2{top:150px;left:1300px}.p3{top:300px;left:1600px}` : ''}
   </style></head><body><div class="card">
   <div class="left">
-    <div class="icon"><img src="data:image/svg+xml;base64,${b64('assets/logo/opennutrition-mark.svg')}"></div>
+    <div class="icon"><img src="data:image/svg+xml;base64,${b64('assets/logo/tamgiacnutrition-mark.svg')}"></div>
     <h1>open<span>Nutrition</span></h1>
     <h2>Eat like you train.</h2>
     <p>Food, supplements and body weight, with targets<br>that follow what you really burn. On your phone<br>or on your own server.</p>

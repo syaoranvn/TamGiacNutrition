@@ -18,14 +18,14 @@ public class OnFilesPlugin: CAPPlugin, CAPBridgedPlugin {
     ]
 
     @objc func save(_ call: CAPPluginCall) {
-        let name = call.getString("name") ?? "opennutrition-export"
+        let name = call.getString("name") ?? "tamgiacnutrition-export"
         guard let b64 = call.getString("data"), let bytes = Data(base64Encoded: b64, options: .ignoreUnknownCharacters) else {
             call.reject("no data", "invalid")
             return
         }
         // a file name, never a path
         var safe = name.replacingOccurrences(of: "[^A-Za-z0-9._-]", with: "_", options: .regularExpression)
-        if safe.isEmpty || safe.hasPrefix(".") { safe = "opennutrition-export" }
+        if safe.isEmpty || safe.hasPrefix(".") { safe = "tamgiacnutrition-export" }
         let dir = FileManager.default.temporaryDirectory.appendingPathComponent("exports", isDirectory: true)
         let file = dir.appendingPathComponent(safe)
         do {

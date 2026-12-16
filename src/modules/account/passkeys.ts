@@ -1,9 +1,9 @@
-// Passkeys, the way openGym does them: discoverable credentials, so signing in is one tap and no
+// Passkeys, the way TamGiacGym does them: discoverable credentials, so signing in is one tap and no
 // email to type; a new account can start with a passkey and no password at all. Passwords stay as
 // the fallback for older accounts and for browsers without passkeys.
 //
 // The relying party is the host in APP_URL unless RP_ID says otherwise: an operator who runs
-// openGym and openNutrition under one domain can set RP_ID to that domain on both.
+// TamGiacGym and TamGiacNutrition under one domain can set RP_ID to that domain on both.
 import { randomBytes } from 'node:crypto'
 import {
   generateAuthenticationOptions,
@@ -31,7 +31,7 @@ const MAX_CHALLENGES = 2000
 export function relyingParty(): { rpID: string; origin: string; rpName: string } {
   const c = config()
   const url = new URL(c.APP_URL)
-  return { rpID: c.RP_ID || url.hostname, origin: url.origin, rpName: 'openNutrition' }
+  return { rpID: c.RP_ID || url.hostname, origin: url.origin, rpName: 'TamGiacNutrition' }
 }
 
 // ------------------------------------------------------------- challenges --

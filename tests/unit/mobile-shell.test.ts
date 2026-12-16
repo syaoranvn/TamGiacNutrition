@@ -1,7 +1,7 @@
 // The iPhone app's server picker (mobile/shell/server.ts): what counts as a server address and what
-// an openNutrition server answers.
+// an TamGiacNutrition server answers.
 import { describe, expect, it } from 'vitest'
-import { classifyHealth, hostOf, isLocalHost, isOpenNutritionManifest, messages, normalizeServerUrl, PACK_KEYS, pickLocale } from '../../mobile/shell/server'
+import { classifyHealth, hostOf, isLocalHost, isTamGiacNutritionManifest, messages, normalizeServerUrl, PACK_KEYS, pickLocale } from '../../mobile/shell/server'
 
 describe('server address', () => {
   it('adds https:// to a domain and keeps only the origin', () => {
@@ -45,19 +45,19 @@ describe('server address', () => {
 })
 
 describe('what the server answers', () => {
-  it('tells an openNutrition server from anything else', () => {
-    expect(classifyHealth(200, { ok: true, app: 'openNutrition' })).toBe('ok')
+  it('tells an TamGiacNutrition server from anything else', () => {
+    expect(classifyHealth(200, { ok: true, app: 'TamGiacNutrition' })).toBe('ok')
     expect(classifyHealth(503, { ok: false })).toBe('down')
     expect(classifyHealth(200, { ok: true })).toBe('legacy')
-    expect(classifyHealth(200, { ok: true, app: 'openGym' })).toBe('other')
+    expect(classifyHealth(200, { ok: true, app: 'TamGiacGym' })).toBe('other')
     expect(classifyHealth(200, '<html>')).toBe('other')
     expect(classifyHealth(404, null)).toBe('other')
   })
 
   it('reads the manifest of a server from before the app field', () => {
-    expect(isOpenNutritionManifest({ name: 'openNutrition', short_name: 'Nutrition' })).toBe(true)
-    expect(isOpenNutritionManifest({ name: 'Something else' })).toBe(false)
-    expect(isOpenNutritionManifest(null)).toBe(false)
+    expect(isTamGiacNutritionManifest({ name: 'TamGiacNutrition', short_name: 'Nutrition' })).toBe(true)
+    expect(isTamGiacNutritionManifest({ name: 'Something else' })).toBe(false)
+    expect(isTamGiacNutritionManifest(null)).toBe(false)
   })
 })
 
@@ -79,10 +79,10 @@ describe('picker words', () => {
 
   it('has every message in every language, with the host filled in', () => {
     for (const [lang, keys] of Object.entries(PACK_KEYS.all)) expect(keys.sort(), lang).toEqual([...PACK_KEYS.en].sort())
-    expect(messages('de')('err.other', { host: 'x.org' })).toBe('x.org antwortet, ist aber kein openNutrition-Server.')
+    expect(messages('de')('err.other', { host: 'x.org' })).toBe('x.org antwortet, ist aber kein TamGiacNutrition-Server.')
   })
 
-  it('uses no em dashes (openGym copy rule)', () => {
+  it('uses no em dashes (TamGiacGym copy rule)', () => {
     for (const l of ['en', 'de', 'fr', 'it', 'es', 'pt', 'vi', 'zh-Hans', 'zh-Hant'] as const) {
       const t = messages(l)
       for (const k of PACK_KEYS.en) expect(t(k as Parameters<typeof t>[0]), `${l} ${k}`).not.toContain('—')

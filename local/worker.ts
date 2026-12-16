@@ -37,14 +37,14 @@ async function phoneOnly(r: LocalRequest, url: URL): Promise<Response | null> {
   if (url.pathname === '/api/local/backup' && r.method === 'GET') {
     const file = await backup()
     const day = new Date().toISOString().slice(0, 10)
-    return new Response(file, { headers: { 'content-type': 'application/gzip', 'content-disposition': `attachment; filename="opennutrition-backup-${day}.tar.gz"` } })
+    return new Response(file, { headers: { 'content-type': 'application/gzip', 'content-disposition': `attachment; filename="tamgiacnutrition-backup-${day}.tar.gz"` } })
   }
   if (url.pathname === '/api/local/restore' && r.method === 'POST') {
-    if (!r.body || r.body.byteLength < 1000) return json(400, 'not_a_backup', 'That file is not an openNutrition backup')
+    if (!r.body || r.body.byteLength < 1000) return json(400, 'not_a_backup', 'That file is not an TamGiacNutrition backup')
     try {
       await restore(new Blob([r.body]))
     } catch (e) {
-      if ((e as Error).message === 'not_a_backup') return json(400, 'not_a_backup', 'That file is not an openNutrition backup')
+      if ((e as Error).message === 'not_a_backup') return json(400, 'not_a_backup', 'That file is not an TamGiacNutrition backup')
       throw e
     }
     return new Response(JSON.stringify({ ok: true }), { headers: { 'content-type': 'application/json; charset=utf-8' } })

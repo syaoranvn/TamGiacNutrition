@@ -17,7 +17,7 @@ MOBILE=$(cd "$(dirname "$0")/.." && pwd)
 ROOT=$(cd "$MOBILE/.." && pwd)
 BUNDLE_ID=$(node -p "require('$MOBILE/capacitor.config.json').appId")
 VERSION=$(node -p "require('$MOBILE/package.json').version")
-OUT=${5:-"$PWD/openNutrition-$VERSION.ipa"}
+OUT=${5:-"$PWD/TamGiacNutrition-$VERSION.ipa"}
 RCODESIGN=${RCODESIGN:-rcodesign}
 WORK=$(mktemp -d "${TMPDIR:-/tmp}/finish-ipa.XXXXXX")
 trap 'rm -rf "$WORK"' EXIT

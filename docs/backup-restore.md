@@ -9,13 +9,13 @@ What to back up:
 
 ```bash
 # backup (consistent, while running)
-docker compose exec -T db pg_dump -U opennutrition -d opennutrition -Fc > opennutrition-$(date +%F).dump
+docker compose exec -T db pg_dump -U tamgiacnutrition -d tamgiacnutrition -Fc > tamgiacnutrition-$(date +%F).dump
 
 # restore into an empty database
 docker compose stop app
-docker compose exec -T db dropdb -U opennutrition opennutrition
-docker compose exec -T db createdb -U opennutrition opennutrition
-docker compose exec -T db pg_restore -U opennutrition -d opennutrition < opennutrition-2026-10-10.dump
+docker compose exec -T db dropdb -U tamgiacnutrition tamgiacnutrition
+docker compose exec -T db createdb -U tamgiacnutrition tamgiacnutrition
+docker compose exec -T db pg_restore -U tamgiacnutrition -d tamgiacnutrition < tamgiacnutrition-2026-10-10.dump
 docker compose start app
 ```
 
@@ -25,7 +25,7 @@ now and then into a scratch database.
 ## Photos
 
 ```bash
-docker run --rm -v opennutrition_uploads:/data -v "$PWD":/backup alpine tar czf /backup/uploads-$(date +%F).tgz -C /data .
+docker run --rm -v tamgiacnutrition_uploads:/data -v "$PWD":/backup alpine tar czf /backup/uploads-$(date +%F).tgz -C /data .
 ```
 
 ## PGlite (development)

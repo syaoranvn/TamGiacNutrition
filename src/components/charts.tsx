@@ -1,6 +1,6 @@
 'use client'
 // The table view behind every chart, so nothing depends on colour or on hovering. The charts
-// themselves are openGym's (LineChart.tsx, Heatmap.tsx).
+// themselves are TamGiacGym's (LineChart.tsx, Heatmap.tsx).
 import { useId } from 'react'
 
 export function DataTable({ caption, columns, rows, summary }: { caption: string; columns: string[]; rows: (string | number)[][]; summary: string }) {

@@ -1,5 +1,5 @@
 // Settings, Look: Text size and Motion, the app's own switches on top of the phone's. Ported from
-// openGym's lib/display-prefs.js. Kept per device (localStorage), since a phone and a laptop want
+// TamGiacGym's lib/display-prefs.js. Kept per device (localStorage), since a phone and a laptop want
 // different sizes, and applied before the first paint (the script in app/layout.tsx does the same
 // maths as applyDisplay), so nothing jumps.
 //

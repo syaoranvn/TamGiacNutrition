@@ -33,6 +33,6 @@
 - **Languages**: English, German, French, Italian, Spanish, Portuguese, Vietnamese, Simplified Chinese and Traditional Chinese (Taiwan). Add one by copying `src/i18n/de.ts`
   and listing it in `src/i18n/locales.ts`; the compiler and `tests/unit/i18n.test.ts` catch missing keys.
 - **Native apps**: none yet; the PWA installs on Android and iOS.
-- **Name**: "OpenNutrition" is also used by an unrelated open dataset project. Check before publishing under
+- **Name**: "TamGiacNutrition" is also used by an unrelated open dataset project. Check before publishing under
   this name.
-- **Shared code with openGym**: the apps share a visual language but no code package yet.
+- **Shared code with TamGiacGym**: the apps share a visual language but no code package yet.

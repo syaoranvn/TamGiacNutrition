@@ -2,9 +2,9 @@
 import { describe, expect, it } from 'vitest'
 import { candidates } from '@/modules/integration/opengym'
 
-describe('where openGym probably lives', () => {
+describe('where TamGiacGym probably lives', () => {
   it('guesses gym./opengym. next to a real domain', () => {
-    expect(candidates('https://nutrition.example.com', undefined)).toEqual(['https://gym.example.com', 'https://opengym.example.com', 'https://app.opengym.ch'])
+    expect(candidates('https://nutrition.example.com', undefined)).toEqual(['https://gym.example.com', 'https://opengym.example.com', 'https://app.gym.lethelam.id.vn'])
   })
   it('makes no guess from an IPv4 or IPv6 address, and does not throw', () => {
     expect(candidates('http://192.168.1.20:8091', undefined)).toEqual([])

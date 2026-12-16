@@ -1,16 +1,16 @@
-// Body weight from openGym. The link uses openGym's own pairing: the user creates a pairing
-// code in openGym (Settings, Account, "Pair the mobile app"), enters it here, and this server
-// redeems it for the session token a paired phone would get. With it, sync reads the openGym
+// Body weight from TamGiacGym. The link uses TamGiacGym's own pairing: the user creates a pairing
+// code in TamGiacGym (Settings, Account, "Pair the mobile app"), enters it here, and this server
+// redeems it for the session token a paired phone would get. With it, sync reads the TamGiacGym
 // state and copies the weigh-ins into body_weights as source 'opengym'. Rules: a weight you
-// entered here yourself is never overwritten; imported rows follow openGym (changed values are
-// updated, weigh-ins removed there are removed here). openGym is never written to.
+// entered here yourself is never overwritten; imported rows follow TamGiacGym (changed values are
+// updated, weigh-ins removed there are removed here). TamGiacGym is never written to.
 
 import { PLAN_DAYS } from '@/lib/dayTargets'
 import { LIFTS, e1rm, type LiftBest } from '@/lib/training'
 import { and, eq, inArray } from 'drizzle-orm'
 import { z } from 'zod'
 import type { Db } from '@/db'
-import { bodyWeights, opengymLinks, users, type OpenGymWorkout } from '@/db/schema'
+import { bodyWeights, opengymLinks, users, type TamGiacGymWorkout } from '@/db/schema'
 import { config } from '@/server/config'
 import { HttpError } from '@/server/http'
 
@@ -32,7 +32,7 @@ export function normalizeBase(raw: string): string {
     throw new HttpError(400, 'invalid_url', 'That does not look like a web address')
   }
   if (u.protocol !== 'https:' && u.protocol !== 'http:') throw new HttpError(400, 'invalid_url', 'Use an http(s) address')
-  // in production only https (an openGym server is public or behind TLS anyway), so the
+  // in production only https (an TamGiacGym server is public or behind TLS anyway), so the
   // server cannot be pointed at plain-http services on its own network
   if (u.protocol !== 'https:' && process.env.NODE_ENV === 'production' && u.origin !== safeConfigured()) throw new HttpError(400, 'invalid_url', 'Use an https address')
   return u.origin
@@ -42,11 +42,11 @@ async function get(url: string, init: RequestInit = {}): Promise<Response> {
   try {
     return await fetch(url, { ...init, signal: AbortSignal.timeout(TIMEOUT), redirect: 'error' })
   } catch {
-    throw new HttpError(502, 'opengym_unreachable', 'openGym did not answer')
+    throw new HttpError(502, 'opengym_unreachable', 'TamGiacGym did not answer')
   }
 }
 
-/** True when the server at `base` answers like an openGym API (public health + config shape). */
+/** True when the server at `base` answers like an TamGiacGym API (public health + config shape). */
 function safeConfigured(): string | null {
   try {
     return config().OPENGYM_URL ? new URL(config().OPENGYM_URL!.includes('://') ? config().OPENGYM_URL! : 'https://' + config().OPENGYM_URL).origin : null
@@ -55,7 +55,7 @@ function safeConfigured(): string | null {
   }
 }
 
-export async function isOpenGym(base: string): Promise<boolean> {
+export async function isTamGiacGym(base: string): Promise<boolean> {
   try {
     const [h, c] = await Promise.all([get(base + '/api/health'), get(base + '/api/config')])
     if (!h.ok || !c.ok) return false
@@ -67,7 +67,7 @@ export async function isOpenGym(base: string): Promise<boolean> {
   }
 }
 
-/** Where openGym probably lives: OPENGYM_URL, then gym./opengym. next to this server's own domain. */
+/** Where TamGiacGym probably lives: OPENGYM_URL, then gym./opengym. next to this server's own domain. */
 export function candidates(appUrl = config().APP_URL, configured = config().OPENGYM_URL): string[] {
   const out: string[] = []
   if (configured) out.push(configured)
@@ -77,7 +77,7 @@ export function candidates(appUrl = config().APP_URL, configured = config().OPEN
     const isIp = /^\d{1,3}(\.\d{1,3}){3}$/.test(host) || host.includes(':') || host.startsWith('[')
     const parts = host.split('.')
     const domain = parts.length > 2 ? parts.slice(1).join('.') : host
-    if (!isIp && domain.includes('.')) out.push(`https://gym.${domain}`, `https://opengym.${domain}`, `https://app.opengym.ch`)
+    if (!isIp && domain.includes('.')) out.push(`https://gym.${domain}`, `https://opengym.${domain}`, `https://app.gym.lethelam.id.vn`)
   } catch {}
   // a guess that is no valid address is left out, never an error for the whole request
   const ok: string[] = []
@@ -90,7 +90,7 @@ export function candidates(appUrl = config().APP_URL, configured = config().OPEN
 }
 
 export async function discover(): Promise<string | null> {
-  for (const base of candidates()) if (await isOpenGym(base)) return base
+  for (const base of candidates()) if (await isTamGiacGym(base)) return base
   return null
 }
 
@@ -102,11 +102,11 @@ export async function status(db: Db, userId: string) {
 
 export async function connect(db: Db, userId: string, input: z.infer<typeof connectSchema>) {
   const base = normalizeBase(input.baseUrl)
-  if (!(await isOpenGym(base))) throw new HttpError(400, 'not_opengym', 'No openGym server found at this address')
+  if (!(await isTamGiacGym(base))) throw new HttpError(400, 'not_opengym', 'No TamGiacGym server found at this address')
   const r = await get(base + '/api/pair/redeem', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code: input.code.toUpperCase().replace(/\s+/g, '') }) })
-  if (!r.ok) throw new HttpError(400, 'pair_invalid', 'openGym did not accept this code. Codes work once and for 5 minutes.')
+  if (!r.ok) throw new HttpError(400, 'pair_invalid', 'TamGiacGym did not accept this code. Codes work once and for 5 minutes.')
   const body = (await r.json()) as { token?: string; user?: { name?: string } }
-  if (!body.token) throw new HttpError(502, 'pair_invalid', 'openGym sent no token')
+  if (!body.token) throw new HttpError(502, 'pair_invalid', 'TamGiacGym sent no token')
   const values = { userId, baseUrl: base, token: body.token, remoteName: body.user?.name ?? null, lastError: null, lastSyncAt: null, imported: 0 }
   await db.insert(opengymLinks).values(values).onConflictDoUpdate({ target: opengymLinks.userId, set: values })
   return sync(db, userId)
@@ -131,9 +131,9 @@ interface Remote {
 }
 
 /** Completed workouts as day summaries (the last 400 days), newest last. */
-export function remoteWorkouts(data: Remote, today = new Date().toISOString().slice(0, 10)): OpenGymWorkout[] {
+export function remoteWorkouts(data: Remote, today = new Date().toISOString().slice(0, 10)): TamGiacGymWorkout[] {
   const cutoff = new Date(Date.parse(today + 'T12:00:00Z') - 400 * 86_400_000).toISOString().slice(0, 10)
-  const out: OpenGymWorkout[] = []
+  const out: TamGiacGymWorkout[] = []
   const lb = data.state?.unit === 'lb'
   const own = new Map<string, string>()
   for (const c of data.state?.customEx ?? []) if (typeof c?.id === 'string' && typeof c.name === 'string' && c.name.trim()) own.set(c.id, c.name.trim().slice(0, 60))
@@ -173,14 +173,14 @@ export function remoteWorkouts(data: Remote, today = new Date().toISOString().sl
   return out.sort((a, b) => a.d.localeCompare(b.d))
 }
 
-/** What openGym plans for the next two weeks: a day override, else the weekly plan. */
+/** What TamGiacGym plans for the next two weeks: a day override, else the weekly plan. */
 export function remotePlan(data: Remote, today = new Date().toISOString().slice(0, 10)): Record<string, string> {
   const names = new Map((data.state?.routines ?? []).filter((r) => typeof r?.id === 'string').map((r) => [r.id as string, typeof r.name === 'string' ? r.name.slice(0, 60) : 'Workout']))
   const plan: Record<string, string> = {}
   for (let i = 0; i < PLAN_DAYS; i++) {
     const date = new Date(Date.parse(today + 'T12:00:00Z') + i * 86_400_000)
     const iso = date.toISOString().slice(0, 10)
-    // openGym keeps one routine id per day in old states and a list of them since 1.3.6
+    // TamGiacGym keeps one routine id per day in old states and a list of them since 1.3.6
     const ids = (v: unknown): string[] => (typeof v === 'string' ? [v] : Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : [])
     const over = ids(data.state?.dayPlan?.[iso])
     const day = over.length ? over : ids(data.state?.week?.[String(date.getUTCDay())])
@@ -191,7 +191,7 @@ export function remotePlan(data: Remote, today = new Date().toISOString().slice(
   return plan
 }
 
-/** openGym's weight goal (settings `targetW`, in the account's unit) in kg, or null when unset. */
+/** TamGiacGym's weight goal (settings `targetW`, in the account's unit) in kg, or null when unset. */
 export function remoteGoal(data: Remote): number | null {
   const w = data.state?.targetW
   if (typeof w !== 'number' || !(w > 0)) return null
@@ -199,7 +199,7 @@ export function remoteGoal(data: Remote): number | null {
   return kg >= 20 && kg <= 400 ? Math.round(kg * 10) / 10 : null
 }
 
-/** openGym weigh-ins as one weight per day in kg (the last entry of a day wins). */
+/** TamGiacGym weigh-ins as one weight per day in kg (the last entry of a day wins). */
 export function remoteWeights(data: Remote): Map<string, number> {
   const out = new Map<string, number>()
   const lb = data.state?.unit === 'lb'
@@ -228,16 +228,16 @@ export function sync(db: Db, userId: string) {
 
 async function runSync(db: Db, userId: string) {
   const [link] = await db.select().from(opengymLinks).where(eq(opengymLinks.userId, userId))
-  if (!link) throw new HttpError(404, 'not_linked', 'openGym is not connected')
+  if (!link) throw new HttpError(404, 'not_linked', 'TamGiacGym is not connected')
   const auth = { authorization: `Bearer ${link.token}`, accept: 'application/json' }
   try {
     // a paired token is renewed by /api/me once it is past half its life
     const me = await get(link.baseUrl + '/api/me', { headers: auth })
-    if (me.status === 401) throw new HttpError(401, 'opengym_signed_out', 'openGym ended this connection. Pair again.')
+    if (me.status === 401) throw new HttpError(401, 'opengym_signed_out', 'TamGiacGym ended this connection. Pair again.')
     const meBody = (await me.json().catch(() => ({}))) as { token?: string; user?: { name?: string } }
     const token = meBody.token ?? link.token
     const r = await get(link.baseUrl + '/api/data', { headers: { ...auth, authorization: `Bearer ${token}` } })
-    if (!r.ok) throw new HttpError(502, 'opengym_error', `openGym answered HTTP ${r.status}`)
+    if (!r.ok) throw new HttpError(502, 'opengym_error', `TamGiacGym answered HTTP ${r.status}`)
     const body = (await r.json()) as Remote
     const remote = remoteWeights(body)
     await syncGoal(db, userId, remoteGoal(body))
@@ -271,8 +271,8 @@ async function runSync(db: Db, userId: string) {
 }
 
 /**
- * openGym's weight goal is the one that counts while linked: it replaces the goal here, and
- * clearing it there clears a goal that came from openGym (a goal set here stays).
+ * TamGiacGym's weight goal is the one that counts while linked: it replaces the goal here, and
+ * clearing it there clears a goal that came from TamGiacGym (a goal set here stays).
  */
 async function syncGoal(db: Db, userId: string, goalKg: number | null) {
   const [u] = await db.select({ settings: users.settings }).from(users).where(eq(users.id, userId))
@@ -296,7 +296,7 @@ export async function syncIfStale(db: Db, userId: string): Promise<void> {
   const [link] = await db.select({ lastSyncAt: opengymLinks.lastSyncAt, lastError: opengymLinks.lastError }).from(opengymLinks).where(eq(opengymLinks.userId, userId))
   if (!link) return
   if (link.lastSyncAt && Date.now() - link.lastSyncAt.getTime() < STALE_MS) return
-  // after a failed try, wait before the next one, so pages do not stall while openGym is down
+  // after a failed try, wait before the next one, so pages do not stall while TamGiacGym is down
   const tried = lastAttempt.get(userId)
   if (tried && Date.now() - tried < RETRY_MS) return
   await sync(db, userId).catch(() => {})

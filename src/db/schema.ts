@@ -92,7 +92,7 @@ export interface UserSettings {
   nutrientRefs?: Partial<Record<string, number>>
   /** goal line on the body-weight chart */
   targetWeightKg?: number | null
-  /** 'opengym' while the goal comes from the linked openGym account */
+  /** 'opengym' while the goal comes from the linked TamGiacGym account */
   targetWeightSource?: 'opengym' | 'manual'
   /** what the activity rings show, outside in (up to four) */
   rings?: { metric: 'energy' | 'protein' | 'carbohydrate' | 'fat' | 'fibre' | 'water' | 'supplements'; color: string }[]
@@ -125,7 +125,7 @@ export const users = pgTable('users', {
   passwordHash: text('password_hash'),
   displayName: text('display_name').notNull(),
   role: text('role', { enum: ['user', 'admin'] }).notNull().default('user'),
-  locale: text('locale').notNull().default('en'),
+  locale: text('locale').notNull().default('vi'),
   unitSystem: text('unit_system', { enum: ['metric', 'imperial'] }).notNull().default('metric'),
   energyUnit: text('energy_unit', { enum: ['kcal', 'kj'] }).notNull().default('kcal'),
   theme: text('theme', { enum: ['system', 'dark', 'light'] }).notNull().default('system'),
@@ -134,7 +134,7 @@ export const users = pgTable('users', {
   updatedAt: updatedAt(),
 })
 
-/** WebAuthn credentials, same model as openGym's passkeys (discoverable, so no email to type). */
+/** WebAuthn credentials, same model as TamGiacGym's passkeys (discoverable, so no email to type). */
 export const passkeys = pgTable(
   'passkeys',
   {
@@ -166,7 +166,7 @@ export const sessions = pgTable(
   (t) => [index('sessions_user_idx').on(t.userId)],
 )
 
-/** Personal access tokens for the versioned integration API (e.g. a future openGym link). */
+/** Personal access tokens for the versioned integration API (e.g. a future TamGiacGym link). */
 export const apiTokens = pgTable(
   'api_tokens',
   {
@@ -202,7 +202,7 @@ export const invites = pgTable('invites', {
 })
 
 /**
- * Short pairing codes for linking another app (openGym) without copying a token by hand:
+ * Short pairing codes for linking another app (TamGiacGym) without copying a token by hand:
  * shown once in Settings, valid ten minutes, single use, stored hashed. Redeeming one creates an
  * api_tokens row with the code's scopes.
  */
@@ -649,7 +649,7 @@ export const bodyWeights = pgTable(
     date: date('date', { mode: 'string' }).notNull(),
     weightKg: real('weight_kg').notNull(),
     note: text('note'),
-    /** 'opengym' rows are kept in step with the linked openGym account; manual rows win */
+    /** 'opengym' rows are kept in step with the linked TamGiacGym account; manual rows win */
     source: text('source', { enum: ['manual', 'opengym'] }).notNull().default('manual'),
     importId: uuid('import_id').references(() => userImports.id, { onDelete: 'set null' }),
     createdAt: createdAt(),
@@ -683,7 +683,7 @@ export const bodyMeasurements = pgTable(
   (t) => [uniqueIndex('body_measurements_user_date_kind_uq').on(t.userId, t.date, t.kind)],
 )
 
-/** A linked openGym account: its server and the session token its pairing code was redeemed for. */
+/** A linked TamGiacGym account: its server and the session token its pairing code was redeemed for. */
 export const opengymLinks = pgTable('opengym_links', {
   userId: uuid('user_id')
     .primaryKey()
@@ -695,13 +695,13 @@ export const opengymLinks = pgTable('opengym_links', {
   lastError: text('last_error'),
   imported: integer('imported').notNull().default(0),
   /** completed workouts, summarised at each sync (date, name, minutes, sets, records) */
-  workouts: jsonb('workouts').$type<OpenGymWorkout[]>().notNull().default([]),
+  workouts: jsonb('workouts').$type<TamGiacGymWorkout[]>().notNull().default([]),
   /** the plan from the sync day on: ISO date -> routine name, or 'rest' */
   plan: jsonb('plan').$type<Record<string, string>>().notNull().default({}),
   createdAt: createdAt(),
 })
 
-export interface OpenGymWorkout {
+export interface TamGiacGymWorkout {
   d: string
   name: string
   minutes: number | null

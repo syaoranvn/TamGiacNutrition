@@ -24,7 +24,7 @@ end
 post_install do |installer|
   assertDeploymentTarget(installer)
   # Every pod at the app's own target (the platform line above and IPHONEOS_DEPLOYMENT_TARGET in
-  # the project, both 15.5, which Google ML Kit needs), like openGym.
+  # the project, both 15.5, which Google ML Kit needs), like TamGiacGym.
   installer.pods_project.targets.each do |target|
     target.build_configurations.each do |config|
       config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.5'

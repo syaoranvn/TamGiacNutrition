@@ -1,4 +1,4 @@
-// A stand-in for an openGym server (e2e and screenshots): public health and config, pairing, /api/me
+// A stand-in for an TamGiacGym server (e2e and screenshots): public health and config, pairing, /api/me
 // and /api/data with five weeks of push/pull/legs on a cut where every lift slowly slips. Dates are relative
 // to today, so the check-in's strength card always has two windows to compare.
 import { createServer } from 'node:http'
@@ -64,4 +64,4 @@ createServer((req, res) => {
   if (url === '/api/me') return json(res, 200, { user: { name: 'Mara' } })
   if (url === '/api/data') return json(res, 200, { state: state(), rev: 1 })
   json(res, 404, { error: 'not found' })
-}).listen(port, () => console.log(`mock openGym on ${port}`))
+}).listen(port, () => console.log(`mock TamGiacGym on ${port}`))

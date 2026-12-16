@@ -1,9 +1,9 @@
 {
-  "appId": "ch.duartesantos.opennutrition",
-  "appName": "openNutrition",
+  "appId": "vn.id.lethelam.nuti",
+  "appName": "TamGiacNutrition",
   "webDir": "www",
   "backgroundColor": "#0c0e12",
-  "appendUserAgent": "openNutritionApp/1",
+  "appendUserAgent": "TamGiacNutritionApp/1",
   "server": {
     "errorPath": "offline.html"
   },

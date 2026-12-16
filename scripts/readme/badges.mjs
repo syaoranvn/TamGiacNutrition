@@ -1,4 +1,4 @@
-// The README buttons (assets/readme/badge-*.svg), in the style of openGym's: black, a 6.5 px corner,
+// The README buttons (assets/readme/badge-*.svg), in the style of TamGiacGym's: black, a 6.5 px corner,
 // a grey outline for ways to get the app, lime for support. Inter is embedded so GitHub shows the
 // same letters everywhere.   INTER_DIR=/path/with/inter-latin-{400,600}.woff2 node scripts/readme/badges.mjs
 import { readFileSync, writeFileSync } from 'node:fs'
@@ -18,7 +18,7 @@ const badges = [
   ['play', 150, 'play', 'Join the beta on', 'Google Play', false],
   ['testflight', 142, 'phone', 'iPhone beta on', 'TestFlight', false],
   ['selfhost', 150, 'server', 'Run it yourself', 'Self-host', false],
-  ['coffee', 166, 'cup', 'Keep openNutrition going', 'Buy me a coffee', true],
+  ['coffee', 166, 'cup', 'Keep TamGiacNutrition going', 'Buy me a coffee', true],
   ['kofi', 150, 'heart', 'Support the project on', 'Ko-fi', true],
 ]
 for (const [id, w, icon, small, big, lime] of badges) {

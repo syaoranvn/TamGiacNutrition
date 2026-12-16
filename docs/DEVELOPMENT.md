@@ -1,6 +1,6 @@
 # Development
 
-How to run, test and change openNutrition. Start with [CONTRIBUTING.md](../CONTRIBUTING.md) for the guidelines.
+How to run, test and change TamGiacNutrition. Start with [CONTRIBUTING.md](../CONTRIBUTING.md) for the guidelines.
 
 
 Requirements: Node.js 20.9+ (22 recommended). PostgreSQL is optional for development: the default
@@ -47,18 +47,18 @@ PostgreSQL through Drizzle, Zod on every input, thin route handlers over `src/mo
 
 
 - `npm test` runs 693 unit and integration tests: adaptive expenditure on simulated people, the check-in and
-  its strength card, the openGym training maths (lift estimates, trends, session cost, protein meals, usual training time),
+  its strength card, the TamGiacGym training maths (lift estimates, trends, session cost, protein meals, usual training time),
   imports from other apps (parsing, duplicates, undo), recipe links (with a private-network guard), the nutrient
   report, training-day targets, search ranking on real catalogue names, six language packs, passkey sign-up and sign-in against a software
   authenticator with real signatures (wrong origin, replayed challenge, last way in), nutrient scaling and unit conversion, totals with missing
   values, recipes, barcode normalisation and provider failures (timeouts, outages, caching, concurrent scans),
   AI response validation and the photo job, supplement compound/elemental maths, reminders, quiet hours and the
   test notification, accent colours (contrast in both themes), text size and motion preferences, the Today order, the offline
-  outbox, weight trend, historical snapshots, authorisation and data isolation between users, the openGym
+  outbox, weight trend, historical snapshots, authorisation and data isolation between users, the TamGiacGym
   link, import idempotency, search ranking, CSV export, migrations on existing rows, translations, text contrast
   of the light theme and every grey that carries words in both themes, the client's date around midnight, the page stack's history index and the edge swipe's decisions, and the iPhone app's side (server picker addresses, Apple Health
   values, dose reminders, the native bridge).
-- `npm run test:e2e` runs 56 flows (one against a stand-in openGym server, `e2e/mock-opengym.mjs`) on a production build in mobile Chromium (with reduced motion, except the swipe-back spec): passkey sign-up and sign-in
+- `npm run test:e2e` runs 56 flows (one against a stand-in TamGiacGym server, `e2e/mock-opengym.mjs`) on a production build in mobile Chromium (with reduced motion, except the swipe-back spec): passkey sign-up and sign-in
   through Chromium's virtual authenticator, register and sign in with a password, targets,
   search and log, **scan a real EAN-13 barcode through a fake camera feed**, photograph a meal and confirm,
   supplements, drinks, Foods, swipes with real touch events, logging while offline, totals and charts, the

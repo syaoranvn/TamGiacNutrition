@@ -1,4 +1,4 @@
-# local: openNutrition on the phone alone
+# local: TamGiacNutrition on the phone alone
 
 The Android app can run without any server ("Use on this phone only" in the app's first screen).
 Then everything a server does happens inside the app:

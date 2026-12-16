@@ -4,10 +4,10 @@ apply plugin: 'com.android.application'
 def mobilePackage = new groovy.json.JsonSlurper().parse(rootProject.file('../package.json'))
 
 android {
-    namespace = "ch.duartesantos.opennutrition"
+    namespace = "vn.id.lethelam.nuti"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "ch.duartesantos.opennutrition"
+        applicationId "vn.id.lethelam.nuti"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         // Raise by one for every build that leaves this machine: Android only installs an update
@@ -43,7 +43,7 @@ android {
         // which lives outside the repository (docs/APP_STORES.md, "Android").
         release {
             // where the sideloaded APK looks for a newer build of itself (Updates.java)
-            buildConfigField "String", "UPDATE_BASE", '"https://opennutrition.ch/app/"'
+            buildConfigField "String", "UPDATE_BASE", '"https://nuti.lethelam.id.vn/app/"'
             // RemoteBridge reaches private members of Capacitor by name: keep this off, or
             // keep those names, before turning code shrinking on.
             minifyEnabled false

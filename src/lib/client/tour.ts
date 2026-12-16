@@ -1,5 +1,5 @@
 // The app tour and its tutorials (components/Tour.tsx): coach marks on the real screens, after
-// openGym's (frontend/src/lib/tour.js). The tour is offered once after the first setup; it and
+// TamGiacGym's (frontend/src/lib/tour.js). The tour is offered once after the first setup; it and
 // three short tutorials run again from Settings, Tutorials. This file is what the main bundle
 // carries: the stops, the record of where this device stands, and a tiny store saying whether one
 // is open. The overlay itself is its own chunk (components/TourHost.tsx loads it on demand).

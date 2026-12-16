@@ -1,5 +1,5 @@
 'use client'
-// Settings → iPhone app: only inside the openNutrition iPhone app (mobile/). Which server this phone
+// Settings → iPhone app: only inside the TamGiacNutrition iPhone app (mobile/). Which server this phone
 // talks to and the way to another one, and Apple Health (write only, a switch on this phone).
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import { useApp } from '@/components/AppProvider'

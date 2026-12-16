@@ -1,6 +1,6 @@
 // Writes what the app's updater reads (website/app/version.json) for a signed APK, and puts the APK
 // next to it under the name the file points at. The website's deploy then carries both.
-//   node mobile/scripts/publish-android.mjs <openNutrition-x.y.z.apk> [notes.json]
+//   node mobile/scripts/publish-android.mjs <TamGiacNutrition-x.y.z.apk> [notes.json]
 // notes.json: { "en": "…", "de": "…" } (what is new, a few short lines per language)
 import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
@@ -19,12 +19,12 @@ const bt = path.join(sdk, 'build-tools', readdirSync(path.join(sdk, 'build-tools
 const badging = execFileSync(path.join(bt, 'aapt2'), ['dump', 'badging', apk], { encoding: 'utf8' })
 const m = /^package: name='([^']+)' versionCode='(\d+)' versionName='([^']+)'/m.exec(badging)
 const minSdk = Number(/^(?:sdkVersion|minSdkVersion):'(\d+)'/m.exec(badging)?.[1] ?? 0)
-if (!m || m[1] !== 'ch.duartesantos.opennutrition') throw new Error('not an openNutrition APK')
+if (!m || m[1] !== 'vn.id.lethelam.nuti') throw new Error('not an TamGiacNutrition APK')
 // only a signed APK may be offered
 execFileSync(path.join(bt, 'apksigner'), ['verify', apk], { stdio: 'ignore' })
 
 const bytes = readFileSync(apk)
-const name = `openNutrition-${m[3]}.apk`
+const name = `TamGiacNutrition-${m[3]}.apk`
 const out = path.join(root, 'website/app')
 mkdirSync(out, { recursive: true })
 copyFileSync(apk, path.join(out, name))
@@ -32,7 +32,7 @@ const manifest = {
   android: {
     version: m[3],
     build: Number(m[2]),
-    url: `https://opennutrition.ch/app/${name}`,
+    url: `https://nuti.lethelam.id.vn/app/${name}`,
     sha256: createHash('sha256').update(bytes).digest('hex'),
     size: bytes.length,
     minSdk,

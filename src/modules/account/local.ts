@@ -8,7 +8,7 @@ import type { User } from '@/server/session'
 import { DEFAULT_SETTINGS } from './service'
 
 /** Not a real address: `.invalid` never resolves (RFC 2606). */
-export const LOCAL_EMAIL = 'local@opennutrition.invalid'
+export const LOCAL_EMAIL = 'local@tamgiacnutrition.invalid'
 
 let cachedId: string | null = null
 
@@ -29,7 +29,7 @@ export async function localUser(db: Db): Promise<User> {
   if (!u) {
     await db
       .insert(users)
-      .values({ email: LOCAL_EMAIL, passwordHash: null, displayName: 'You', role: 'admin', locale: 'en', settings: { ...DEFAULT_SETTINGS } })
+      .values({ email: LOCAL_EMAIL, passwordHash: null, displayName: 'You', role: 'admin', locale: 'vi', settings: { ...DEFAULT_SETTINGS } })
       .onConflictDoNothing()
     ;[u] = await pick()
   }

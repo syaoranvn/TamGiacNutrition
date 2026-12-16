@@ -1,7 +1,7 @@
 // node:fs/promises for the on-phone build: files (meal photos) live in IndexedDB, keyed by path.
 import { LocalBuffer } from './buffer'
 
-const DB = 'opennutrition-files'
+const DB = 'tamgiacnutrition-files'
 const STORE = 'files'
 let opening: Promise<IDBDatabase> | null = null
 

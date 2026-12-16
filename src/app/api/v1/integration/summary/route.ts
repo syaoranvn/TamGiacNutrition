@@ -10,5 +10,5 @@ export const GET = corsRoute(async (req) => {
   return json(await summaryV1(db, user, from, to))
 })
 
-/** openGym's web app reads this from its own origin (INTEGRATION_ORIGINS). */
+/** TamGiacGym's web app reads this from its own origin (INTEGRATION_ORIGINS). */
 export const OPTIONS = corsPreflight

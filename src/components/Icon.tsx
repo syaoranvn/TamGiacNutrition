@@ -1,5 +1,5 @@
-// Icon set: the openGym drawing rules (24×24 grid, live area 3…21, round caps and joins,
-// strokes only, inherits currentColor). Most glyphs are openGym's own; the food and
+// Icon set: the TamGiacGym drawing rules (24×24 grid, live area 3…21, round caps and joins,
+// strokes only, inherits currentColor). Most glyphs are TamGiacGym's own; the food and
 // supplement glyphs are new and follow the same rules.
 import type { CSSProperties, ReactNode } from 'react'
 

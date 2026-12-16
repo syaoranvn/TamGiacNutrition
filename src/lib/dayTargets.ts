@@ -4,7 +4,7 @@ import type { MacroTargets } from '@/db/schema'
 
 export interface DayTargetsConf {
   enabled: boolean
-  /** which days count as training: fixed weekdays, or what openGym says (done or planned) */
+  /** which days count as training: fixed weekdays, or what TamGiacGym says (done or planned) */
   source: 'weekdays' | 'opengym' | 'custom'
   /** 0 = Sunday .. 6 = Saturday */
   weekdays: number[]
@@ -59,7 +59,7 @@ export function adjustForDay(t: MacroTargets | null, conf: DayTargetsConf | unde
 const weekday = (iso: string) => new Date(iso + 'T12:00:00Z').getUTCDay()
 
 /**
- * Whether a date is a training day. Weekdays: fixed. openGym: a workout done that day, else the plan
+ * Whether a date is a training day. Weekdays: fixed. TamGiacGym: a workout done that day, else the plan
  * for that day (routine = training, 'rest' = rest); unknown days count as rest.
  */
 export function isTrainingDay(conf: DayTargetsConf, date: string, og?: { done: Set<string>; plan: Record<string, string> } | null): boolean | null {
@@ -72,7 +72,7 @@ export function isTrainingDay(conf: DayTargetsConf, date: string, og?: { done: S
 
 /**
  * Single days changed by hand (#91): an ISO date and what that day really was, whatever the
- * schedule (fixed days or openGym) says. Only days that differ from the schedule are kept.
+ * schedule (fixed days or TamGiacGym) says. Only days that differ from the schedule are kept.
  */
 export type DaySwaps = Record<string, 'train' | 'rest'>
 
@@ -80,7 +80,7 @@ export type DaySwaps = Record<string, 'train' | 'rest'>
 export const MAX_DAY_SWAPS = 366
 
 /**
- * The day after a swap: a swapped day wins over the schedule, even over a workout openGym saw
+ * The day after a swap: a swapped day wins over the schedule, even over a workout TamGiacGym saw
  * that day (a ten minute stretch you would rather not eat for). Without a schedule that knows
  * training from rest (off, or "My own week") there is nothing to swap and the swap is ignored.
  *
@@ -114,7 +114,7 @@ export const PLAN_DAYS = 14
 /** How many training days a week the balancing assumes. */
 export function trainingPerWeek(conf: DayTargetsConf, og?: { plan: Record<string, string> } | null, fallback = 3): number {
   if (conf.source === 'weekdays' || !og) return new Set(conf.weekdays).size
-  // the plan covers PLAN_DAYS days (remotePlan), but openGym leaves a free day out instead of marking
+  // the plan covers PLAN_DAYS days (remotePlan), but TamGiacGym leaves a free day out instead of marking
   // it "rest": 10 workouts listed in 14 days are 5 a week, not 7 (#90, which switched the adjustment off)
   const planned = Object.values(og.plan)
   if (planned.length === 0) return fallback

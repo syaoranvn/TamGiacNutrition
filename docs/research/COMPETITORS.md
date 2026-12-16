@@ -1,4 +1,4 @@
-# openNutrition: competitor research (2026-10-15)
+# TamGiacNutrition: competitor research (2026-10-15)
 
 Scope: MyFitnessPal, Cronometer, MacroFactor, Yazio, Lose It!, FatSecret, Lifesum, Carbon Diet Coach, Foodvisor, SnapCalorie, plus open source (OpenNutriTracker, Waistline, Open Food Facts app, Mealie).
 
@@ -28,7 +28,7 @@ How to read this:
 | Waistline | Free, no ads | Free (OFF) | No | No | Configurable nutrients | No | No | Meals/recipes | No | No | GPL-3.0, Android only |
 | Open Food Facts app | Free | Core | Robotoff "AI questions" for contribution | No | Label data | No | No | No | No | No | Yes (AGPL server, ODbL data) |
 | Mealie | Free, self-hosted | No | AI recipe parsing (via providers) | No | Optional per recipe | No | No | Best in class: URL scraper, meal plan, shopping list | No | No | Yes (self-hosted, REST API) |
-| **openNutrition (target)** | Free, self-hosted, no ads | Free (OFF + local cache) | Local via Ollama (gemma3:4b) | Planned (section 5) | Honest "unknown" values | First-class | ? | ? | via openGym/Capacitor later | Planned | AGPL, self-host |
+| **TamGiacNutrition (target)** | Free, self-hosted, no ads | Free (OFF + local cache) | Local via Ollama (gemma3:4b) | Planned (section 5) | Honest "unknown" values | First-class | ? | ? | via TamGiacGym/Capacitor later | Planned | AGPL, self-host |
 
 Sources for the table are in section 2 next to each app.
 
@@ -67,7 +67,7 @@ Sources for the table are in section 2 next to each app.
 - 2025/2026 additions: label scanner and AI custom food creation (5.8.3), AI recipe import from photo or text (5.7.6). App Store listing above.
 - Apple Watch app with eight logging workflows including voice AI ("coffee with croissant"), daily timeline, rings on watch faces, weight logging. https://macrofactor.com/version-5-4-0/ , https://macrofactor.com/mm-sept-2025/
 - Widgets: home and lock screen, choose from 56 nutrients. https://macrofactor.com/mm-september-2023/
-- They now ship a separate MacroFactor Workouts app (rest timers, cardio, Apple Health writes, workout nutrition insights). That is a direct competitor to the openGym + openNutrition pair. https://macrofactor.com/mm-feb-2026/
+- They now ship a separate MacroFactor Workouts app (rest timers, cardio, Apple Health writes, workout nutrition insights). That is a direct competitor to the TamGiacGym + TamGiacNutrition pair. https://macrofactor.com/mm-feb-2026/
 - Fastest logger by its own index: 26 actions total (10 search, 6 multi-add, 6 scan, 4 quick add). Vendor-run benchmark, but the methodology is public. https://macrofactor.com/fastest-food-logger/
 - Complaints: price and no free tier, English-only, regional database gaps, setup complexity for casual users. Third-party summary: https://macaron.im/playbook/macrofactor-reddit-reviews
 
@@ -77,7 +77,7 @@ Sources for the table are in section 2 next to each app.
 - Price: $47.90/yr, with $23.90/yr intro offers. Same listing, plus https://nutriscan.app/blog/posts/yazio-pricing-2026-free-vs-pro-what-pro-unlocks-33b26f8fc7 (competitor source)
 - Fasting is its brand hook (basic free, more protocols in PRO), 2,900+ recipes.
 - Weak in the speed index (search weak, 9/8/8 for multi-add/scan/quick-add). https://macrofactor.com/fastest-food-logger/
-- Strong in DACH, so it is the app many Swiss/German users will compare openNutrition with.
+- Strong in DACH, so it is the app many Swiss/German users will compare TamGiacNutrition with.
 
 ### Lose It!
 
@@ -128,7 +128,7 @@ Sources for the table are in section 2 next to each app.
 - GPL-3.0, Android + iOS, no account/ads/analytics; data in AES-256 encrypted Hive boxes. ~2.7k stars. https://github.com/simonoppowa/OpenNutriTracker
 - Sources: OFF for search and barcode, USDA FDC (CC0) and German BLS (CC BY 4.0) served from a Supabase backend.
 - Features: meal slots with per-meal targets, 10 micronutrients, recipes, water, weight, optional fasting timer, kcal/kJ, JSON/CSV export and import with QR sharing, experimental AI with your own key or a self-hosted server.
-- No sync between devices and no adaptive TDEE. That is the gap a self-hosted server like openNutrition fills.
+- No sync between devices and no adaptive TDEE. That is the gap a self-hosted server like TamGiacNutrition fills.
 
 ### Waistline (open source)
 
@@ -138,12 +138,12 @@ Sources for the table are in section 2 next to each app.
 ### Open Food Facts app
 
 - Scanner-first app (v4.23.0 on F-Droid, Jan 2026): Nutri-Score, NOVA, Eco-Score, allergens, vegan/palm-oil detection, users answer Robotoff AI questions and add photos for missing products. https://f-droid.org/en/packages/openfoodfacts.github.scrachx.openfood/
-- Not a tracker. Relevant as the upstream openNutrition should contribute to (see licensing).
+- Not a tracker. Relevant as the upstream TamGiacNutrition should contribute to (see licensing).
 
 ### Mealie (open source recipes)
 
 - Self-hosted recipe manager: URL import via a scraper of supported sites, paste HTML/JSON, calendar meal plans with random pick, shopping lists built from recipe ingredients, scheduled webhooks, REST API with OpenAPI docs, AI providers. https://mealie.io/
-- Natural integration partner instead of a competitor: same homelab audience. openNutrition could import recipes (with ingredients) from a Mealie instance via its API.
+- Natural integration partner instead of a competitor: same homelab audience. TamGiacNutrition could import recipes (with ingredients) from a Mealie instance via its API.
 
 ---
 
@@ -179,13 +179,13 @@ Data model observations
 
 - Serving units: per 100 g as base plus named servings (piece, cup, scoop) with gram weights. Cronometer's export reveals that some licensed DBs do not allow showing gram weights, a sign to keep grams as the canonical unit. https://forums.cronometer.com/discussion/1725/default-units-for-export-wrong
 - Recipes: nested recipes are supported by MacroFactor ("explode" a recipe into foods) and Mealie-style ingredient lists. https://macrofactor.com/ai-food-logging/
-- Offline: the open-source apps are local-first with no sync (OpenNutriTracker, Waistline); the commercial apps are cloud-first. openNutrition can be both: PWA offline queue plus own server, as openGym already does with `_rev`/`baseRev` sync.
+- Offline: the open-source apps are local-first with no sync (OpenNutriTracker, Waistline); the commercial apps are cloud-first. TamGiacNutrition can be both: PWA offline queue plus own server, as TamGiacGym already does with `_rev`/`baseRev` sync.
 
 ---
 
 ## 3. Top user complaints across the category
 
-| # | Complaint | Evidence | openNutrition status |
+| # | Complaint | Evidence | TamGiacNutrition status |
 |---|---|---|---|
 | 1 | Barcode scanner behind a paywall | MFP since Oct 2022 (https://news.slashdot.org/story/22/08/25/1955238/myfitnesspal-paywalls-barcode-scanner-that-made-counting-calories-easy), Lose It lists it as Premium (https://apps.apple.com/us/app/lose-it-calorie-counter/id297368629) | Solved: free barcode via OFF, cache locally |
 | 2 | Ads in free tiers, even over the food list | Cronometer forum (https://forums.cronometer.com/discussion/5241/stop-the-lifestyle-brand-advertising), MFP Premium sells "ad-free logging" | Solved: no ads ever |
@@ -196,9 +196,9 @@ Data model observations
 | 7 | Supplements are an afterthought (no repeat, no timing, mcg/mg units) | Cronometer forum (https://forums.cronometer.com/discussion/comment/11441/) | Solved by design: supplements first-class, stacks, schedules, dose units |
 | 8 | Data lock-in, broken or lossy exports | MFP in-app export flaky (https://takeoutday.org/guides/how-to-export-myfitnesspal-data), Cronometer drops grams in export for licensing reasons (https://forums.cronometer.com/discussion/1725/default-units-for-export-wrong) | Solved/could solve: full JSON + CSV export of own DB; importers for MFP and Cronometer CSV are a strong switching hook |
 | 9 | Privacy: food photos and health data sent to vendors' clouds | Implicit in every AI tracker; OpenNutriTracker exists largely for this reason (https://github.com/simonoppowa/OpenNutriTracker) | Solved: local Ollama, own server |
-| 10 | Regional database gaps (Swiss/European products, English-only apps) | MacroFactor regional gaps and English-only, Foodvisor thin outside Europe (https://nutrola.app/en/blog/foodvisor-review-2026, competitor source) | Could solve: OFF is strong in CH/FR/DE, add the Swiss Food Composition Database for generic foods, translate UI like openGym does |
+| 10 | Regional database gaps (Swiss/European products, English-only apps) | MacroFactor regional gaps and English-only, Foodvisor thin outside Europe (https://nutrola.app/en/blog/foodvisor-review-2026, competitor source) | Could solve: OFF is strong in CH/FR/DE, add the Swiss Food Composition Database for generic foods, translate UI like TamGiacGym does |
 | 11 | Targets do not adapt, or adapt in a way users cannot follow | Carbon added "explanation for each adjustment" (https://www.apkmirror.com/?p=9838717) because users asked "why" | Could solve: adaptive TDEE with a visible "why this changed" card |
-| 12 | Support via AI bots that loop | Lose It Trustpilot (above) | Not applicable (self-hosted); GitHub/Discord like openGym |
+| 12 | Support via AI bots that loop | Lose It Trustpilot (above) | Not applicable (self-hosted); GitHub/Discord like TamGiacGym |
 
 ---
 
@@ -206,7 +206,7 @@ Data model observations
 
 1. **Adherence-neutral weekly check-in with adaptive expenditure**
    - Who: MacroFactor (and Carbon).
-   - Why for lifters: cut/bulk phases are the main reason openGym users would track food at all; a target that follows real expenditure instead of a guess is the killer feature, and nobody open source has it.
+   - Why for lifters: cut/bulk phases are the main reason TamGiacGym users would track food at all; a target that follows real expenditure instead of a guess is the killer feature, and nobody open source has it.
    - How: nightly job computes the expenditure estimate (section 5), a weekly check-in screen proposes new targets, user accepts. Store each check-in row (date, old/new TDEE, trend slope, logged days) for history.
 
 2. **"Why did my target change" explanation and check-in history**
@@ -214,10 +214,10 @@ Data model observations
    - Why: trust. Lifters hate black boxes and will compare with their own spreadsheet.
    - How: render the inputs of the check-in: average intake, trend weight change, implied surplus/deficit, prior vs new estimate, which days were excluded.
 
-3. **Training-day aware targets via openGym**
+3. **Training-day aware targets via TamGiacGym**
    - Who: Carbon and MacroFactor support per-day calorie distribution (unverified detail in-app); nobody links it to the actual workout log.
-   - Why: openGym already knows which days are training days. Higher carbs on leg day, lower on rest days, same weekly total.
-   - How: weekly budget = 7 × daily target; distribute by a per-day weight (e.g. training 1.1, rest 0.93) read from openGym's planned week (openGym MCP already exposes `get_week_plan`). Protein constant, shift carbs.
+   - Why: TamGiacGym already knows which days are training days. Higher carbs on leg day, lower on rest days, same weekly total.
+   - How: weekly budget = 7 × daily target; distribute by a per-day weight (e.g. training 1.1, rest 0.93) read from TamGiacGym's planned week (TamGiacGym MCP already exposes `get_week_plan`). Protein constant, shift carbs.
 
 4. **The editable "Plate" for AI logging, mapped to real foods**
    - Who: MacroFactor AI (https://macrofactor.com/ai-food-logging/).
@@ -227,7 +227,7 @@ Data model observations
 5. **Recurring supplement stacks with timing**
    - Who: nobody does it well; Cronometer users keep asking (https://forums.cronometer.com/discussion/comment/11441/).
    - Why: lifters take creatine, whey, vitamin D, caffeine pre-workout on a schedule. A one-tap "took my morning stack" is a daily habit hook.
-   - How: `supplement_stack` with items, dose, unit (mg/mcg/IU/g), schedule (daily, training days from openGym, custom), reminder. Logging writes normal intake rows so micros count. Seed from NIH DSLD (CC0).
+   - How: `supplement_stack` with items, dose, unit (mg/mcg/IU/g), schedule (daily, training days from TamGiacGym, custom), reminder. Logging writes normal intake rows so micros count. Seed from NIH DSLD (CC0).
 
 6. **Count our own taps with the Food Logging Speed Index**
    - Who: MacroFactor published the methodology (https://macrofactor.com/fastest-food-logger/).
@@ -247,12 +247,12 @@ Data model observations
 9. **Watch and widget quick-log with voice**
    - Who: MacroFactor Watch (eight workflows, voice AI), MFP Wear OS tile, FatSecret complications, MacroFactor widgets with 56 selectable nutrients.
    - Why: protein remaining is the number lifters check most, ideally without opening an app.
-   - How: as a PWA first, a "today" endpoint + home screen shortcut; later, when wrapped with Capacitor like openGym, native widgets showing kcal and protein left. Voice: Web Speech API text into the same AI parser.
+   - How: as a PWA first, a "today" endpoint + home screen shortcut; later, when wrapped with Capacitor like TamGiacGym, native widgets showing kcal and protein left. Voice: Web Speech API text into the same AI parser.
 
 10. **Professional / coach sharing**
     - Who: fatsecret Professional (free for the professional).
     - Why: many lifters have an online coach who wants their diary. Self-hosted instances often have a "coach" user already.
-    - How: read-only share link or a role on the instance that can see another user's diary and check-ins; reuse openGym's invite system.
+    - How: read-only share link or a role on the instance that can see another user's diary and check-ins; reuse TamGiacGym's invite system.
 
 Honourable mentions: Repeat Items / copy yesterday (Cronometer Gold), Nutri-Score/NOVA display from OFF data (free, already in the API), GLP-1 medication tracking (MFP, growing audience), lock-screen widgets.
 
@@ -364,7 +364,7 @@ export function weeklyTarget(tdee: number, trendKg: number, ratePerWeek: number,
 
 Implementation notes:
 
-- Compute nightly on the server from the stored diary and openGym/openNutrition weigh-ins; store the per-day output so charts and the check-in card are cheap.
+- Compute nightly on the server from the stored diary and TamGiacGym/TamGiacNutrition weigh-ins; store the per-day output so charts and the check-in card are cheap.
 - Validate against simulated data (true TDEE 2,500, ±1 kg daily noise, 50% missing days) like MacroFactor's V3 article does; aim for a stable estimate within ~100 kcal after 30 days.
 - Creatine starts, big carb/fibre changes and holidays cause weeks of bad updates (MacroFactor admits this). Offer "pause check-ins" and "ignore this weigh-in".
 - Steps (Health Connect / HealthKit) can be added later as a small prior shift, never as a daily kcal add-on.
@@ -374,10 +374,10 @@ Implementation notes:
 ## 6. Licensing note on food data sources (not legal advice)
 
 - **Open Food Facts**: database under ODbL 1.0, individual contents under DbCL 1.0, product photos under CC BY-SA 3.0 (photos may still carry trademark/design rights). Attribution required with a link to openfoodfacts.org or the product page; derivative databases must be shared under the same terms. https://world.openfoodfacts.org/terms-of-use
-  - Practical meaning for openNutrition: a local cache of OFF products, possibly enriched by users, is a derivative database. If an instance is "publicly used" (open to others, like a public openGym-style instance), the ODbL share-alike obligation applies to that derivative database: offer it under ODbL (e.g. a dump endpoint) or keep user edits flowing back to OFF. Keep OFF-derived rows in their own table with a `source = 'off'` column so private custom foods and diaries stay out of the derivative database (ODbL treats an independent database alongside as a collective database). A user's diary built with OFF numbers is a "produced work": it only needs the attribution notice.
+  - Practical meaning for TamGiacNutrition: a local cache of OFF products, possibly enriched by users, is a derivative database. If an instance is "publicly used" (open to others, like a public TamGiacGym-style instance), the ODbL share-alike obligation applies to that derivative database: offer it under ODbL (e.g. a dump endpoint) or keep user edits flowing back to OFF. Keep OFF-derived rows in their own table with a `source = 'off'` column so private custom foods and diaries stay out of the derivative database (ODbL treats an independent database alongside as a collective database). A user's diary built with OFF numbers is a "produced work": it only needs the attribution notice.
   - AGPL of the app code and ODbL of the data are independent and compatible; ship an attribution line in the UI and in exports.
   - Contributions back must come from the physical label or the user's own photo, never copied from another database. Same terms page.
-  - API etiquette: custom `User-Agent: openNutrition/x.y (contact)`, 15 product reads/min and 10 searches/min per IP, no search-as-you-type against the API, use daily JSONL/CSV dumps for anything heavier. A self-hosted server proxies for all its users, so it hits these limits faster than a phone app: cache aggressively and consider a local dump. https://openfoodfacts.github.io/openfoodfacts-server/api/
+  - API etiquette: custom `User-Agent: TamGiacNutrition/x.y (contact)`, 15 product reads/min and 10 searches/min per IP, no search-as-you-type against the API, use daily JSONL/CSV dumps for anything heavier. A self-hosted server proxies for all its users, so it hits these limits faster than a phone app: cache aggressively and consider a local dump. https://openfoodfacts.github.io/openfoodfacts-server/api/
 - **USDA FoodData Central**: public domain, CC0 1.0; attribution requested, not required. API limit 1,000 requests/hour/IP (DEMO_KEY 30/hour). Best source for generic foods; bundle SR Legacy + Foundation as a local import. https://fdc.nal.usda.gov/api-guide/
 - **Swiss Food Composition Database (FSVO/BLV, naehrwertdaten.ch)**: free download, commercial use and use in nutrition apps explicitly allowed, only condition is acknowledging the source. Current file is version 7.1 (xlsx, plus API docs), page dated 15 July 2026. opendata.swiss lists it as "terms_by" (reference required). Fits an AGPL app; show "Source: Swiss Food Composition Database, FSVO" on those foods. https://naehrwertdaten.ch/en/downloads/ , https://ckan.opendata.swiss/fr/dataset/naehrwerte_lebensmittel/resource/9c445fda-b4e5-46f4-9e85-151a3fd55d2c
 - **NIH Dietary Supplement Label Database (DSLD)**: the Label API metadata states CC0 1.0. Data is what manufacturers print on labels and is not verified by NIH, so present it as "label claim". Good seed for supplement stacks (US-centric products). https://dsldapi.od.nih.gov/sitemap.xml , https://ods.od.nih.gov/Research/Dietary_Supplement_Label_Database/
@@ -388,7 +388,7 @@ Implementation notes:
 
 - Android Health Connect: `NutritionRecord` (start/end time, `name`, `mealType`, energy and ~40 macro and micronutrient fields as Mass), needs the WRITE_NUTRITION permission. https://developer.android.com/reference/kotlin/androidx/health/connect/client/records/NutritionRecord
 - Apple HealthKit: dietary quantity types (`dietaryEnergyConsumed`, `dietaryProtein`, etc.) optionally grouped in a `food` correlation. Lifesum and MacroFactor write these, so users will expect it.
-- A pure PWA cannot write to either; this needs the same Capacitor shell openGym uses.
+- A pure PWA cannot write to either; this needs the same Capacitor shell TamGiacGym uses.
 
 ### Import formats worth supporting first
 

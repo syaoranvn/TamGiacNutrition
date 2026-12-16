@@ -1,4 +1,4 @@
-// The openNutrition mark: a kiwi cut in half that looks up and to the right, in openGym's lime on
+// The TamGiacNutrition mark: a kiwi cut in half that looks up and to the right, in TamGiacGym's lime on
 // the same dark ground. The drawing lives in assets/logo/build.mjs; these are the same shapes.
 import { useId } from 'react'
 
@@ -12,7 +12,7 @@ const SEEDS: [number, number, number][] = Array.from({ length: 12 }, (_, i) => {
 export function Mark({ size = 40, rounded = true }: { size?: number; rounded?: boolean }) {
   const id = useId()
   return (
-    <svg width={size} height={size} viewBox="0 0 1024 1024" role="img" aria-label="openNutrition">
+    <svg width={size} height={size} viewBox="0 0 1024 1024" role="img" aria-label="TamGiacNutrition">
       {rounded && <rect width="1024" height="1024" rx="228" fill="#0c0e12" />}
       <defs>
         <mask id={id} maskUnits="userSpaceOnUse" x="-400" y="-400" width="800" height="800">

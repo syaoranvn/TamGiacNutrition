@@ -2,11 +2,11 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { haptic as vibrate } from './haptics'
 
 
-// openGym's swipe gesture (frontend/src/lib/use-swipe-row.js), ported to TypeScript as is. In
-// openNutrition it sits behind diary entries: toward the start of the line deletes, toward the
+// TamGiacGym's swipe gesture (frontend/src/lib/use-swipe-row.js), ported to TypeScript as is. In
+// TamGiacNutrition it sits behind diary entries: toward the start of the line deletes, toward the
 // end duplicates.
 //
-// Swipe on sets (openGym v1.3.11): the gesture core behind components/SwipeRow.jsx. A set row swiped
+// Swipe on sets (TamGiacGym v1.3.11): the gesture core behind components/SwipeRow.jsx. A set row swiped
 // toward the start of the line (left in a left-to-right language, right in Arabic) deletes, toward
 // the end copies. A short swipe leaves the row open on a button; a long one, or a flick, acts on
 // release. Everything below is in that logical sense: a negative offset is toward the start and

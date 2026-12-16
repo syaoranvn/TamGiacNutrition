@@ -1,13 +1,13 @@
-<!-- title: Docs: openNutrition -->
-<!-- description: How to run openNutrition on your own server: Docker Compose, settings, food databases, backups, updates, the openGym link, AI photos, installing on a phone and the integration API. -->
+<!-- title: Docs: TamGiacNutrition -->
+<!-- description: How to run TamGiacNutrition on your own server: Docker Compose, settings, food databases, backups, updates, the TamGiacGym link, AI photos, installing on a phone and the integration API. -->
 <!-- layout: ref -->
 <h1>Docs</h1>
-<p class="lead">Everything you need to use openNutrition: the phone apps, your own server, the food data, backups and the API. The same guides, with diagrams, are <a href="https://github.com/DuarteSantos8/openNutrition/tree/main/docs#readme" rel="noopener">in the repository</a>.</p>
+<p class="lead">Everything you need to use TamGiacNutrition: the phone apps, your own server, the food data, backups and the API. The same guides, with diagrams, are <a href="https://github.com/syaoranvn/TamGiacNutrition/tree/main/docs#readme" rel="noopener">in the repository</a>.</p>
 <h2 id="phone">Phone apps</h2>
     <p>There is an app for Android and one for iPhone, both in beta. Get them on <a href="/#download">Get it</a>. On first start the Android app asks where your diary should live (the iPhone beta asks for your server; the on-phone option comes with its next build):</p>
     <ul>
       <li><b>On this phone only.</b> No server and no account. The foods are built in, and the diary stays on the phone. Make a backup from Settings now and then, it is one file.</li>
-      <li><b>Your own server.</b> Type its address and sign in. Every device that signs in sees the same diary, and openGym can link to it.</li>
+      <li><b>Your own server.</b> Type its address and sign in. Every device that signs in sees the same diary, and TamGiacGym can link to it.</li>
     </ul>
     <p>You can switch later in Settings.</p>
     <h3 id="phone-android">Android</h3>
@@ -23,7 +23,7 @@
     <p>Offline, the installed web app shows the screens it loaded last and queues what you log: food, drinks, supplement intakes and weigh-ins. They are sent when the connection is back.</p>
     <h2 id="start">Self-host with Docker</h2>
     <p>Only needed if you want your own server, for example to sync several phones. The apps also work without one (see <a href="#phone">Phone apps</a>). You need a machine with Docker and Docker Compose. Compose starts two containers: PostgreSQL and the app.</p>
-    <pre><code>git clone https://github.com/DuarteSantos8/openNutrition.git &amp;&amp; cd openNutrition
+    <pre><code>git clone https://github.com/syaoranvn/TamGiacNutrition.git &amp;&amp; cd TamGiacNutrition
 cp .env.example .env          <span class="c"># set POSTGRES_PASSWORD, APP_URL and OFF_USER_AGENT (your contact)</span>
 docker compose up -d          <span class="c"># PostgreSQL + app on http://localhost:3000</span>
 docker compose --profile tools run --rm tools npm run db:seed   <span class="c"># bundled USDA foods + supplement labels</span></code></pre>
@@ -45,7 +45,7 @@ docker compose --profile tools run --rm tools npm run db:seed   <span class="c">
           <tr><td><code>DATABASE_URL</code></td><td><code>pglite:./data/pglite</code></td><td><code>postgres://…</code> in production. Compose sets it for you. <code>pglite:</code> runs Postgres in-process for development and tests.</td></tr>
           <tr><td><code>POSTGRES_PASSWORD</code></td><td>required with Compose</td><td>Database password Compose uses.</td></tr>
           <tr><td><code>APP_URL</code></td><td><code>http://localhost:3000</code></td><td>Public URL. <code>https://</code> makes cookies Secure. Passkeys are bound to it.</td></tr>
-          <tr><td><code>RP_ID</code></td><td>host of <code>APP_URL</code></td><td>Passkey domain. Set the shared parent domain on openNutrition and openGym to use the same passkeys on both.</td></tr>
+          <tr><td><code>RP_ID</code></td><td>host of <code>APP_URL</code></td><td>Passkey domain. Set the shared parent domain on TamGiacNutrition and TamGiacGym to use the same passkeys on both.</td></tr>
           <tr><td><code>REGISTRATION_OPEN</code></td><td><code>true</code></td><td>New accounts allowed. The first one always is.</td></tr>
           <tr><td><code>REGISTER_LIMIT_PER_HOUR</code></td><td><code>5</code></td><td>Sign-ups per IP address and hour.</td></tr>
           <tr><td><code>TRUST_PROXY</code></td><td><code>false</code></td><td>Behind a proxy or Cloudflare: read the real client IP for rate limits.</td></tr>
@@ -56,7 +56,7 @@ docker compose --profile tools run --rm tools npm run db:seed   <span class="c">
           <tr><td><code>DSLD_ENABLED</code></td><td><code>true</code></td><td>NIH supplement label search.</td></tr>
           <tr><td><code>AI_PROVIDER</code></td><td><code>none</code></td><td><code>ollama</code>, <code>openai-compatible</code> or <code>mock</code>. The admin can also set it in the app.</td></tr>
           <tr><td><code>OLLAMA_BASE_URL</code>, <code>OLLAMA_MODEL</code></td><td><code>localhost:11434</code>, <code>gemma3:4b</code></td><td>The local vision model.</td></tr>
-          <tr><td><code>OPENGYM_URL</code></td><td>guessed</td><td>The openGym server offered when linking. Otherwise <code>gym.&lt;your domain&gt;</code>.</td></tr>
+          <tr><td><code>OPENGYM_URL</code></td><td>guessed</td><td>The TamGiacGym server offered when linking. Otherwise <code>gym.&lt;your domain&gt;</code>.</td></tr>
           <tr><td><code>INTEGRATION_ORIGINS</code></td><td>origin of <code>OPENGYM_URL</code></td><td>Browser origins, comma separated, that may read the summary and redeem a pairing code. Never <code>*</code>.</td></tr>
           <tr><td><code>UPLOAD_DIR</code>, <code>MAX_UPLOAD_MB</code></td><td><code>./uploads</code>, <code>10</code></td><td>Where kept meal photos go. By default photos are deleted right after analysis.</td></tr>
         </tbody>
@@ -106,16 +106,16 @@ docker compose --profile tools run --rm tools npm run db:seed   <span class="c">
     <p>Two things hold your data: <b>PostgreSQL</b>, which is everything except photos, and the <b><code>/data</code> volume</b>, which only matters if people keep their meal photos.</p>
     <h3 id="backup-db">The database</h3>
     <pre><code><span class="c"># backup (consistent, while running)</span>
-docker compose exec -T db pg_dump -U opennutrition -d opennutrition -Fc &gt; opennutrition-$(date +%F).dump
+docker compose exec -T db pg_dump -U tamgiacnutrition -d tamgiacnutrition -Fc &gt; tamgiacnutrition-$(date +%F).dump
 
 <span class="c"># restore into an empty database</span>
 docker compose stop app
-docker compose exec -T db dropdb -U opennutrition opennutrition
-docker compose exec -T db createdb -U opennutrition opennutrition
-docker compose exec -T db pg_restore -U opennutrition -d opennutrition &lt; opennutrition-2026-10-10.dump
+docker compose exec -T db dropdb -U tamgiacnutrition tamgiacnutrition
+docker compose exec -T db createdb -U tamgiacnutrition tamgiacnutrition
+docker compose exec -T db pg_restore -U tamgiacnutrition -d tamgiacnutrition &lt; tamgiacnutrition-2026-10-10.dump
 docker compose start app</code></pre>
     <h3 id="backup-photos">Photos</h3>
-    <pre><code>docker run --rm -v opennutrition_uploads:/data -v "$PWD":/backup alpine tar czf /backup/uploads-$(date +%F).tgz -C /data .</code></pre>
+    <pre><code>docker run --rm -v tamgiacnutrition_uploads:/data -v "$PWD":/backup alpine tar czf /backup/uploads-$(date +%F).tgz -C /data .</code></pre>
     <p>Automate it with cron or a systemd timer, keep several generations and copy them off the machine. Then test a restore now and then. A backup you never restored is a hope, not a backup.</p>
     <p>Every user can also download all their own data as JSON in Settings. That is for moving house, not for restoring a whole server.</p>
 
@@ -128,29 +128,29 @@ docker compose start app</code></pre>
     <p>To run migrations by hand instead:</p>
     <pre><code>docker compose --profile tools run --rm tools npm run db:migrate</code></pre>
 
-    <h2 id="opengym">Linking openGym</h2>
+    <h2 id="opengym">Linking TamGiacGym</h2>
     <p>The two apps stay separate: separate databases, separate deployments, and neither reads the other's database. They talk over HTTP, with a pairing code you type once. There are two directions, and you can use one without the other.</p>
-    <h3 id="opengym-in">openNutrition reads your training</h3>
+    <h3 id="opengym-in">TamGiacNutrition reads your training</h3>
     <ol>
-      <li>In openNutrition: Settings, Your data, openGym. "Find" looks for your openGym server at <code>OPENGYM_URL</code>, then at <code>gym.&lt;domain&gt;</code> and <code>opengym.&lt;domain&gt;</code>.</li>
-      <li>In openGym: Settings, Account, "Pair the mobile app". It shows a code.</li>
-      <li>Type the code into openNutrition.</li>
+      <li>In TamGiacNutrition: Settings, Your data, TamGiacGym. "Find" looks for your TamGiacGym server at <code>OPENGYM_URL</code>, then at <code>gym.&lt;domain&gt;</code> and <code>opengym.&lt;domain&gt;</code>.</li>
+      <li>In TamGiacGym: Settings, Account, "Pair the mobile app". It shows a code.</li>
+      <li>Type the code into TamGiacNutrition.</li>
     </ol>
     <p>Weigh-ins, the goal weight, workouts and the weekly plan come over. Sync runs when you ask, and by itself when Stats loads and the last sync is older than three hours.</p>
     <ul>
-      <li>A weight you entered in openNutrition is never overwritten.</li>
-      <li>While linked, the goal weight follows openGym.</li>
-      <li>openGym is never written to.</li>
-      <li>Disconnecting can remove the imported rows. "Sign out everywhere" in openGym ends the link.</li>
+      <li>A weight you entered in TamGiacNutrition is never overwritten.</li>
+      <li>While linked, the goal weight follows TamGiacGym.</li>
+      <li>TamGiacGym is never written to.</li>
+      <li>Disconnecting can remove the imported rows. "Sign out everywhere" in TamGiacGym ends the link.</li>
     </ul>
-    <div class="note">For this direction openNutrition keeps the session token it gets from the pairing code on your openNutrition server. One more reason to run both on machines you trust.</div>
-    <h3 id="opengym-out">openGym reads your nutrition</h3>
+    <div class="note">For this direction TamGiacNutrition keeps the session token it gets from the pairing code on your TamGiacNutrition server. One more reason to run both on machines you trust.</div>
+    <h3 id="opengym-out">TamGiacGym reads your nutrition</h3>
     <ol>
-      <li>In openNutrition: Settings, Your data, Connected apps, <b>Link openGym</b>. It shows a code of 8 characters, valid for 10 minutes, usable once.</li>
-      <li>In openGym 1.4.5 or later: Settings, Integrations, Sister apps, openNutrition. Enter your openNutrition address and the code.</li>
+      <li>In TamGiacNutrition: Settings, Your data, Connected apps, <b>Link TamGiacGym</b>. It shows a code of 8 characters, valid for 10 minutes, usable once.</li>
+      <li>In TamGiacGym 1.4.5 or later: Settings, Integrations, Sister apps, TamGiacNutrition. Enter your TamGiacNutrition address and the code.</li>
     </ol>
-    <p>openGym then reads your daily totals, protein meals and fasting window. Totals only, never a food name. The link shows up under Connected apps, and you can revoke it there at any time.</p>
-    <p>The openGym <b>web</b> app runs in a browser on its own address, so that address has to be in <code>INTEGRATION_ORIGINS</code> (or be the origin of <code>OPENGYM_URL</code>). The openGym phone apps do not need this.</p>
+    <p>TamGiacGym then reads your daily totals, protein meals and fasting window. Totals only, never a food name. The link shows up under Connected apps, and you can revoke it there at any time.</p>
+    <p>The TamGiacGym <b>web</b> app runs in a browser on its own address, so that address has to be in <code>INTEGRATION_ORIGINS</code> (or be the origin of <code>OPENGYM_URL</code>). The TamGiacGym phone apps do not need this.</p>
 
     <h2 id="ai">AI meal photos</h2>
     <p>Optional, and off by default. Without it the photo screen says it is not set up and offers manual entry. With it, the model only suggests foods and grams. You confirm, and the nutrients come from the food database. Entries from a photo are flagged as estimated.</p>
@@ -179,7 +179,7 @@ OLLAMA_MODEL=gemma3:4b</code></pre>
     <p>The server strips the metadata, resizes the photo to 1280 px and sends that to the model. The answer is checked strictly: if the model adds things nobody asked for, such as calories, the answer is rejected, not repaired. Photos are deleted right after analysis unless the user chooses to keep them for 1, 7 or 30 days.</p>
 
     <h2 id="api">Integration API</h2>
-    <p>Everything the app does goes through a versioned JSON API under <code>/api/v1</code>. One part of it is made for other apps: a read-only daily summary. It is what openGym reads.</p>
+    <p>Everything the app does goes through a versioned JSON API under <code>/api/v1</code>. One part of it is made for other apps: a read-only daily summary. It is what TamGiacGym reads.</p>
     <h3 id="api-token">Getting a token</h3>
     <p>Either create one by hand in Settings, Connected apps, with the <code>summary:read</code> scope. It is shown once, stored as a SHA-256 hash, and you can revoke it. Or let the other app trade a pairing code for one:</p>
     <pre><code>POST /api/v1/integration/pair/redeem
@@ -191,7 +191,7 @@ Content-Type: application/json
     <pre><code>GET /api/v1/integration/summary?from=2026-10-01&amp;to=2026-10-07
 Authorization: Bearer on_…</code></pre>
     <pre><code>{
-  "schema": "opennutrition.summary.v1",
+  "schema": "tamgiacnutrition.summary.v1",
   "subject": { "id": "uuid" },
   "range": { "from": "2026-10-01", "to": "2026-10-07" },
   "units": { "energy": "kcal", "mass": "g", "weight": "kg" },

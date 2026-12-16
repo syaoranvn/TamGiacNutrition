@@ -1,4 +1,4 @@
-# openNutrition roadmap (proposal, 2026-10-15)
+# TamGiacNutrition roadmap (proposal, 2026-10-15)
 
 Tags: **UI** look, **UX** flow/speed, **F** feature, **S** settings, **DB** schema.
 Effort in focused days. Value and risk: H/M/L. ⚡ = quick win (≤ 1 day).
@@ -43,28 +43,28 @@ Sources: CURRENT-STATE.md (bugs B1 to B14), COMPETITORS.md (ideas 1 to 10), INTE
 | Macro modes: grams, % of energy, g/kg body weight for protein | S | 1 | M | L | settings targets, `lib/targets.ts` |
 | Fasting window (display + reminder), off by default | F S | 1.5 | L | L | settings, Today |
 
-## Phase C: openGym link done right (2 weeks, see INTEGRATION.md)
+## Phase C: TamGiacGym link done right (2 weeks, see INTEGRATION.md)
 
 | Change | Tags | Days | Value | Risk | Files |
 | --- | --- | --- | --- | --- | --- |
-| Scoped app-link token in openGym + new read endpoints (openGym change) | F | 2 | H | M | openGym `api/server.js`, `device-link.js`, settings |
+| Scoped app-link token in TamGiacGym + new read endpoints (TamGiacGym change) | F | 2 | H | M | TamGiacGym `api/server.js`, `device-link.js`, settings |
 | `app_links` + `training_days`, encrypted token, ETag sync | DB | 2 | H | M | schema, `modules/integration/*` |
-| Weight owner + write-through to openGym | F | 1.5 | M | M | integration, weight sheet |
-| `opennutrition.today.v1` + "Fuel" line in openGym + workout-finish protein | F UI | 3 | H | L | `integration/today`, openGym Home + finish sheet |
+| Weight owner + write-through to TamGiacGym | F | 1.5 | M | M | integration, weight sheet |
+| `tamgiacnutrition.today.v1` + "Fuel" line in TamGiacGym + workout-finish protein | F UI | 3 | H | L | `integration/today`, TamGiacGym Home + finish sheet |
 | Post-workout protein nudge (push, opt-in) | F | 1 | M | L | `modules/push/service.ts` |
 
 ## Phase D: native and polish (4+ weeks)
 
 | Change | Tags | Days | Value | Risk | Files |
 | --- | --- | --- | --- | --- | --- |
-| Passkeys (same model as openGym), passwords stay as fallback | F DB | 3 | H | M | `modules/account`, auth pages, schema |
+| Passkeys (same model as TamGiacGym), passwords stay as fallback | F DB | 3 | H | M | `modules/account`, auth pages, schema |
 | Sync-ready rows (`rev`, tombstones) + `/api/v1/changes` | DB | 2 | H | M | schema, all write services |
 | Capacitor shell, Health writes (nutrition, water), reads (weight, workouts, active energy) | F | 8 | H | H | new `android/`, `ios/`, `lib/client/health.ts` |
 | Widgets (kcal + protein left) | UI F | 3 | M | M | native |
 | Recipe URL import (schema.org) + nested recipes + Mealie connector | F DB | 4 | M | M | `modules/recipes/*`, schema |
 | Coach share (read-only role for a trainer on the same instance) | F | 2 | M | M | account, diary routes |
-| Own logo + app icon (sibling of openGym's mark), drop screen subtitles | UI | 1 | M | L | `public/icons`, `Logo.tsx`, page headers |
-| Shared kit with openGym (CSS tokens, icons, chart maths) | UI | 3 | M | M | both repos |
+| Own logo + app icon (sibling of TamGiacGym's mark), drop screen subtitles | UI | 1 | M | L | `public/icons`, `Logo.tsx`, page headers |
+| Shared kit with TamGiacGym (CSS tokens, icons, chart maths) | UI | 3 | M | M | both repos |
 | Local-only mode spike (PGlite in the browser) | F | 2 | H | H | spike branch |
 
 ## Not doing (on purpose)
@@ -86,5 +86,5 @@ Sources: CURRENT-STATE.md (bugs B1 to B14), COMPETITORS.md (ideas 1 to 10), INTE
 | Check-in "why" | "You ate 2,480 kcal a day and your trend dropped 0.3 kg. So you burn about 2,800." | "Du hast im Schnitt 2'480 kcal gegessen und dein Trend sank um 0,3 kg. Du verbrauchst also etwa 2'800." |
 | Not enough data | "Two more weigh-ins and we can do the maths." | "Noch zwei Wägungen, dann können wir rechnen." |
 | Import undo | "Imported 1,204 entries. Changed your mind? Undo." | "1'204 Einträge importiert. Doch nicht? Rückgängig." |
-| openGym fuel line | "Fuel 1,840 / 2,600 kcal · Protein 120 / 170 g" | "Energie 1'840 / 2'600 kcal · Protein 120 / 170 g" |
-| Link consent | "openNutrition wants to read your weight, workouts and plan. It can't change your workouts." | "openNutrition möchte Gewicht, Trainings und Plan lesen. Trainings ändern kann es nicht." |
+| TamGiacGym fuel line | "Fuel 1,840 / 2,600 kcal · Protein 120 / 170 g" | "Energie 1'840 / 2'600 kcal · Protein 120 / 170 g" |
+| Link consent | "TamGiacNutrition wants to read your weight, workouts and plan. It can't change your workouts." | "TamGiacNutrition möchte Gewicht, Trainings und Plan lesen. Trainings ändern kann es nicht." |

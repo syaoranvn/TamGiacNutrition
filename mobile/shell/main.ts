@@ -2,13 +2,13 @@
 // server picker on the first start, afterwards a short hop to the saved server; offline.html (Capacitor's
 // errorPath) when that server does not load. Talks to the native side through window.Capacitor, like the
 // server's pages do.
-import { classifyHealth, hostOf, isOpenNutritionManifest, messages, normalizeServerUrl, pickLocale, type MessageKey, type Probe } from './server'
+import { classifyHealth, hostOf, isTamGiacNutritionManifest, messages, normalizeServerUrl, pickLocale, type MessageKey, type Probe } from './server'
 
 type Bridge = { nativePromise?: (plugin: string, method: string, options?: object) => Promise<unknown> }
 const cap = (window as unknown as { Capacitor?: Bridge }).Capacitor
 const t = messages(pickLocale(navigator.languages?.length ? navigator.languages : [navigator.language]))
 // the project site (the repository is private for now)
-const SELF_HOST_URL = 'https://opennutrition.duarte-santos.ch'
+const SELF_HOST_URL = 'https://tamgiacnutrition.duarte-santos.ch'
 
 async function native<T>(plugin: string, method: string, options: object = {}): Promise<T> {
   if (!cap?.nativePromise) throw new Error('not in the app')
@@ -70,7 +70,7 @@ async function probe(origin: string): Promise<Probe> {
     const kind = classifyHealth(h.status, h.data)
     if (kind !== 'legacy') return kind
     const m = await getJson(origin + '/manifest.webmanifest')
-    return isOpenNutritionManifest(m.data) ? 'ok' : 'other'
+    return isTamGiacNutritionManifest(m.data) ? 'ok' : 'other'
   } catch {
     return 'unreachable'
   }
@@ -169,7 +169,7 @@ async function start() {
   }
 
   // The address is tried while it is typed (once the typing pauses), so "Connect" only goes where an
-  // openNutrition server really answers. Half-typed addresses say nothing.
+  // TamGiacNutrition server really answers. Half-typed addresses say nothing.
   const live = $('live')
   let liveSeq = 0
   let liveTimer: ReturnType<typeof setTimeout> | undefined

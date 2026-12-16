@@ -1,6 +1,6 @@
-/* openNutrition project site, built on opengym.ch's stylesheet so the two sites look and work the same.
-   Copied from openGym on 2026-11-30; openNutrition's own additions are at the end.
-   openGym project site.
+/* TamGiacNutrition project site, built on gym.lethelam.id.vn's stylesheet so the two sites look and work the same.
+   Copied from TamGiacGym on 2026-11-30; TamGiacNutrition's own additions are at the end.
+   TamGiacGym project site.
    Dark on purpose: the app is pure black with a green accent, and a light site in
    front of it would be a different product. Everything here is hand-written — no
    framework, no build step, one stylesheet for all three pages. */
@@ -697,7 +697,7 @@ section { padding: var(--sec) 0 0; }
 @media (max-width: 620px) { .spec-cells { grid-template-columns: repeat(2, 1fr); } }
 
 /* ------------------------------------------------------------- the link quad
-   Four places openGym lives, as one block of four. Each pad is the whole link, so
+   Four places TamGiacGym lives, as one block of four. Each pad is the whole link, so
    the target is the card and not the words in it. */
 
 .quad {
@@ -1049,7 +1049,7 @@ table.cfg td:first-child { white-space: nowrap; width: 1%; padding-right: 26px; 
 @media (max-width: 560px) { .announce-more { display: none; } }
 
 
-/* ---- openNutrition additions ---------------------------------------------------------------- */
+/* ---- TamGiacNutrition additions ---------------------------------------------------------------- */
 .brand-kiwi { width: 2.25em; height: 2.25em; flex: none; margin: -.6em .02em -.6em -.42em; }
 .card pre { margin: 18px 0 4px; padding: 14px 16px; border-radius: var(--r-s); background: #000;
   border: 1px solid var(--hair-soft); overflow-x: auto; font-size: 13px; line-height: 1.6; color: var(--fg-2); }

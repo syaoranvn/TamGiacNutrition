@@ -3,7 +3,7 @@
 // Commercial barcode APIs plug in through registerCommercialProvider(): implement
 // FoodSourceAdapter (set persistable=false unless your contract allows storing results),
 // register it under a name, and set COMMERCIAL_BARCODE_PROVIDER=<name>. None ships with
-// openNutrition. See docs/data-sources.md.
+// TamGiacNutrition. See docs/data-sources.md.
 
 import { config } from '@/server/config'
 import { offAdapter } from './off'

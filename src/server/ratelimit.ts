@@ -1,4 +1,4 @@
-// In-memory fixed-window rate limiter. openNutrition is deployed as one process (see
+// In-memory fixed-window rate limiter. TamGiacNutrition is deployed as one process (see
 // docs/architecture.md); behind several replicas this would move to Postgres or Redis.
 
 interface Window {

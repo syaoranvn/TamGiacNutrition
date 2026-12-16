@@ -28,7 +28,7 @@ test('1. register, sign out and sign in', async () => {
   await page.getByRole('link', { name: 'Create account' }).click()
   await page.getByLabel('Your name').fill('E2E Tester')
   await page.getByLabel('Email').fill(email)
-  // passkeys come first (like openGym); this flow covers the password fallback
+  // passkeys come first (like TamGiacGym); this flow covers the password fallback
   await page.getByRole('button', { name: 'Use a password instead' }).click()
   await page.getByLabel('Password').fill(password)
   await page.getByRole('button', { name: 'Create account', exact: true }).click()

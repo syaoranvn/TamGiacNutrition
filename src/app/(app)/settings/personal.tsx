@@ -1,5 +1,5 @@
 'use client'
-// Settings that make the app yours, in the places openGym keeps them: Look & Today (theme, accent
+// Settings that make the app yours, in the places TamGiacGym keeps them: Look & Today (theme, accent
 // colour, text size, motion, the Today screen) and Notifications (every push in one place, quiet
 // hours, a test push).
 import { useCallback, useEffect, useState } from 'react'

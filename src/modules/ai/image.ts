@@ -14,7 +14,7 @@ export async function processMealPhoto(input: Buffer, maxBytes: number): Promise
   try {
     meta = await sharp(input, { limitInputPixels: 40_000_000 }).metadata()
   } catch {
-    throw new HttpError(415, 'unsupported_image', 'This file is not an image openNutrition can read')
+    throw new HttpError(415, 'unsupported_image', 'This file is not an image TamGiacNutrition can read')
   }
   if (!meta.format || !ALLOWED.has(meta.format)) throw new HttpError(415, 'unsupported_image', 'Use a JPEG, PNG, WebP, HEIC or AVIF photo')
   return sharp(input, { limitInputPixels: 40_000_000 })

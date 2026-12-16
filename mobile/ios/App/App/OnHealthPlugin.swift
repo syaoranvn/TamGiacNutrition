@@ -8,9 +8,9 @@ import UIKit
  * a few more) goes to Apple Health as one sample per value spanning that day, behind the switch in
  * Settings → iPhone app (src/lib/client/appleHealth.ts decides what and when).
  *
- * Each sample carries a sync identifier of its own ("opennutrition-<day>-<value>") and a newer
+ * Each sample carries a sync identifier of its own ("tamgiacnutrition-<day>-<value>") and a newer
  * sync version on every write, so writing a day again replaces what Apple Health has for it
- * instead of adding to it, and removing a day finds exactly what openNutrition wrote. Nothing is
+ * instead of adding to it, and removing a day finds exactly what TamGiacNutrition wrote. Nothing is
  * read back.
  */
 @objc(OnHealthPlugin)
@@ -107,7 +107,7 @@ public class OnHealthPlugin: CAPPlugin, CAPBridgedPlugin {
         }
     }
 
-    /// { date }: everything openNutrition wrote for that day comes out of Apple Health.
+    /// { date }: everything TamGiacNutrition wrote for that day comes out of Apple Health.
     @objc func removeDay(_ call: CAPPluginCall) {
         guard let date = call.getString("date"), OnHealthPlugin.dayRange(date) != nil else {
             call.reject("date must be YYYY-MM-DD", "invalid")
@@ -127,7 +127,7 @@ public class OnHealthPlugin: CAPPlugin, CAPBridgedPlugin {
         }
     }
 
-    static func syncId(_ date: String, _ key: String) -> String { "opennutrition-\(date)-\(key)" }
+    static func syncId(_ date: String, _ key: String) -> String { "tamgiacnutrition-\(date)-\(key)" }
 
     /// Each write a newer version than the last, so Apple Health replaces the one it has.
     static func syncMetadata(_ id: String) -> [String: Any] {

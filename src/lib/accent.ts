@@ -1,5 +1,5 @@
 // The accent colour (Settings, Look): the one colour spent on progress, active states and the
-// primary action. Same idea and list as openGym's lib/accent.js, with lime (the family's logo
+// primary action. Same idea and list as TamGiacGym's lib/accent.js, with lime (the family's logo
 // green) as the default. Each accent has four shades per theme:
 //   acc   fills and shapes (buttons, the switch, bars)
 //   acc2  the same fill while pressed
@@ -39,7 +39,7 @@ export function accentId(v: unknown): AccentId {
   return typeof v === 'string' && (ACCENT_IDS as readonly string[]).includes(v) ? (v as AccentId) : DEFAULT_ACCENT
 }
 
-// --- colour maths (sRGB, WCAG 2 relative luminance), as openGym ---
+// --- colour maths (sRGB, WCAG 2 relative luminance), as TamGiacGym ---
 const lin = (v: number) => {
   v /= 255
   return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4

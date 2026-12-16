@@ -1,4 +1,4 @@
-// Builds openNutrition for the phone alone (see local/README.md) into .local-out/:
+// Builds TamGiacNutrition for the phone alone (see local/README.md) into .local-out/:
 //   node scripts/local/build.mjs [worker] [seed] [app]      (no argument: all three)
 //
 //   worker  local/w/worker.js: the route handlers and PGlite, for a Web Worker

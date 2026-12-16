@@ -1,10 +1,10 @@
-// Sign in on another device with a one-time code (#7), like openGym's device links. Passkeys do not
+// Sign in on another device with a one-time code (#7), like TamGiacGym's device links. Passkeys do not
 // work in the phone apps for a self-hosted server (a WebView only gets passkeys for its own
 // associated domains), so a signed-in device shows a code and the app trades it for a session.
 //
 // The codes live in pair_codes with the scope 'device:login' (no new table): 12 characters from the
 // pairing alphabet (60 bits), typed as XXXX-XXXX-XXXX, stored only as a SHA-256, ten minutes, single
-// use, one per person (a new code replaces the one before). Pairing codes for openGym are 8
+// use, one per person (a new code replaces the one before). Pairing codes for TamGiacGym are 8
 // characters and can never be redeemed here, nor a device code there (integration/service.ts).
 import { randomInt } from 'node:crypto'
 import { and, eq, gt, isNull, lt, or, sql } from 'drizzle-orm'

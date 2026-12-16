@@ -1,4 +1,4 @@
-// openNutrition service worker.
+// TamGiacNutrition service worker.
 //  - static build assets: cache first (they are content-hashed)
 //  - pages: network first, falling back to the cached page or /offline
 //  - read-only API GETs used by the main screens: network first, cached copy when offline,
@@ -128,13 +128,13 @@ self.addEventListener('push', (e) => {
   try {
     msg = e.data ? e.data.json() : {}
   } catch {
-    msg = { title: 'openNutrition', body: e.data ? e.data.text() : '' }
+    msg = { title: 'TamGiacNutrition', body: e.data ? e.data.text() : '' }
   }
   const actions = msg.drink ? [{ action: 'drink', title: msg.drink.label }] : msg.take ? [{ action: 'take', title: msg.take.label }] : []
   e.waitUntil(
-    self.registration.showNotification(msg.title || 'openNutrition', {
+    self.registration.showNotification(msg.title || 'TamGiacNutrition', {
       body: msg.body || '',
-      tag: msg.tag || 'opennutrition',
+      tag: msg.tag || 'tamgiacnutrition',
       icon: '/icons/icon-192.png',
       badge: '/icons/icon-192.png',
       data: msg,
