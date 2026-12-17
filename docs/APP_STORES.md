@@ -106,7 +106,7 @@ app of the team. What is new is per app:
 1. **App ID** (developer.apple.com → Certificates, Identifiers & Profiles → Identifiers → +, App IDs,
    App): description "TamGiacNutrition", explicit bundle id **`vn.id.lethelam.nuti`**,
    capability **HealthKit** ticked (nothing else). If Apple says the id is taken (it happened to
-   `ch.duartesantos.opengym`: any Xcode build of public code reserves it for that team), pick
+   `vn.id.lethelam.gym`: any Xcode build of public code reserves it for that team), pick
    `vn.id.lethelam.nuti` and change `appId` in `mobile/capacitor.config.json`,
    `PRODUCT_BUNDLE_IDENTIFIER` (both configurations) in `mobile/ios/App/App.xcodeproj/project.pbxproj`
    and the bundle id in `.github/workflows/ios.yml`.

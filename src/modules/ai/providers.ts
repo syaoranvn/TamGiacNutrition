@@ -84,6 +84,7 @@ export interface AiConfig {
   /** Claude: its own key and model, so a key for another service is never sent to Anthropic */
   anthropicApiKey: string
   anthropicModel: string
+  anthropicBaseUrl?: string
   /**
    * Claude Code on this server (scripts/claude-code-bridge.mjs), signed in with one person's own
    * Claude plan. Only that person's photos go there: `claudeCodeUserId`, the admin who switched

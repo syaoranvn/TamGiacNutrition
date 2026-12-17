@@ -236,7 +236,8 @@ export async function searchFoods(db: Db, userId: string, input: SearchInput, lo
   if (key) {
     // connecting words never have to match ("petto di pollo", "flocons d'avoine", "milk of ...")
     const words = key.split(' ').filter((t) => t.length > 0)
-    const stop = locale === 'vi' ? STOPWORDS_VI : STOPWORDS
+    const foreign = words.some((t) => englishFor(t).length > 0)
+    const stop = locale === 'vi' && !foreign ? STOPWORDS_VI : STOPWORDS
     const content = words.filter((t) => !stop.has(t))
     const picked = content.length ? content : words
     const tokens = (locale === 'vi' ? vietnameseTokens(picked) : picked).slice(0, 8)

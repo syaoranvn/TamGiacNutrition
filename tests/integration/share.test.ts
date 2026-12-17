@@ -26,7 +26,7 @@ describe('coach share link', () => {
     expect(r.status).toBe(200)
     expect(r.json.name).toBe('Alice')
     expect(r.json.days).toHaveLength(3)
-    expect(r.json.days[1]).toMatchObject({ date: '2026-10-15', logged: true, energy: 650, foods: [{ name: 'Chicken rice', meal: 'Lunch', protein: 48 }] })
+    expect(r.json.days[1]).toMatchObject({ date: '2026-10-15', logged: true, energy: 650, foods: [{ name: 'Chicken rice', meal: 'Bữa trưa', protein: 48 }] })
     expect(r.json.measurements).toEqual([{ date: '2026-10-15', kind: 'waist', value: 80 }])
     // the link cannot write, and cannot read the account itself
     expect((await call(add, 'POST', '/x', { headers: auth, body: { date: '2026-10-16', mealSlot: 'lunch', custom: { name: 'x', nutrients: { energy: 1 } }, amount: 1, unit: 'serving' } })).status).toBe(403)

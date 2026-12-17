@@ -129,3 +129,27 @@ describe('Claude photo provider', () => {
     expect(await p.diagnose!(AbortSignal.timeout(5000))).toBe('model')
   })
 })
+
+describe('Anthropic-compatible base URL', () => {
+  it('sends requests to anthropicBaseUrl when set', async () => {
+    const calls = stubFetch(() => json(200, message()))
+    const p = visionProvider({ ...cfg, anthropicBaseUrl: 'https://proxy.example' })!
+    await p.analyze('QUJD', AbortSignal.timeout(5000))
+    expect(calls[0].url).toBe('https://proxy.example/v1/messages')
+  })
+
+  it('reads AI_ANTHROPIC_BASE_URL for the environment config', async () => {
+    const { envAiConfig } = await import('@/modules/ai/providers')
+    const { resetConfig } = await import('@/server/config')
+    const old = process.env.AI_ANTHROPIC_BASE_URL
+    process.env.AI_ANTHROPIC_BASE_URL = 'https://proxy.example'
+    resetConfig()
+    try {
+      expect(envAiConfig().anthropicBaseUrl).toBe('https://proxy.example')
+    } finally {
+      if (old === undefined) delete process.env.AI_ANTHROPIC_BASE_URL
+      else process.env.AI_ANTHROPIC_BASE_URL = old
+      resetConfig()
+    }
+  })
+})
